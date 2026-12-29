@@ -8,6 +8,8 @@ name: PHP 7.2 syntax and compatibility
 # Excluded sniff, with reason: NewTrimCharactersDefault. It reports that
 # PHP 8.6 adds the form feed to trim()'s default characters; that changes
 # nothing for PHP 7.2 and nothing for the strings this plugin trims.
+# vendor/ holds only Composer's generated autoloader; php -l covers it, the
+# compatibility scan skips it (a PHP 8.4 notice in Composer's own file).
 # Read-only: no secrets, no uploads, nothing published.
 on:
   push:
@@ -42,4 +44,4 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           "$RUNNER_TEMP/phpcs/vendor/bin/phpcs" -p --standard=PHPCompatibilityWP --runtime-set testVersion 7.2- \
             --exclude=PHPCompatibility.ParameterValues.NewTrimCharactersDefault \
-            --extensions=php --ignore='*/tests/*,*/build/*,*/node_modules/*' .
+            --extensions=php --ignore='*/vendor/*,*/tests/*,*/build/*,*/node_modules/*' .
