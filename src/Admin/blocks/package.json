@@ -1,0 +1,44 @@
+{
+  "name": "whatsapp-button",
+  "version": "1.0.0",
+  "description": "WhatsApp button block for WhatsHelp plugin.",
+  "author": "The WordPress Contributors",
+  "license": "GPL-2.0-or-later",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "wp-scripts build",
+    "format": "wp-scripts format && stylelint \"**/*.scss\" --fix",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "start": "wp-scripts start",
+    "packages-update": "wp-scripts packages-update"
+  },
+  "prettier": "@wordpress/prettier-config",
+  "stylelint": {
+    "extends": "@wordpress/stylelint-config/scss"
+  },
+  "lint-staged": {
+    "*.js": [
+      "wp-scripts lint-js",
+      "wp-scripts format"
+    ],
+    "*.scss": "npx stylelint --fix"
+  },
+  "dependencies": {
+    "@wordpress/block-editor": "^20.3.1",
+    "@wordpress/blocks": "^17.4.1",
+    "@wordpress/components": "^45.2.1",
+    "@wordpress/compose": "^9.4.1",
+    "@wordpress/i18n": "^7.4.1",
+    "classnames": "^2.5.1"
+  },
+  "devDependencies": {
+    "@wordpress/eslint-plugin": "^22.2.0",
+    "@wordpress/prettier-config": "^4.16.0",
+    "@wordpress/scripts": "^30.9.0",
+    "@wordpress/stylelint-config": "^23.8.0",
+    "eslint-config-prettier": "^10.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.1"
+  }
+}

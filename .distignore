@@ -1,0 +1,44 @@
+# Files that must NOT reach WordPress.org SVN.
+# Used by 10up/action-wordpress-plugin-deploy and -asset-update (rsync --exclude-from).
+# Note: src/ is the PHP plugin code and MUST ship. The React source is darkify-react/.
+
+# Repo / CI
+/.git
+/.github
+/.wordpress-org
+.distignore
+.gitignore
+.gitattributes
+.DS_Store
+
+# Build tooling and sources (built output is committed and ships)
+/node_modules
+/darkify-react
+/bin
+/gulpfile.js
+/package.json
+/package-lock.json
+/yarn.lock
+/composer.lock
+*.map
+
+# Gutenberg block sources (block build/ ships)
+/src/Admin/blocks/src
+/src/Admin/blocks/node_modules
+/src/Admin/blocks/package.json
+/src/Admin/blocks/package-lock.json
+/src/Admin/blocks/yarn.lock
+
+# Vite leftovers next to the React bundle
+/src/Admin/assets/js/index.html
+
+# gulp packaging output (not runtime code)
+/build
+*.zip
+
+# Docs and notes
+/LICENSE.txt
+/claude.md
+/CLAUDE.md
+/DEPLOY-SETUP.md
+/RELEASING.md

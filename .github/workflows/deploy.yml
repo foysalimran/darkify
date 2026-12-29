@@ -1,0 +1,48 @@
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - '*.*.*' # e.g. 2.2.5 (no "v" prefix)
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    # environment: wordpress-org
+    steps:
+      - uses: actions/checkout@v4
+
+      # Built files (minified CSS/JS, React bundle, block build, vendor/) are
+      # committed, so there is no build step. See RELEASING.md.
+      - name: Verify tag matches plugin version
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          HEADER_VER=$(grep -m1 -iE '^[[:space:]*]*Version:' darkify.php | cut -d: -f2 | tr -d ' \r')
+          CONST_VER=$(grep -m1 "define('DARKIFY_VERSION'" darkify.php | sed -E "s/.*'DARKIFY_VERSION',[[:space:]]*'([^']+)'.*/\1/")
+          STABLE_TAG=$(grep -m1 -i '^Stable tag:' README.txt | cut -d: -f2 | tr -d ' \r')
+          echo "Tag: $TAG | Header: $HEADER_VER | DARKIFY_VERSION: $CONST_VER | Stable tag: $STABLE_TAG"
+          if [ "$TAG" != "$HEADER_VER" ] || [ "$TAG" != "$CONST_VER" ] || [ "$TAG" != "$STABLE_TAG" ]; then
+            echo "::error::Version mismatch. Set the darkify.php header, DARKIFY_VERSION and README.txt Stable tag to $TAG."
+            exit 1
+          fi
+
+      - name: Deploy to WordPress.org
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: darkify
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.deploy.outputs.zip-path }}
+          generate_release_notes: true
+          draft: true # not public until published by hand

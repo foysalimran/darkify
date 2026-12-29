@@ -1,0 +1,452 @@
+@import "../../../assets/css/switcher/classic.min.css";
+@import "../../../assets/css/switcher/expand.min.css";
+@import "../../../assets/css/switcher/inner-moon.min.css";
+@import "../../../assets/css/switcher/orbit.min.css";
+@import "../../../assets/css/switcher/within.min.css";
+
+/* ==========================================================================
+   Dark Mode Switcher — block inspector
+   --------------------------------------------------------------------------
+   One set of tokens for the whole panel, so the style grid, the setting rows
+   and the colour rows share a single border, radius, spacing and accent scale
+   instead of each carrying its own. The accent follows the user's admin colour
+   scheme through WordPress's own custom properties, with a fallback for
+   contexts that do not define them.
+   ========================================================================== */
+
+.darkify-panel {
+	--dkf-accent: var(
+		--wp-components-color-accent,
+		var(--wp-admin-theme-color, #3858e9)
+	);
+	--dkf-border: var(--wp-components-color-gray-300, #ddd);
+	--dkf-border-strong: var(--wp-components-color-gray-400, #949494);
+	--dkf-surface: var(--wp-components-color-background, #fff);
+	--dkf-surface-sunken: #f6f7f7;
+	--dkf-text: var(--wp-components-color-foreground, #1e1e1e);
+	--dkf-text-muted: #757575;
+	--dkf-radius: 8px;
+	--dkf-radius-sm: 4px;
+	--dkf-gap: 12px;
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--dkf-gap);
+}
+
+/* --------------------------------------------------------------------------
+   Switch style grid
+   -------------------------------------------------------------------------- */
+
+.darkify-style-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+
+/*
+ * Narrow containers get two columns rather than three squeezed ones: below
+ * roughly 240px of panel width a third column leaves the preview too small to
+ * tell one style from another, which is the only job this grid has.
+ */
+@media (max-width: 340px) {
+	.darkify-style-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.darkify-style-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+	font: inherit;
+	color: var(--dkf-text);
+	text-align: center;
+	cursor: pointer;
+	background: var(--dkf-surface);
+	border: 1px solid var(--dkf-border);
+	border-radius: var(--dkf-radius);
+	transition:
+		border-color 0.12s ease,
+		box-shadow 0.12s ease,
+		transform 0.12s ease;
+}
+
+.darkify-style-card:hover {
+	border-color: var(--dkf-border-strong);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.darkify-style-card:active {
+	transform: translateY(1px);
+}
+
+/*
+ * `:focus-visible` only, so a pointer click does not leave a ring behind while
+ * keyboard arrow-key navigation through the group always shows where it is.
+ */
+.darkify-style-card:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+.darkify-style-card:focus-visible {
+	border-color: var(--dkf-accent);
+	outline: 2px solid var(--dkf-accent);
+	outline-offset: 1px;
+}
+
+.darkify-style-card.is-selected {
+	border-color: var(--dkf-accent);
+	box-shadow: inset 0 0 0 1px var(--dkf-accent);
+}
+
+/* The artwork sits on its own sunken panel: every preview is a 100×80 SVG, so
+   a fixed aspect ratio keeps all sixteen cards exactly the same height. */
+.darkify-style-card__preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 5 / 4;
+	padding: 6px;
+	background: var(--dkf-surface-sunken);
+	border-bottom: 1px solid var(--dkf-border);
+}
+
+.darkify-style-card.is-selected .darkify-style-card__preview {
+	background: color-mix(in srgb, var(--dkf-accent) 8%, #fff);
+}
+
+.darkify-style-card__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.darkify-style-card__label {
+	display: block;
+	padding: 6px 4px;
+	overflow: hidden;
+	font-size: 10px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--dkf-text-muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.darkify-style-card.is-selected .darkify-style-card__label {
+	font-weight: 600;
+	color: var(--dkf-accent);
+}
+
+/* Rendered on every card and revealed only on the selected one, so the badge
+   never has to be built out of a pseudo-element that something else needs. */
+.darkify-style-card__check {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 16px;
+	height: 16px;
+	opacity: 0;
+	transition: opacity 0.12s ease;
+}
+
+.darkify-style-card__check circle {
+	fill: var(--dkf-accent);
+}
+
+.darkify-style-card__check path {
+	stroke: #fff;
+}
+
+.darkify-style-card.is-selected .darkify-style-card__check {
+	opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Setting rows — label left, control right
+   -------------------------------------------------------------------------- */
+
+.darkify-row {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 32px;
+}
+
+/* Sliders need the full width to be usable at sidebar sizes, so their rows put
+   the label above the control instead of beside it. */
+.darkify-row--stacked {
+	flex-direction: column;
+	gap: 4px;
+	align-items: stretch;
+}
+
+.darkify-row__text {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+}
+
+.darkify-row__label {
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--dkf-text);
+}
+
+.darkify-row__help {
+	font-size: 11px;
+	line-height: 1.3;
+	color: var(--dkf-text-muted);
+}
+
+.darkify-row__control {
+	flex: 0 0 auto;
+	min-width: 0;
+}
+
+.darkify-row--stacked .darkify-row__control {
+	flex: 1 1 auto;
+}
+
+/* The select is the one control given a fixed width, so the values line up in
+   a column down the right-hand side of the panel. */
+.darkify-row:not(.darkify-row--stacked) .darkify-row__control .components-select-control {
+	width: 108px;
+}
+
+.darkify-row .components-base-control {
+	margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Colour rows
+   -------------------------------------------------------------------------- */
+
+/*
+ * Segmented control: a sunken track with the active segment raised out of it.
+ * Built from plain buttons so the selected state is a single, self-contained
+ * look rather than a framework button variant that changes between releases.
+ */
+.darkify-mode-switch {
+	display: flex;
+	gap: 2px;
+	width: 100%;
+	padding: 2px;
+	background: var(--dkf-surface-sunken);
+	border: 1px solid var(--dkf-border);
+	border-radius: 6px;
+}
+
+.darkify-mode-switch__btn {
+	flex: 1 1 0;
+	padding: 6px 8px;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--dkf-text-muted);
+	text-align: center;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	transition:
+		background 0.12s ease,
+		color 0.12s ease,
+		box-shadow 0.12s ease;
+}
+
+.darkify-mode-switch__btn:hover:not(.is-active) {
+	color: var(--dkf-text);
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.darkify-mode-switch__btn:focus {
+	outline: none;
+}
+
+.darkify-mode-switch__btn:focus-visible {
+	outline: 2px solid var(--dkf-accent);
+	outline-offset: -1px;
+}
+
+.darkify-mode-switch__btn.is-active {
+	font-weight: 600;
+	color: var(--dkf-text);
+	background: var(--dkf-surface);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.darkify-color-list {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--dkf-surface);
+	border: 1px solid var(--dkf-border);
+	border-radius: var(--dkf-radius);
+}
+
+.darkify-color-row + .darkify-color-row .darkify-color-row__toggle {
+	border-top: 1px solid var(--dkf-border);
+}
+
+.darkify-color-row__toggle {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 8px 10px;
+	font: inherit;
+	color: var(--dkf-text);
+	text-align: left;
+	cursor: pointer;
+	background: transparent;
+	border: 0;
+	transition: background 0.12s ease;
+}
+
+.darkify-color-row__toggle:hover {
+	background: var(--dkf-surface-sunken);
+}
+
+.darkify-color-row__toggle:focus {
+	outline: none;
+}
+
+.darkify-color-row__toggle:focus-visible {
+	outline: 2px solid var(--dkf-accent);
+	outline-offset: -2px;
+}
+
+.darkify-color-row__value {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	min-width: 0;
+}
+
+.darkify-color-row__hex {
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	color: var(--dkf-text-muted);
+	letter-spacing: 0.01em;
+}
+
+/* A checkerboard shows through wherever the value is empty, so "no colour" is
+   visibly different from "white". */
+.darkify-color-row__swatch {
+	position: relative;
+	flex: 0 0 auto;
+	width: 22px;
+	height: 22px;
+	background: transparent;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: var(--dkf-radius-sm);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.darkify-color-row__swatch.is-empty {
+	background-image:
+		linear-gradient(45deg, #ccc 25%, transparent 25%),
+		linear-gradient(-45deg, #ccc 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, #ccc 75%),
+		linear-gradient(-45deg, transparent 75%, #ccc 75%);
+	background-position:
+		0 0,
+		0 4px,
+		4px -4px,
+		-4px 0;
+	background-size: 8px 8px;
+}
+
+.darkify-color-popover .darkify-color-popover__inner {
+	width: 220px;
+	padding: 12px;
+}
+
+.darkify-color-popover__title {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--wp-components-color-foreground, #1e1e1e);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   Editor preview sizing for the two bar-shaped switches
+   -------------------------------------------------------------------------- */
+
+.switch-duality,
+.switch-duality .theme-toggle,
+.switch-duality .theme-toggle > div {
+	width: calc(70px * var(--darkify-switch-scale, 1)) !important;
+	height: calc(30px * var(--darkify-switch-scale, 1)) !important;
+}
+
+.switch-shift,
+.switch-shift .theme-toggle,
+.switch-shift .theme-toggle > div {
+	width: calc(70px * var(--darkify-switch-scale, 1)) !important;
+	height: calc(10px * var(--darkify-switch-scale, 1)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Pro-only switch styles
+   --------------------------------------------------------------------------
+   The free plugin ships artwork and labels for every style so the full range
+   is visible, but only its allowance is selectable. Which cards those are is
+   decided in edit.js from the `unlocked_styles` value PHP sends, not by grid
+   position — so this is presentation only, and matches nothing in the Pro
+   build, where every style is unlocked.
+   -------------------------------------------------------------------------- */
+
+.darkify-style-card.is-locked {
+	cursor: default;
+	background: var(--dkf-surface-sunken);
+}
+
+.darkify-style-card.is-locked:hover {
+	border-color: var(--dkf-border);
+	box-shadow: none;
+}
+
+.darkify-style-card.is-locked:active {
+	transform: none;
+}
+
+.darkify-style-card.is-locked .darkify-style-card__preview {
+	background: var(--dkf-surface-sunken);
+	opacity: 0.45;
+}
+
+.darkify-style-card.is-locked .darkify-style-card__label {
+	opacity: 0.75;
+}
+
+.darkify-style-card__pro {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	padding: 2px 4px;
+	font-size: 8px;
+	font-weight: 700;
+	line-height: 1;
+	color: #fff;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	background: #2c3338;
+	border-radius: 3px;
+}

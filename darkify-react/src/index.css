@@ -1,0 +1,1105 @@
+@import "tailwindcss" important;
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Darkify admin theme — a monochrome graphite scheme. Ink-black
+ * (#16181d) for primary/interactive, neutral greys for surfaces/text; colour is
+ * reserved for status only (green = on, amber = unsaved, red = destructive),
+ * handled per-component. Rule of thumb: black = action, grey = structure.
+ */
+:root {
+  --radius: 0.625rem; /* 10px — inputs/buttons; cards use rounded-xl (12px) */
+
+  --background: #f4f5f7; /* app background */
+  --foreground: #1a1d21; /* primary heading / near-black text */
+
+  --card: #ffffff;
+  --card-foreground: #1a1d21;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1d21;
+
+  --primary: #16181d; /* ink — buttons, toggle ON, selected, focus */
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f2f4; /* chips / section chips */
+  --secondary-foreground: #1a1d21;
+
+  --muted: #f1f2f4; /* pill bg / inset fills */
+  --muted-foreground: #697180; /* muted body / secondary text */
+
+  --accent: #eef0f2; /* hover fills */
+  --accent-foreground: #1a1d21;
+
+  --destructive: #d92d20;
+  --destructive-foreground: #ffffff;
+
+  --border: #e6e8eb; /* card border */
+  --input: #d5d9e0; /* control/input border */
+  --ring: #16181d; /* focus ring */
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1d21;
+  --sidebar-primary: #16181d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f2f4; /* active-nav pill bg */
+  --sidebar-accent-foreground: #1a1d21;
+  --sidebar-border: #e6e8eb;
+  --sidebar-ring: #16181d;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Reserve the vertical scrollbar's width unconditionally, rather than letting
+ * it appear/disappear with page height. The settings page scrolls at the
+ * document level (no inner `overflow-y` container), so switching to a longer
+ * tab (e.g. Admin' CSS editor + textarea, versus Frontend Controls'
+ * few toggles) crosses the viewport threshold and a scrollbar appears where
+ * there wasn't one — narrowing the content column by the scrollbar's width and
+ * visibly shifting everything left. `scrollbar-gutter: stable` reserves that
+ * space always, so the content column's width never depends on which tab
+ * happens to be tall enough to scroll. This file is only enqueued on the
+ * Darkify settings page, so the bare `html` selector is safe — it never
+ * reaches the rest of wp-admin.
+ */
+html {
+  scrollbar-gutter: stable;
+}
+
+/*
+ * Scope a few base resets to the app root only, so we never fight the rest of
+ * wp-admin. Everything the React app renders lives under #darkify_react.
+ */
+#darkify_react {
+  color: var(--foreground);
+
+  /*
+   * Sidebar motion. One duration and one curve drive the rail width, the
+   * labels, the chevrons and the submenus, so nothing can drift out of sync.
+   * The curve starts fast and settles gently, which reads as responsive rather
+   * than floaty. Exposed as tokens purely so the reduced-motion override below
+   * can switch the whole rail off in one place.
+   */
+  --darkify-rail-duration: 260ms;
+  --darkify-rail-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Honour the OS "reduce motion" setting: state changes still apply, they just
+   arrive instantly instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  #darkify_react {
+    --darkify-rail-duration: 0ms;
+  }
+}
+
+/*
+ * wp-admin's common.css colors headings dark (#1d2327 / #3c434a) with selectors
+ * like `#wpbody-content h3`, which beat the app's inherited foreground and make
+ * unclassed headings nearly invisible in dark mode (e.g. the "Import Domain"
+ * title). Re-assert the theme foreground here. Tailwind utilities are imported
+ * `!important`, so any heading that sets its own `text-*` class still wins.
+ */
+#darkify_react h1,
+#darkify_react h2,
+#darkify_react h3,
+#darkify_react h4,
+#darkify_react h5,
+#darkify_react h6 {
+  color: var(--foreground);
+}
+
+#darkify_react *,
+#darkify_react *::before,
+#darkify_react *::after {
+  border-color: var(--border);
+}
+
+/*
+ * Radix portals (the search dialog, Select/Popover/Dropdown/Tooltip poppers)
+ * render into <body>, OUTSIDE `#darkify_react`, so the scoped rule above
+ * never reaches them. Without a default, `border` there falls back to
+ * `currentColor` (near-black). Re-apply the token to the portaled subtrees so
+ * their hairlines match the in-app borders.
+ */
+[data-radix-popper-content-wrapper],
+[data-radix-popper-content-wrapper] *,
+[data-radix-popper-content-wrapper] *::before,
+[data-radix-popper-content-wrapper] *::after,
+[role="dialog"],
+[role="dialog"] *,
+[role="dialog"] *::before,
+[role="dialog"] *::after {
+  border-color: var(--border);
+}
+
+/*
+ * wp-admin embedding fixes. This stylesheet is bundled into the admin JS, which
+ * is only enqueued on the Domain For Sale page, so these overrides are scoped
+ * to our screen only.
+ *
+ * 1) Let the app fill the wp-admin content area (kill the default chrome gaps).
+ * 2) Sticky header positioned relative to avoid layout shifts.
+ */
+#wpcontent {
+  padding-left: 0 !important;
+}
+
+#wpbody-content {
+  padding-bottom: 0 !important;
+}
+
+/*
+ * Reserve the scrollbar's track permanently, so SHOWING or HIDING the page
+ * scrollbar never changes the layout width.
+ *
+ * The Live Preview's full-screen view locks the page behind it with
+ * `overflow: hidden` on the root. On a machine with classic (space-taking)
+ * scrollbars — Windows, or macOS set to "Show scroll bars: Always" — hiding
+ * the scrollbar hands 15px back to the layout, so the settings row, the
+ * preview column and the admin chrome all re-flow on open and flow back on
+ * close. That is the flicker/jump when the preview popup closes, and it is
+ * why the problem is invisible on overlay-scrollbar setups (where the
+ * scrollbar occupies no space and there is nothing to give back).
+ *
+ * The usual patch for this is to have JS add `padding-right: <scrollbar>px`
+ * while locked — which is exactly what LiveAdminPreviewFrame used to do, and
+ * what showed up as `<html style="overflow:hidden; padding-right:15px">` in
+ * devtools. It is a compensation, not a fix: it still writes to the root's
+ * box model, has to guess the right value, and leaves the layout dependent on
+ * a JS round-trip. `scrollbar-gutter` solves it at the layout level — the
+ * gutter is always there, so the lock is a no-op for width and no JS has to
+ * touch <html> at all.
+ *
+ * `html` (not `body`): the gutter belongs to the scroll container, and in
+ * standards mode the viewport's scrollport is the root element's. Safe to
+ * scope this broadly — the stylesheet only loads on Darkify's admin screens.
+ * Browsers without `scrollbar-gutter` (Safari < 18.2) simply ignore it and
+ * behave as before; nothing breaks, the lock just isn't width-neutral there.
+ *
+ * The matching background keeps the reserved strip from reading as a seam
+ * against the app's own background when the page doesn't actually scroll.
+ */
+html {
+  scrollbar-gutter: stable;
+  background-color: var(--background);
+}
+
+/*
+ * Hide the WP admin footer ("Thank you for creating with WordPress" + version)
+ * entirely on our screen, matching the look of other modern plugin admin pages
+ * (e.g. Get a Quote for WooCommerce) rather than showing default wp-admin chrome
+ * below a full-height app. Safe to keep un-scoped: this stylesheet only loads on
+ * Darkify's own admin screen.
+ */
+#wpfooter {
+  display: none;
+}
+
+/*
+ * Full-height app column. The WP admin footer (#wpfooter) is pinned to the
+ * bottom of #wpwrap (its positioned ancestor) but is hidden above, so this is
+ * only about the app itself always filling at least one full viewport below
+ * the admin bar — short pages don't end abruptly partway down the screen, and
+ * taller pages grow past it naturally. The fill is the app's own background (a
+ * flex column whose body grows via flex-1), so there's no two-tone "empty" gap.
+ */
+#wpwrap {
+  position: relative;
+}
+
+#darkify_react {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 32px); /* viewport minus the 32px admin bar */
+}
+
+@media (max-width: 782px) {
+  /* The admin bar is 46px tall on small screens. */
+  #darkify_react {
+    min-height: calc(100vh - 46px);
+  }
+}
+
+/*
+ * Pin the WordPress admin menu so a tall menu can't inflate the page height,
+ * and let it scroll INDEPENDENTLY of the app column.
+ *
+ * ROOT CAUSE of the reported "empty space below the card + extra scrollbar":
+ * the viewport-fill above makes the app exactly one screen tall, which is clean
+ * ONLY while the WordPress left menu (#adminmenuwrap) also fits the screen. WP
+ * leaves the menu in normal flow so users can scroll to reach every item; on a
+ * site with many plugins the menu is TALLER than the viewport, so it — a
+ * sibling of the content, not the app — stretches #wpwrap and the page scrolls
+ * past the app's own bottom edge. That also breaks the app rail's own
+ * `height: calc(100vh - 32px)` sticky column: the rail stops one viewport down
+ * while the page keeps going, i.e. the sidebar visibly "isn't full height any
+ * more" (the exact regression this rule was removed and is now restored for).
+ *
+ * Fix: take the menu out of flow with position:fixed — the same mechanism WP
+ * core already uses for menus that DO fit (its
+ * `.sticky-menu #adminmenuwrap { position: fixed }`), just applied always.
+ * #wpwrap then collapses to the content height, the page scrolls only when the
+ * APP is taller than the viewport, and a too-tall menu scrolls inside itself
+ * (see the `.darkify-adminmenu-scrollable` rule below) instead of dragging the
+ * whole document along. Desktop only (>=783px); at <=782px WP uses its own
+ * off-canvas menu. Scoped: this stylesheet loads only on our admin screens.
+ *
+ * NO unconditional `overflow` here — see the `.darkify-adminmenu-scrollable`
+ * rule below for why, and for the actual fix.
+ */
+@media screen and (min-width: 783px) {
+  #adminmenuback {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    height: auto !important;
+  }
+  #adminmenuwrap {
+    position: fixed !important;
+    top: 32px; /* below the fixed 32px admin bar */
+    bottom: 0;
+    height: auto !important;
+  }
+
+  /*
+   * Restores internal scrolling for a menu genuinely taller than the viewport
+   * — WITHOUT clipping every submenu's hover flyout the way an unconditional
+   * `overflow-y: auto` did.
+   *
+   * An earlier revision set `overflow-y: auto` (+ `overflow-x: hidden` to make
+   * the resulting scroll container deterministic) directly on `#adminmenuwrap`,
+   * unconditionally, so a too-tall menu could still reach its bottom items.
+   * But every submenu's flyout (`.wp-submenu`) renders via `position: absolute;
+   * left: 160px` (admin-menu.css) — i.e. it paints OUTSIDE the 160px-wide
+   * #adminmenuwrap — and once an ancestor's overflow is anything but `visible`
+   * on BOTH axes, that flyout is clipped to the ancestor's box (per spec,
+   * `overflow-x` can't stay `visible` once `overflow-y` isn't — browsers force
+   * it to `auto` too). That broke hover for EVERY submenu on EVERY install,
+   * not just the rare one with a viewport-taller menu.
+   *
+   * Reverting that then broke scrolling outright for genuinely-tall menus
+   * (e.g. WooCommerce + several other plugins stacked with Darkify's own
+   * submenu) — nothing to scroll, bottom items simply unreachable.
+   *
+   * The fix, in two parts (both in AdminMenuScrollFix.jsx, mounted alongside
+   * WpMenuBridge):
+   *
+   *   1. Only turn on `overflow-y: auto`/`overflow-x: hidden` when the menu
+   *      ACTUALLY overflows, via this JS-toggled class. On an install whose
+   *      menu fits the viewport nothing is set here at all and WP's own flyout
+   *      positioning is left pixel-perfect.
+   *   2. While the class IS on, re-anchor each flyout to `position: fixed` with
+   *      a measured top, so it leaves this scroll container and is no longer
+   *      clipped by it.
+   *
+   * An earlier revision stopped at (1) and wrote the clipping off as a tradeoff
+   * confined to a "rare" install. It isn't rare: a menu taller than the viewport
+   * is the norm on a real site with a dozen plugins, and there the clip left
+   * every other plugin's submenu unreachable from our screens. (2) is what makes
+   * the scroll free.
+   */
+  #adminmenuwrap.darkify-adminmenu-scrollable {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+  }
+  #adminmenuwrap.darkify-adminmenu-scrollable::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+/*
+ * Seamless chrome below the app. The pinned-menu rule above removes the usual
+ * cause of overflow here, but the app can still be taller than the viewport
+ * (a long settings tab), and the content column paints WP's own grey behind
+ * it. Recolor it to the app's background so any such area reads as part of the
+ * page instead of an empty two-tone band. (Dark mode does the same further
+ * down via `.dark`.) Safe to keep global: this stylesheet only loads on our
+ * admin screens.
+ */
+#wpcontent,
+#wpbody,
+#wpbody-content {
+  background-color: var(--background);
+}
+
+/*
+ * The WordPress chrome, in dark mode.
+ *
+ * Darkify's own screens are the one place in wp-admin where Dark Reader does not
+ * run — it would darken this already-dark app a second time, and it cannot parse
+ * the `oklch()` values the dark tokens use. That exclusion left the admin menu
+ * and bar carrying WordPress's stock colours while everything around them
+ * followed the chosen palette: the menu was the only strip on the page that had
+ * not been themed, and it read as a mismatch against every other admin screen,
+ * where Dark Reader does colour it.
+ *
+ * So the chrome is themed here instead, from the same tokens the app uses, which
+ * the engine rewrites when a palette is chosen. Core's own selectors are
+ * specific (`#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu`) and
+ * carry the active admin colour scheme, so these have to outrank them.
+ */
+.dark #adminmenuback,
+.dark #adminmenuwrap,
+.dark #adminmenu,
+.dark #adminmenu .wp-submenu,
+.dark #adminmenu .wp-has-current-submenu .wp-submenu {
+  background-color: var(--sidebar) !important;
+}
+
+/*
+ * Edges between WordPress's chrome and the app.
+ *
+ * Theming the menu to `--sidebar` is what makes it belong to the page, but it
+ * also removed the only thing separating it from the app: in light mode
+ * WordPress paints the menu dark navy against a light body, so the boundary is
+ * carried by the colour difference alone. Once both sides are near-black there
+ * is nothing left to see, and the WP menu, the app's rail and the content read
+ * as one undivided surface.
+ *
+ * A one-pixel edge restores the separation without reintroducing a colour
+ * difference, but it cannot be drawn by the menu itself. Three attempts fail,
+ * and each failure is instructive:
+ *
+ *   `box-shadow: inset` on #adminmenuwrap — an inset paints above its own
+ *   element's background but BELOW its children's, and #adminmenu is a
+ *   full-width child with an opaque background. Buried.
+ *
+ *   the same inset on #adminmenu — buried in turn by `.wp-submenu`, the
+ *   in-flow submenu of the current item, which is opaque and full-width too.
+ *   Every layer added later would bury it again.
+ *
+ *   an outer shadow — #wpcontent begins at exactly the 160px column with a
+ *   background of its own and paints over anything outside the menu's edge.
+ *
+ * So the separator is drawn as a fixed overlay on a pseudo-element instead. It
+ * is not in the menu's child stack, so no current or future descendant can cover
+ * it, and `position: fixed` gives it the viewport's full height regardless of
+ * how tall the menu list happens to be.
+ *
+ * `left` tracks the menu's width rather than assuming 160px: WordPress folds the
+ * menu to 36px both by choice (`body.folded`) and automatically between 783 and
+ * 960px (`body.auto-fold`). Below 783px the menu leaves the flow entirely and
+ * there is no seam to mark, so the whole thing is scoped above that breakpoint.
+ *
+ * z-index sits above #wpcontent but below the 9990 WordPress gives submenu
+ * flyouts, so a flyout still overlaps the line rather than being cut by it.
+ */
+@media screen and (min-width: 783px) {
+  .dark #adminmenuback::after {
+    content: "";
+    position: fixed;
+    top: 32px;
+    bottom: 0;
+    left: 160px;
+    width: 1px;
+    background-color: var(--sidebar-border);
+    z-index: 9989;
+    pointer-events: none;
+  }
+
+  .dark body.folded #adminmenuback::after {
+    left: 36px;
+  }
+}
+
+@media screen and (min-width: 783px) and (max-width: 960px) {
+  .dark body.auto-fold #adminmenuback::after {
+    left: 36px;
+  }
+}
+
+/*
+ * The switch takes the palette's accent, not its button fill.
+ *
+ * `--primary` is `btn_bg`, and that is right for buttons: a fill sized to hold
+ * text, chosen to sit on the page background. It is the wrong job for a switch
+ * track, which is a small block of colour read at a glance against a card.
+ * Measured against each palette's card colour, `btn_bg` lands at a contrast
+ * ratio between 1.21 and 2.86 — the toggles did not look wrong so much as
+ * disappear. `link_color`, which `--ring` carries, ranges from 4.29 to 14.50
+ * across the same palettes because an accent is meant to be seen.
+ *
+ * Scoped to the checked state only. The unchecked track keeps `--input`, so on
+ * and off stay distinguishable by more than brightness alone.
+ */
+.dark [data-slot="switch"][data-state="checked"] {
+  background-color: var(--ring) !important;
+}
+
+/*
+ * The thumb has to be read against the TRACK, not against the card.
+ *
+ * Its default is `--primary-foreground`, which is `btn_text_color` — the colour
+ * a palette picks to sit on its button fill. Against the accent track above it
+ * measures 1.61 on Tidal Frost, so the moving part of the control disappeared
+ * into the part that does not move, and the switch stopped reading as a switch.
+ * `--background` is the page's own dark, which every palette guarantees to be
+ * far from its accent: 8.68 on the same palette.
+ */
+.dark [data-slot="switch-thumb"][data-state="checked"] {
+  background-color: var(--background) !important;
+}
+
+.dark #wpadminbar {
+  box-shadow: inset 0 -1px 0 var(--sidebar-border);
+}
+
+.dark #adminmenu a,
+.dark #adminmenu .wp-submenu a,
+.dark #adminmenu div.wp-menu-name {
+  color: var(--sidebar-foreground) !important;
+}
+
+/* Icons are a font, so they follow `color` — but at a lower emphasis. */
+.dark #adminmenu div.wp-menu-image::before {
+  color: var(--muted-foreground) !important;
+}
+
+.dark #adminmenu li.menu-top:hover,
+.dark #adminmenu li.opensub > a.menu-top,
+.dark #adminmenu li > a.menu-top:focus {
+  background-color: var(--sidebar-accent) !important;
+  color: var(--sidebar-accent-foreground) !important;
+}
+
+/*
+ * The current item keeps its emphasis, but as a border rather than a fill: a
+ * filled highlight in an arbitrary palette colour is where contrast against the
+ * label is most likely to fail.
+ */
+.dark #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+.dark #adminmenu li.current a.menu-top,
+.dark #adminmenu .wp-menu-arrow,
+.dark #adminmenu .wp-has-current-submenu .wp-submenu .wp-submenu-head {
+  background-color: var(--sidebar-accent) !important;
+  color: var(--sidebar-accent-foreground) !important;
+  box-shadow: inset 3px 0 0 0 var(--ring);
+}
+
+.dark #adminmenu .wp-submenu li.current a,
+.dark #adminmenu a.current {
+  color: var(--sidebar-accent-foreground) !important;
+  font-weight: 600;
+}
+
+.dark #wpadminbar,
+.dark #wpadminbar .ab-sub-wrapper,
+.dark #wpadminbar .menupop .ab-sub-wrapper {
+  background-color: var(--sidebar) !important;
+}
+
+.dark #wpadminbar .ab-item,
+.dark #wpadminbar a.ab-item,
+.dark #wpadminbar > #wp-toolbar span.ab-label,
+.dark #wpadminbar .ab-icon::before,
+.dark #wpadminbar .ab-item::before {
+  color: var(--sidebar-foreground) !important;
+}
+
+/*
+ * Darkify's own admin-bar switch is excluded from the hover fill, and the
+ * exclusion is load-bearing rather than cosmetic.
+ *
+ * That control is not a normal toolbar item: its icon is an SVG *mask*, and the
+ * shape is painted by `background-color: #fff` on the .ab-item
+ * (src/assets/css/client_main.css). A hover rule that sets background-color on
+ * .ab-item therefore does not tint a background behind the icon — it repaints
+ * the icon itself, dark-on-dark, and the switch vanishes into a blob.
+ */
+.dark #wpadminbar .menupop:not(.darkify_admin_bar_switch_container):hover .ab-item,
+.dark
+  #wpadminbar
+  .ab-top-menu
+  > li:not(.darkify_admin_bar_switch_container):hover
+  > .ab-item {
+  background-color: var(--sidebar-accent) !important;
+  color: var(--sidebar-accent-foreground) !important;
+}
+
+/*
+ * The switch icon's fill, as a token rather than the hardcoded white it carries
+ * by default, so it stays legible against whichever palette is painting the bar.
+ */
+.dark #wpadminbar .darkify_admin_bar_switch_container .ab-item {
+  background-color: var(--sidebar-foreground) !important;
+}
+
+.dark #wpadminbar .darkify_admin_bar_switch_container:hover .ab-item {
+  background-color: var(--ring) !important;
+}
+
+.dark #collapse-button,
+.dark #collapse-button .collapse-button-icon::after,
+.dark #collapse-button .collapse-button-label {
+  color: var(--sidebar-foreground) !important;
+}
+
+/*
+ * Sticky header — it must never scroll up underneath the wp-admin bar.
+ *
+ * WordPress core (wp-includes/css/admin-bar.css) gives #wpadminbar THREE
+ * distinct behaviours, so the sticky offset needs all three to match. Note the
+ * two breakpoints are different values — that is the subtle part:
+ *
+ *   > 782px      position: fixed, 32px tall  → stick below it, at 32px
+ *   601–782px    position: fixed, 46px tall  → still fixed, but taller: 46px
+ *                (`@media (max-width: 782px) { #wpadminbar { height: 46px } }`)
+ *   <= 600px     position: absolute          → it scrolls away with the page,
+ *                (`@media (max-width: 600px) { #wpadminbar { position:absolute } }`)
+ *                so the header sticks to the very top.
+ *
+ * Collapsing this to a single `<=782px → top: 0` rule is what puts the header
+ * under the bar on tablet-width admin screens: the bar is still FIXED there.
+ */
+#darkify_react .darkify-app-header {
+  position: sticky;
+  top: 32px;
+  z-index: 30;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+@media screen and (max-width: 782px) {
+  #darkify_react .darkify-app-header {
+    top: 46px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #darkify_react .darkify-app-header {
+    top: 0;
+  }
+}
+
+/*
+ * Sticky elements that park directly BELOW the wp-admin bar — the settings
+ * card's content header (its title/sub-tab + Save/Reset) and the in-card section
+ * rail.
+ *
+ *   > 782px    32px
+ *   601–782px  46px
+ *   <= 600px   0px
+ */
+#darkify_react .darkify-below-header {
+  position: sticky;
+  top: 32px;
+  z-index: 20;
+}
+
+@media screen and (max-width: 782px) {
+  #darkify_react .darkify-below-header {
+    top: 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #darkify_react .darkify-below-header {
+    top: 0;
+  }
+}
+
+/*
+ * The section rail sticks directly below the wp-admin bar — the toolbar sits
+ * BESIDE it (in the content region), so the rail's header lines up with the toolbar.
+ *
+ * `height` (not `min-height`): the rail owns exactly one viewport of space and
+ * never grows past it, so its brand header stays pinned at the top while the
+ * nav list below scrolls INSIDE it (see AppSidebar's RailBody — the scroll
+ * lives on the inner list wrapper, `.darkify-rail-scroll`). With `min-height`
+ * the rail simply grew taller than the screen and the whole page scrolled to
+ * reach the rest, which scrolled the logo out of view with it.
+ *
+ * The scroll region is deliberately the INNER wrapper, not this element: a
+ * `position: sticky` box that is ALSO its own scroll container is a known
+ * wheel-scroll hit-testing trouble spot across browsers (an earlier version of
+ * this rule put `overflow-y: auto` here and silently refused to scroll at all).
+ * Sticky positioning and internal scrolling on two different elements is the
+ * arrangement that works.
+ *
+ * This is safe from the "blank space" problem a fixed-height nav used to cause
+ * (dragging the flex sibling — the content column — along with it, so a short
+ * tab like Scroll Bar showed a tall empty block below its own short content):
+ * that stretching came from the flex row's `align-items`, not from the rail's
+ * own height — the row (see SettingsPage.jsx) uses `items-start`, so only THIS
+ * element is affected by its own height; the content column still sizes to its
+ * own content either way.
+ */
+@media screen and (min-width: 768px) {
+  #darkify_react .darkify-rail-sticky {
+    position: sticky;
+    top: 32px; /* 32 (admin bar) */
+    align-self: flex-start;
+    height: calc(100vh - 32px);
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 782px) {
+  #darkify_react .darkify-rail-sticky {
+    top: 46px; /* 46 (admin bar) */
+    height: calc(100vh - 46px);
+  }
+}
+
+/*
+ * The rail's scrolling nav list (everything below the pinned brand header).
+ * Only painted while it actually overflows; kept slim and theme-aware so it
+ * reads as part of the sidebar rather than OS chrome. Firefox gets
+ * `scrollbar-width/color`; Chromium/WebKit get the ::-webkit-scrollbar rules.
+ */
+#darkify_react .darkify-rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  overscroll-behavior: contain;
+}
+
+#darkify_react .darkify-rail-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+#darkify_react .darkify-rail-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#darkify_react .darkify-rail-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+
+#darkify_react .darkify-rail-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: var(--muted-foreground);
+}
+
+/*
+ * The Get Help tab strip scrolls sideways on narrow screens, but its bar is
+ * only as tall as the sidebar's logo block — a visible horizontal scrollbar
+ * would eat into that and shove the active tab's underline off the bottom
+ * border it is supposed to sit on. Hidden, not removed: the strip still
+ * scrolls by wheel/trackpad/keyboard.
+ */
+#darkify_react .darkify-help-tabs {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#darkify_react .darkify-help-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * The card wrapping the rail + content row uses `overflow-clip` (see
+ * SettingsPage.jsx's comment on it — needed so the rail/toolbar stick to the
+ * viewport instead of the card). `clip`, unlike `visible`, still hard-clips
+ * anything taller than the card's own box — no scrollbar, nothing to scroll
+ * to reach it, just gone — and per spec it ALSO counts as a "scroll
+ * container" for a `position: sticky` descendant's positioning math, despite
+ * not actually being scrollable itself. That's the same class of bug
+ * StickyColumn.jsx was rewritten (to JS-driven positioning) to get away from
+ * — "position: sticky kept silently failing to stick... some ancestor's
+ * overflow/containing-block interaction." Rather than doing the same rewrite
+ * for the rail, this guarantees there's nothing left to clip in the first
+ * place: the row is floored to the same height the rail already wants for
+ * itself, so the card's box can never end up shorter than the rail's content
+ * on a short/resized window with several nav groups expanded.
+ */
+@media screen and (min-width: 768px) {
+  #darkify_react .darkify-settings-row {
+    min-height: calc(100vh - 32px);
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 782px) {
+  #darkify_react .darkify-settings-row {
+    min-height: calc(100vh - 46px);
+  }
+}
+
+/*
+ * The mobile nav sheet (AppHeader's MobileNav) — same admin-bar problem as the
+ * sticky header above, and the same three-tier answer.
+ *
+ * Radix portals the sheet to <body>, so it is NOT inside #darkify_react and
+ * cannot be scoped to it. It is `position: fixed; inset-y-0`, i.e. pinned to the
+ * viewport top, which parks its header underneath the admin bar and clips the
+ * title and close button. Inset it by the bar's height and shorten it to match
+ * so the bottom edge still lands on the viewport floor.
+ *
+ * Below 600px the bar is `position: absolute` and scrolls away with the page, so
+ * there is nothing to clear and the sheet takes the full height again.
+ */
+.darkify-mobile-sheet {
+  top: 32px;
+  height: calc(100% - 32px);
+}
+
+@media screen and (max-width: 782px) {
+  .darkify-mobile-sheet {
+    top: 46px;
+    height: calc(100% - 46px);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .darkify-mobile-sheet {
+    top: 0;
+    height: 100%;
+  }
+}
+
+/* Smooth page content transitions */
+#darkify_react main {
+  transition: opacity 0.15s ease-out;
+}
+
+/*
+ * WordPress core forms.css forces `min-height: 40px` on every admin <input>,
+ * which inflates every shadcn <Input> past the design system's h-9 (36px),
+ * leaving text inputs taller than the equally-sized <button>/<Select> controls
+ * next to them. Let the component's own Tailwind height win so all controls
+ * line up at 36px.
+ */
+#darkify_react [data-slot="input"] {
+  min-height: 0;
+}
+
+/*
+ * Theme-aware form controls. WordPress core forms.css sets a hard
+ * `background-color: #fff` and `color: #2c3338` on every admin input/textarea/
+ * select with `input[type=...]` specificity, which beats Tailwind's
+ * `bg-transparent`/`text-foreground` classes — so in dark mode the fields stay
+ * white. Re-assert the theme variables here, scoped to the app root (#id wins
+ * the specificity battle), so the controls follow light/dark like everything
+ * else. Native checkbox/radio are excluded (they have their own styling).
+ */
+#darkify_react
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
+    [type="color"]
+  ):not([type="file"]),
+#darkify_react textarea,
+#darkify_react select {
+  background-color: transparent;
+  color: var(--foreground);
+  border-color: var(--input);
+}
+
+#darkify_react input::placeholder,
+#darkify_react textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+/* Native <select> dropdown options render with OS colors; keep them readable. */
+#darkify_react select option {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
+/*
+ * wp-admin adds a global box-shadow "focus ring" to a:focus / button:focus
+ * (common.css). That ring — not `outline` — is what shows through, so Tailwind's
+ * `focus:outline-none` alone can't remove it. Neutralize it here, scoped to the
+ * app. shadcn's own focus-visible rings are !important and still win where the
+ * components intend to show them.
+ */
+#darkify_react a:focus,
+#darkify_react button:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/*
+ * Dark mode chrome. The `.dark` class is set on <html>, but the surrounding
+ * wp-admin chrome (body, content column) keeps WordPress's light background —
+ * which shows around the app. This stylesheet only loads on our screens, so
+ * it's safe to recolor that chrome to the app background while dark mode is
+ * active. Light mode and other admin pages are untouched. (#wpfooter is hidden
+ * outright above, so it no longer needs its own dark-mode theming here.)
+ */
+.dark body.wp-admin,
+.dark #wpwrap,
+.dark #wpcontent,
+.dark #wpbody,
+.dark #wpbody-content {
+  background-color: var(--background);
+}
+
+/*
+ * Native <input type="time"/date/datetime-local"> clock/calendar icon: the
+ * browser paints it near-black by default, which is invisible against a dark
+ * input background. `invert()` flips it to near-white in dark mode only.
+ */
+.dark input[type="time"]::-webkit-calendar-picker-indicator,
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/*
+ * Mobile nav sheet. Radix portals it to <body>, where it's position:fixed with
+ * inset-y-0 (top:0). The wp-admin bar (#wpadminbar) is fixed on top of that, so
+ * the first menu items hide behind it. Offset the sheet below the admin bar
+ * using WordPress's own heights (32px desktop, 46px at ≤782px). This selector
+ * is intentionally global (not scoped to the app root) because the sheet lives
+ * outside it; safe since this stylesheet only loads on our admin screen.
+ */
+.darkify-mobile-sheet {
+  margin-top: 32px !important;
+  bottom: auto !important;
+  height: calc(100% - 32px) !important;
+}
+
+@media screen and (max-width: 782px) {
+  .darkify-mobile-sheet {
+    margin-top: 46px !important;
+    height: calc(100% - 46px) !important;
+  }
+}
+
+/*
+ * Mobile section rail (AppSidebar's slide-in drawer). It is `position: fixed`
+ * inside the app root, and unlike the plain admin-bar-only sheet above, it
+ * must clear the app's OWN sticky toolbar (`.darkify-below-header`, ~64px)
+ * too — the toolbar stays visible/usable while the drawer is open (a
+ * persistent top bar + a drawer covering just the content below it), so the
+ * drawer has to start below both, not just the admin bar. `top`/`bottom`
+ * (not `inset-y-0`, which is removed on the element) so no Tailwind
+ * !important utility competes.
+ *
+ *   > 782px    32px (admin bar)  + 64px (toolbar) = 32px  — never hits; the
+ *              drawer only shows below 768px, so this is just a safe default.
+ *   601–782px  46px (admin bar)  + 64px (toolbar) = 110px
+ *   <= 600px    0px (admin bar,                    =  64px
+ *               `position: absolute` here — no fixed
+ *               space to clear, see the "Sticky
+ *               header" note above) + 64px (toolbar)
+ *
+ * This used to be missing the <=600px tier entirely, so at that width the
+ * drawer kept using the 110px built for the 601–782px tier — 46px more than
+ * needed once the admin bar stops being fixed, leaving a visible gap above
+ * the drawer (and shrinking its own usable height by that same 46px, which
+ * is what made the bottom of the nav list unreachable).
+ */
+#darkify_react .darkify-mobile-rail {
+  top: 32px;
+  bottom: 0;
+}
+
+@media screen and (max-width: 782px) {
+  #darkify_react .darkify-mobile-rail {
+    top: 46px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #darkify_react .darkify-mobile-rail {
+    top: 46px;
+  }
+}
+
+/* ── Responsive table ─────────────────────────────────────────────────────── */
+@media screen and (max-width: 640px) {
+  #darkify_react table th,
+  #darkify_react table td {
+    padding-inline: 12px;
+    padding-block: 10px;
+  }
+}
+
+@keyframes dfs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*
+ * Settings search (Cmd/Ctrl+K): the brief highlight a field gets after being
+ * jumped to from a search result — a ring that fades in then out, so the
+ * landed-on field is obvious without a jarring background-color swap.
+ */
+@keyframes darkify-field-flash {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+  15%,
+  70% {
+    box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--ring) 45%, transparent);
+  }
+}
+
+/*
+ * `inset` ring, not an outset one: the field rows live inside a card with
+ * `overflow-hidden` (rounded corners + divider clipping), which would clip an
+ * outset ring at the card edges — the "cut" highlight. An inset ring draws
+ * inside the row, so it stays fully visible.
+ */
+.darkify-field-highlight {
+  border-radius: var(--radius);
+  animation: darkify-field-flash 1.6s ease-out;
+}
+
+/*
+ * Live-preview reload indicator. The FIRST load shows a skeleton (there's no
+ * content yet); every later reload keeps the already-rendered frame visible and
+ * runs this thin indeterminate bar across the top instead — the GitHub/YouTube
+ * pattern — so tweaking a setting reads as "refreshing", not "blanked out".
+ * A single segment sweeps left→right on a track, sized/positioned in %.
+ */
+@keyframes darkify-preview-progress {
+  0% {
+    left: -35%;
+    width: 35%;
+  }
+  60% {
+    left: 100%;
+    width: 45%;
+  }
+  100% {
+    left: 100%;
+    width: 45%;
+  }
+}
+
+.darkify-preview-progress-bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--primary);
+  animation: darkify-preview-progress 1.1s ease-in-out infinite;
+}
+
+/* WordPress's CodeMirror (wp.codeEditor) in the Custom CSS / JS fields:
+   dark, to match the editor frame. See components/CodeEditor.jsx. */
+.darkify-code-editor .CodeMirror {
+  height: auto;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.darkify-code-editor .CodeMirror-gutters {
+  background: #1e1e1e;
+  border-right: 1px solid #374151;
+}
+.darkify-code-editor .CodeMirror-linenumber { color: #858585; }
+.darkify-code-editor .CodeMirror-cursor { border-left-color: #f5f5f5; }
+.darkify-code-editor .CodeMirror-selected,
+.darkify-code-editor .CodeMirror-focused .CodeMirror-selected { background: #264f78; }
+.darkify-code-editor .CodeMirror-activeline-background { background: #2a2d2e; }
+.darkify-code-editor .CodeMirror-matchingbracket { color: #fff !important; outline: 1px solid #888; }
+.darkify-code-editor .cm-comment { color: #6a9955; }
+.darkify-code-editor .cm-keyword,
+.darkify-code-editor .cm-def { color: #569cd6; }
+.darkify-code-editor .cm-string,
+.darkify-code-editor .cm-string-2 { color: #ce9178; }
+.darkify-code-editor .cm-number { color: #b5cea8; }
+.darkify-code-editor .cm-property { color: #9cdcfe; }
+.darkify-code-editor .cm-variable,
+.darkify-code-editor .cm-variable-2 { color: #9cdcfe; }
+.darkify-code-editor .cm-variable-3,
+.darkify-code-editor .cm-type,
+.darkify-code-editor .cm-builtin,
+.darkify-code-editor .cm-qualifier,
+.darkify-code-editor .cm-tag { color: #d7ba7d; }
+.darkify-code-editor .cm-atom { color: #569cd6; }
+.darkify-code-editor .cm-operator,
+.darkify-code-editor .cm-meta { color: #d4d4d4; }
+.darkify-code-editor .cm-error { color: #f48771; }
