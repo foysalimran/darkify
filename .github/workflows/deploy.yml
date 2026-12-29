@@ -6,11 +6,31 @@ on:
       - '*.*.*' # e.g. 2.2.5 (no "v" prefix)
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  # Release gate: the deploy job runs only when php72 passed on the exact
+  # commit being tagged.
+  gate:
+    name: Required checks on the tagged commit
+    runs-on: ubuntu-latest
+    permissions:
+      checks: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: php72 passed on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/require-checks.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA" php72
+
   deploy:
     name: Deploy
+    needs: gate
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     # environment: wordpress-org
     steps:
