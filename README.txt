@@ -383,7 +383,7 @@ Darkify does not collect personal data and stores user preferences locally in th
 Yes. Every switch (floating, menu, shortcode, Gutenberg block and Elementor widget) is a real button. Visitors can reach it with the Tab key and turn dark mode on or off with Enter or Space. Screen readers announce it as "Dark mode" together with whether it is on or off. Keyboard focus shows a visible outline, and the switch animations follow the visitor's "Reduce motion" setting.
 
 == Changelog ==
-= 2.3.0 – 28 December 2026 =
+= 2.3.0 – 29 December 2026 =
 * New: Palette Generator. Pick one brand color and get a complete dark palette in three looks: Balanced, Soft or True black. No AI needed.
 * New: Describe the palette you want in words, using the AI provider you connected to WordPress (WordPress 7.0 or later). Text that would be hard to read is corrected automatically.
 * New: Settings Assistant. Say what you want, such as "dark from 8 pm to 6 am", and check the suggested settings before you save them. Needs a connected AI provider.
