@@ -3,6 +3,7 @@
 namespace ThemeAtelier\Darkify\Frontend;
 
 use ThemeAtelier\Darkify\Includes\Darkify;
+use ThemeAtelier\Darkify\Includes\DarkifyUtils;
 
 // If this file is called directly, abort.
 if (!defined('WPINC')) {
@@ -54,7 +55,7 @@ if (!class_exists('DarkifyShortcode')) {
             $switch_light_mode_color = !empty($switch_icon_color) ? $switch_icon_color['switch_light_mode_color'] : '#ffffff';
             $switch_dark_mode_color = !empty($switch_icon_color) ? $switch_icon_color['switch_dark_mode_color'] : '#121116';
 
-            $atts = shortcode_atts(array(
+            $defaults = array(
                 'switch' => '1',
                 'switch_size' => '100',
                 'light_mode_bg' =>  $switch_light_mode_bg,
@@ -65,7 +66,8 @@ if (!class_exists('DarkifyShortcode')) {
                 'border_radius' => $switch_border_radius,
                 'light_mode_color' =>  $switch_light_mode_color,
                 'dark_mode_color' => $switch_dark_mode_color,
-            ), $atts);
+            );
+            $atts = DarkifyUtils::safe_style_atts(shortcode_atts($defaults, $atts), $defaults);
 
             return $this->darkify_client_view_maker($atts);
         }
@@ -100,7 +102,7 @@ if (!class_exists('DarkifyShortcode')) {
             } elseif ($switcher_number === '5') {
                 $switcher_number = 'orbit';
             }
-            $switch_size = $atts['switch_size'] / 100;
+            $switch_size = DarkifyUtils::switch_scale($atts['switch_size']);
             // switcher_wrapper() escapes each dynamic value internally, so its
             // returned markup is safe to print as-is.
             echo Darkify::switcher_wrapper('shortcode', $unique_id, $switcher_number, $switch_size); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

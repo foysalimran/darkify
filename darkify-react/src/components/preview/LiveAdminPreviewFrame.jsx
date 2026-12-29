@@ -34,7 +34,7 @@ const RELOAD_DEBOUNCE_MS = 350;
 // switch style/size/position, animations, toggles, custom CSS, menu switch,
 // accessibility, media — is server-rendered and does need a reload.
 const COLOR_FIELD_RE =
-  /^(color_pallets$|dark_mode_(color|link_color|input_color|border_color|btn_color)_set)/;
+  /^(color_pallets$|custom_palette$|dark_mode_(color|link_color|input_color|border_color|btn_color)_set)/;
 
 // Height of the visible preview stage.
 const PREVIEW_HEIGHT = 560;

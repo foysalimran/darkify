@@ -14,6 +14,7 @@
 namespace ThemeAtelier\Darkify\Admin\Views;
 
 use ThemeAtelier\Darkify\Admin\Schema\SchemaRegistry as Darkify;
+use ThemeAtelier\Darkify\Includes\Palette;
 
 class ColorControl
 {
@@ -112,13 +113,40 @@ class ColorControl
                                                 'name'     => esc_html__('Crimson Veil', 'darkify'),
                                                 'pro_only'     => true,
                                             ),
+                                            // The palette made by the generator below. The admin
+                                            // shows this tile once there is one.
+                                            Palette::PRESET_KEY => array(
+                                                'colors'    => array(),
+                                                'name'      => esc_html__('My palette', 'darkify'),
+                                                'generated' => true,
+                                            ),
                                         ),
                                         'default' => 'set1',
                                     ),
                                     array(
                                         'type'          => 'heading',
+                                        'title'         => esc_html__('Make Your Own Palette', 'darkify'),
+                                        'section_start' => true,
+                                    ),
+                                    array(
+                                        'id'    => Palette::OPTION_FIELD,
+                                        'type'  => 'palette_generator',
+                                        'title' => esc_html__('Palette Generator', 'darkify'),
+                                    ),
+                                    array(
+                                        'type'          => 'heading',
+                                        'title'         => esc_html__('Readability', 'darkify'),
+                                        'section_start' => true,
+                                    ),
+                                    array(
+                                        'type'  => 'readability',
+                                        'title' => esc_html__('Contrast Check', 'darkify'),
+                                    ),
+                                    array(
+                                        'type'          => 'heading',
                                         'title'         => esc_html__('Customize Selected Preset', 'darkify'),
                                         'section_start' => true,
+                                        'dependency'    => array('color_pallets', '!=', Palette::PRESET_KEY, 'all'),
                                     ),
 
                                     // color pallate set 1
@@ -268,7 +296,7 @@ class ColorControl
                                         'dependency' => array('color_pallets', '==', 'set3', 'all'),
                                         'default' => array(
                                             'text' => '#B1BBD8',
-                                            'color' => '#8071fb',
+                                            'color' => '#958ffd',
                                             'hover' => '#B1BBD8',
                                         ),
                                     ),
@@ -328,7 +356,7 @@ class ColorControl
                                         'class' => 'only_pro',
                                         'dependency' => array('color_pallets', '==', 'set3', 'all'),
                                         'default' => array(
-                                            'color' => '#4E478D',
+                                            'color' => '#494187',
                                             'background' => '#B1BBD8',
                                             'hover_color' => '#B1BBD8',
                                             'hover_background' => '#2A264D',
@@ -703,7 +731,7 @@ class ColorControl
 
                                         'default' => array(
                                             'text' => '#c09dc2',
-                                            'color' => '#c832d4',
+                                            'color' => '#cf3adb',
                                             'hover' => '#c09dc2',
                                         ),
                                     ),
