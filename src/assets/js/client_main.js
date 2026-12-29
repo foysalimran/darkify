@@ -878,6 +878,8 @@ function darkify_is_dark() {
     .classList.contains("darkify_dark_mode_enabled");
 }
 
+var darkify_stripped_selectors = Object.create(null);
+
 /**
  * Drop pseudo-element entries from a comma-separated selector list.
  *
@@ -890,7 +892,11 @@ function darkify_is_dark() {
  */
 function darkify_strip_pseudo_elements(selector) {
   if (!selector) return selector;
-  return selector
+  // The same few lists are asked about for every element on the page.
+  if (darkify_stripped_selectors[selector] !== undefined) {
+    return darkify_stripped_selectors[selector];
+  }
+  return (darkify_stripped_selectors[selector] = selector
     .split(",")
     .map(function (s) {
       return s.trim();
@@ -900,7 +906,7 @@ function darkify_strip_pseudo_elements(selector) {
         s,
       );
     })
-    .join(", ");
+    .join(", "));
 }
 
 /**
@@ -1090,6 +1096,14 @@ function darkify_editable_host(node) {
 function darkify_is_off_limits(element) {
   if (!element || element.nodeType !== 1 || !element.closest) {
     return false;
+  }
+
+  // Answered once per element per batch: `isContentEditable` below makes the
+  // browser bring styles up to date, so asking again after a write is a forced
+  // recalculation. See darkify_process_batch().
+  var reads = darkify_reads_for(element);
+  if (reads) {
+    return reads.off_limits;
   }
 
   if (element.closest(".darkify_switch, .darkify_ignore")) {
@@ -1423,7 +1437,10 @@ function darkify_capture_override_sources(element, computedStyle) {
     return;
   }
 
-  var store = function (node, style) {
+  // Collected first and written after the last read: an attribute written
+  // between two reads makes the browser recalculate styles for the second.
+  var found = [];
+  var read = function (node, style) {
     // The walk that reaches here may have started on an allowed ancestor, and
     // this recursion visits its whole subtree — so an off-limits section can be
     // stamped from the outside even though the engine never processes it
@@ -1435,7 +1452,7 @@ function darkify_capture_override_sources(element, computedStyle) {
       return;
     }
     var s = style || window.getComputedStyle(node, null);
-    node.dataset.darkifyOverrideSrc = JSON.stringify({
+    var colours = JSON.stringify({
       "background-color": s.backgroundColor,
       color: s.color,
       "border-top-color": s.borderTopColor,
@@ -1443,15 +1460,19 @@ function darkify_capture_override_sources(element, computedStyle) {
       "border-bottom-color": s.borderBottomColor,
       "border-left-color": s.borderLeftColor,
     });
+    found.push([node, colours]);
   };
 
-  store(element, computedStyle);
+  read(element, computedStyle);
 
-  if (!element.querySelectorAll) {
-    return;
+  if (element.querySelectorAll) {
+    element.querySelectorAll("*").forEach(function (node) {
+      read(node);
+    });
   }
-  element.querySelectorAll("*").forEach(function (node) {
-    store(node);
+
+  found.forEach(function (entry) {
+    entry[0].dataset.darkifyOverrideSrc = entry[1];
   });
 }
 
@@ -1498,6 +1519,8 @@ function darkify_process_color_overrides(element) {
     }
 
     var style = window.getComputedStyle(element, null);
+    var reads = darkify_reads_for(element);
+    var drawn = reads && reads.drawn_borders;
     var source = {};
     if (element.dataset.darkifyOverrideSrc) {
       try {
@@ -1516,7 +1539,10 @@ function darkify_process_color_overrides(element) {
           : prop === "color"
             ? "text"
             : "border";
-      if (role === "border" && !darkify_border_side_is_drawn(element, prop, style)) {
+      if (
+        role === "border" &&
+        !(drawn ? drawn[prop] : darkify_border_side_is_drawn(element, prop, style))
+      ) {
         return;
       }
       var raw = source[prop] || style.getPropertyValue(prop);
@@ -1947,12 +1973,14 @@ function darkify_process_shadow(element) {
       return;
     }
 
-    var style = window.getComputedStyle(element, null);
+    var reads = darkify_reads_for(element);
+    var style =
+      reads && reads.shadows ? null : window.getComputedStyle(element, null);
     var values = {};
     var found = false;
 
     DARKIFY_SHADOW_PROPS.forEach(function (prop) {
-      var value = style.getPropertyValue(prop);
+      var value = style ? style.getPropertyValue(prop) : reads.shadows[prop];
       if (!value || value === "none") {
         return;
       }
@@ -2021,6 +2049,10 @@ function darkify_process_shadow(element) {
 function darkify_is_mask_icon(element, style) {
   if (!element || !style) {
     return false;
+  }
+  var reads = darkify_reads_for(element);
+  if (reads) {
+    return reads.mask_icon;
   }
   var mask =
     style.maskImage ||
@@ -2224,7 +2256,9 @@ function darkify_process_overlay_background(element) {
       return;
     }
 
-    var style = window.getComputedStyle(element, null);
+    var reads = darkify_reads_for(element);
+    var style =
+      (reads && reads.overlay) || window.getComputedStyle(element, null);
     if (darkify_is_mask_icon(element, style)) {
       // Its background is icon ink, handled by darkify_process_icon_color().
       return;
@@ -2355,10 +2389,14 @@ function darkify_walk_roots(roots) {
   darkify_debug_count("incremental_walks");
   darkify_debug_time("walk_ms", function () {
   darkify_suspend_class_watch(function () {
-    roots.forEach(function (root) {
-      if (!root.isConnected) {
-        return;
-      }
+    // Every new node from every root goes into one batch. A set, because one
+    // root can sit inside another.
+    var elements = new Set();
+    var connected = roots.filter(function (root) {
+      return root.isConnected;
+    });
+
+    connected.forEach(function (root) {
       // The root itself is a new node too, not just its descendants —
       // `querySelectorAll` below only reaches its descendants.
       //
@@ -2375,15 +2413,19 @@ function darkify_walk_roots(roots) {
           walkable = false;
         }
         if (walkable) {
-          darkify_process_element(root);
+          elements.add(root);
         }
       }
       if (root.querySelectorAll) {
         root.querySelectorAll(DARKIFY_WALK_SELECTOR).forEach(function (element) {
-          darkify_process_element(element);
+          elements.add(element);
         });
       }
+    });
 
+    darkify_process_batch(Array.from(elements));
+
+    connected.forEach(function (root) {
       // A subtree can be detached and later re-inserted wholesale — a chat
       // widget reopening its own greeting card, a cookie banner re-showing
       // itself — which fires the same "added" mutation a brand new node
@@ -2726,6 +2768,7 @@ function darkify_state_sweep() {
   darkify_debug_count("state_sweeps");
   darkify_debug_time("sweep_ms", function () {
   darkify_suspend_class_watch(function () {
+  darkify_with_sweep_reads(function () {
     {
       document
         .querySelectorAll(".darkify_processed")
@@ -2744,14 +2787,19 @@ function darkify_state_sweep() {
             // `background-image`, the `background-size: 100% 100%` the wash
             // brings with it stays behind and stretches the glyph across the
             // whole control.
-            var darkify_sweep_style = window.getComputedStyle(element, null);
+            var darkify_sweep_reads = darkify_reads_for(element);
+            var darkify_sweep_style =
+              darkify_sweep_reads || window.getComputedStyle(element, null);
             var darkify_sweep_bg = darkify_sweep_style.backgroundImage;
             if (
               darkify_sweep_bg &&
               darkify_sweep_bg.indexOf("data:image/svg+xml") !== -1
             ) {
               darkify_process_icon_background(element, darkify_sweep_style);
-            } else if (darkify_enable_bg_image_darken === "1") {
+            } else if (
+              darkify_enable_bg_image_darken === "1" &&
+              (!darkify_sweep_reads || darkify_sweep_reads.has_picture)
+            ) {
               darkify_darken_bg_image(element, darken_level);
             }
             if (
@@ -2809,6 +2857,7 @@ function darkify_state_sweep() {
           darkify_process_deterministic_fixes(element);
         });
     }
+  });
   }, true);
   });
 }
@@ -3516,18 +3565,20 @@ function darkify_walk_iframe_root(root) {
   }
 
   if (root.querySelectorAll) {
-    root
-      .querySelectorAll(DARKIFY_WALK_SELECTOR)
-      .forEach(darkify_process_iframe_element);
+    darkify_process_batch(
+      Array.from(root.querySelectorAll(DARKIFY_WALK_SELECTOR)),
+      true,
+    );
   }
 }
 
 /** Flat pass over every not-yet-styled element in the iframe document. */
 function darkify_walk_iframe_all(iframeDoc) {
   if (!iframeDoc.documentElement) return;
-  iframeDoc
-    .querySelectorAll(DARKIFY_WALK_SELECTOR)
-    .forEach(darkify_process_iframe_element);
+  darkify_process_batch(
+    Array.from(iframeDoc.querySelectorAll(DARKIFY_WALK_SELECTOR)),
+    true,
+  );
 }
 
 /** Drain one iframe's queued roots on the next frame. Idempotent per frame. */
@@ -4932,17 +4983,28 @@ function darkify_pseudo_declarations(element, style, ownerStyle) {
  * `.darkify_dark_mode_enabled`, so the cascade does it.
  */
 function darkify_process_pseudo_surfaces(element, ownerStyle) {
+  var reads = darkify_reads_for(element);
+  darkify_write_pseudo_rules(
+    element,
+    reads && reads.pseudo_rules !== null
+      ? reads.pseudo_rules
+      : darkify_read_pseudo_rules(element, ownerStyle),
+  );
+}
+
+/** The rules an element's generated boxes need, or "". Reads only. */
+function darkify_read_pseudo_rules(element, ownerStyle) {
   if (DARKIFY_NO_GENERATED_BOX[element.nodeName.toLowerCase()]) {
-    return;
+    return "";
   }
   if (element.hasAttribute("data-darkify-pseudo")) {
-    return;
+    return "";
   }
   if (darkify_is_excluded_from_adaptation(element)) {
-    return;
+    return "";
   }
   if (darkify_pseudo_rule_count >= DARKIFY_PSEUDO_RULE_LIMIT) {
-    return;
+    return "";
   }
 
   var rules = "";
@@ -4985,7 +5047,12 @@ function darkify_process_pseudo_surfaces(element, ownerStyle) {
       "}";
   }
 
-  if (!rules) {
+  return rules;
+}
+
+/** Put an element's generated-box rules on the page and mark it as done. */
+function darkify_write_pseudo_rules(element, rules) {
+  if (!rules || darkify_pseudo_rule_count >= DARKIFY_PSEUDO_RULE_LIMIT) {
     return;
   }
 
@@ -5079,10 +5146,25 @@ function darkify_implement_secondary_bg() {
         element.classList.contains("darkify_style_bg_border") ||
         element.classList.contains("darkify_style_bg")
       ) {
+        // A button has its own colours and never keeps the secondary surface.
         const isDifferentSecondaryBg =
+          !element.classList.contains("darkify_style_button") &&
           maxAreaElement !== element.dataset.darkify_secondary_bg_finder;
         if (isDifferentSecondaryBg) {
+          // Recorded as this engine's own output, or the class watcher takes
+          // it for an outside change and processes every one of these elements
+          // a second time straight after the page has loaded. Not for a
+          // see-through panel: its colour is written inline from what it looked
+          // like mid-load, and that second look is what puts it right.
+          const settled =
+            !element.hasAttribute("data-darkify_alpha_bg") &&
+            element.dataset.darkify_preserved_classes ===
+            element.classList.toString();
           element.classList.add("darkify_style_secondary_bg");
+          if (settled) {
+            element.dataset.darkify_preserved_classes =
+              element.classList.toString();
+          }
         }
       }
       delete element.dataset.darkify_secondary_bg_finder;
@@ -5425,32 +5507,50 @@ function darkify_border_side_paints(style, side) {
  *                  the design draws no border at all.
  */
 function darkify_border_color_for_classification(element, style) {
-  var painted = "";
+  return darkify_apply_border_reading(element, darkify_read_borders(style));
+}
+
+/** The first painted border colour, and which sides only take up space. */
+function darkify_read_borders(style) {
+  var reading = { color: "rgba(0, 0, 0, 0)", spacing: null };
+  var painted = false;
 
   for (var i = 0; i < DARKIFY_BORDER_SIDES.length; i++) {
     var side = DARKIFY_BORDER_SIDES[i];
-    var marker = "darkify_border_keep_" + side;
-
-    if (darkify_border_side_paints(style, side)) {
-      if (!painted) {
-        painted = style.getPropertyValue("border-" + side + "-color");
-      }
-      element.classList.remove(marker);
+    // Width without colour is spacing, and only spacing needs protecting — a
+    // side with no width paints nothing whatever colour it is given.
+    if (!(parseFloat(style.getPropertyValue("border-" + side + "-width")) > 0)) {
       continue;
     }
 
-    // Width without colour is spacing, and only spacing needs protecting — a
-    // side with no width paints nothing whatever colour it is given.
-    var occupies =
-      parseFloat(style.getPropertyValue("border-" + side + "-width")) > 0;
-    if (occupies) {
+    if (darkify_border_side_paints(style, side)) {
+      if (!painted) {
+        painted = true;
+        reading.color = style.getPropertyValue("border-" + side + "-color");
+      }
+      continue;
+    }
+
+    reading.spacing = reading.spacing || {};
+    reading.spacing[side] = true;
+  }
+
+  return reading;
+}
+
+/** Mark the spacing sides, clear the rest, and hand back the painted colour. */
+function darkify_apply_border_reading(element, reading) {
+  for (var i = 0; i < DARKIFY_BORDER_SIDES.length; i++) {
+    var side = DARKIFY_BORDER_SIDES[i];
+    var marker = "darkify_border_keep_" + side;
+    if (reading.spacing && reading.spacing[side]) {
       element.classList.add(marker);
-    } else {
+    } else if (element.classList.contains(marker)) {
       element.classList.remove(marker);
     }
   }
 
-  return painted || "rgba(0, 0, 0, 0)";
+  return reading.color;
 }
 
 /**
@@ -5722,6 +5822,283 @@ function darkify_release_no_transition(element) {
   }
 }
 
+/* ==========================================================================
+   Working in batches
+   --------------------------------------------------------------------------
+   Reading a computed style after writing a class makes the browser recalculate
+   styles on the spot. Visiting elements one at a time, each visit reading,
+   writing and reading again, costs that at least once per element: measured on
+   the darkifywp.com home page, about 3,000 recalculations for 1,700 elements.
+
+   A batch puts the same work in an order the browser can answer in a few goes:
+
+     1. read what classification needs, for every element
+     2. assign every element's classes
+     3. read what the inline fixes need, for every element
+     4. write every element's inline fixes
+
+   Nothing about what is decided changes, only when it is read. Step 3 cannot be
+   merged into step 1: a shadow or a generated box may use `currentColor`, which
+   has to be read after the class repaint, exactly as a single visit does.
+
+   A side effect worth knowing: step 1 sees the design's own values even where a
+   parent is about to be repainted, so an inherited value is never mistaken for
+   the design's.
+   ========================================================================== */
+
+/** What the current batch has read, by element. Null outside a batch. */
+var darkify_batch_reads = null;
+
+function darkify_reads_for(element) {
+  return darkify_batch_reads ? darkify_batch_reads.get(element) : undefined;
+}
+
+/** Classes this engine leaves on an element it has painted. */
+var DARKIFY_ENGINE_OUTPUT =
+  /(^|\s)darkify_(style_(all|bg|txt|border|secondary_bg)|border_keep_|gradient_flattened|shadow_neutralized|icon_recoloured|overlay_flattened|color_overridden)/;
+
+/**
+ * Whether an earlier visit's output is still on the element. It has to come off
+ * before the element is read, so such an element cannot be read ahead.
+ */
+function darkify_has_engine_output(element) {
+  return (
+    element.hasAttribute("data-darkify_alpha_bg") ||
+    DARKIFY_ENGINE_OUTPUT.test(element.getAttribute("class") || "")
+  );
+}
+
+/** Step 1 for one element. */
+function darkify_read_element(element, transitions_running) {
+  var reads = {
+    off_limits: darkify_is_off_limits(element),
+    mask_icon: false,
+    live_style: null,
+    shadows: null,
+    drawn_borders: null,
+    overlay: null,
+    pseudo_rules: null,
+  };
+  if (reads.off_limits) {
+    return reads;
+  }
+
+  var style = window.getComputedStyle(element, null);
+  if (transitions_running) {
+    style = darkify_settled_style(element, style);
+  }
+
+  reads.live_style = style;
+  reads.color = style.color;
+  reads.backgroundColor = style.backgroundColor;
+  reads.backgroundImage = style.backgroundImage;
+  reads.borderTopWidth = style.borderTopWidth;
+  reads.borders = darkify_read_borders(style);
+  reads.mask_icon = darkify_is_mask_icon(element, style);
+  return reads;
+}
+
+/** Step 3 for one element. Only what darkify_finish_element() will ask for. */
+function darkify_read_painted_element(element, reads, style) {
+  if (darkify_is_excluded_from_adaptation(element)) {
+    return;
+  }
+  if (style) {
+    reads.pseudo_rules = darkify_read_pseudo_rules(element, style);
+  }
+  if (darkify_is_dark()) {
+    var live = window.getComputedStyle(element, null);
+    darkify_read_fix_values(element, reads, live);
+  }
+}
+
+/** What the inline fixes look up in dark mode, shared by batch and sweep. */
+function darkify_read_fix_values(element, reads, style) {
+  if (!element.classList.contains("darkify_shadow_neutralized")) {
+    reads.shadows = {};
+    DARKIFY_SHADOW_PROPS.forEach(function (prop) {
+      reads.shadows[prop] = style.getPropertyValue(prop);
+    });
+  }
+  if (!element.classList.contains("darkify_overlay_flattened")) {
+    reads.overlay = {
+      backgroundColor: style.backgroundColor,
+      backgroundImage: style.backgroundImage,
+    };
+  }
+  if (darkify_has_color_overrides) {
+    reads.drawn_borders = {};
+    DARKIFY_OVERRIDE_PROPS.forEach(function (prop) {
+      if (prop.indexOf("border-") === 0) {
+        reads.drawn_borders[prop] = darkify_border_side_is_drawn(
+          element,
+          prop,
+          style,
+        );
+      }
+    });
+  }
+}
+
+/** Whether any CSS transition is running in the document `element` lives in. */
+function darkify_transitions_running(element) {
+  var doc = element.ownerDocument;
+  if (!doc || typeof doc.getAnimations !== "function") {
+    return true;
+  }
+  try {
+    return doc.getAnimations().some(function (animation) {
+      return !!animation.transitionProperty;
+    });
+  } catch (e) {
+    return true;
+  }
+}
+
+/**
+ * Run a dark/light sweep with everything it asks about each element read first.
+ *
+ * The sweep changes no classes that decide a colour, so one round of reads is
+ * enough. `has_picture` matters most: the darkener looks at an element and both
+ * of its generated boxes, for every element on the page, and nearly none of
+ * them has a picture. On the way back to light it only undoes its own work, so
+ * it is always let through there.
+ */
+function darkify_with_sweep_reads(fn) {
+  var outer_reads = darkify_batch_reads;
+  var all_reads = new Map();
+  var is_dark = darkify_is_dark();
+  darkify_batch_reads = null;
+
+  document
+    .querySelectorAll(".darkify_processed, [data-darkify-tracked]")
+    .forEach(function (element) {
+      var style = window.getComputedStyle(element, null);
+      var image = style.backgroundImage;
+      var reads = {
+        off_limits: darkify_is_off_limits(element),
+        mask_icon: darkify_is_mask_icon(element, style),
+        backgroundImage: image,
+        has_picture: true,
+        shadows: null,
+        drawn_borders: null,
+        overlay: null,
+        pseudo_rules: null,
+      };
+      if (is_dark) {
+        reads.has_picture = [
+          image,
+          window.getComputedStyle(element, "::before").backgroundImage,
+          window.getComputedStyle(element, "::after").backgroundImage,
+        ].some(function (value) {
+          return !!value && value.indexOf("url") !== -1;
+        });
+        darkify_read_fix_values(element, reads, style);
+      }
+      all_reads.set(element, reads);
+    });
+
+  darkify_batch_reads = all_reads;
+  try {
+    return fn();
+  } finally {
+    darkify_batch_reads = outer_reads;
+  }
+}
+
+/**
+ * Process many elements at once. Same result as calling
+ * darkify_process_element() on each, in order.
+ *
+ * @param {Element[]} elements
+ * @param {boolean} [tolerant] Skip an element that throws instead of stopping,
+ *                             for documents this page does not control.
+ */
+function darkify_process_batch(elements, tolerant) {
+  if (!elements.length) {
+    return;
+  }
+
+  var attempt = function (fn) {
+    if (!tolerant) {
+      return fn();
+    }
+    try {
+      return fn();
+    } catch (e) {
+      return null;
+    }
+  };
+
+  var outer_reads = darkify_batch_reads;
+  var suppressed = [];
+  darkify_batch_reads = null;
+
+  try {
+    var targets = elements;
+
+    // Same rule as darkify_process_element(): outside a whole-document pass,
+    // these are nodes being coloured for the first time, and the colour has to
+    // land without a transition.
+    if (!darkify_pass_is_whole_document) {
+      targets = elements.filter(function (element) {
+        return !darkify_is_off_limits(element);
+      });
+      targets.forEach(function (element) {
+        element.classList.add("darkify_no_transition");
+        suppressed.push(element);
+      });
+      if (!targets.length) {
+        return;
+      }
+    }
+
+    var transitions_running = darkify_transitions_running(targets[0]);
+    var all_reads = new Map();
+    targets.forEach(function (element) {
+      if (darkify_has_engine_output(element)) {
+        return;
+      }
+      attempt(function () {
+        all_reads.set(element, darkify_read_element(element, transitions_running));
+      });
+    });
+    darkify_batch_reads = all_reads;
+
+    var plans = [];
+    targets.forEach(function (element) {
+      attempt(function () {
+        if (darkify_is_off_limits(element)) {
+          return;
+        }
+        darkify_debug_count("elements_processed");
+        var plan = darkify_classify_element(element);
+        if (plan) {
+          plans.push({ element: element, plan: plan });
+        }
+      });
+    });
+
+    plans.forEach(function (item) {
+      var reads = all_reads.get(item.element);
+      if (reads) {
+        attempt(function () {
+          darkify_read_painted_element(item.element, reads, item.plan.style);
+        });
+      }
+    });
+
+    plans.forEach(function (item) {
+      attempt(function () {
+        darkify_finish_element(item.element, item.plan);
+      });
+    });
+  } finally {
+    darkify_batch_reads = outer_reads;
+    suppressed.forEach(darkify_release_no_transition);
+  }
+}
+
 /**
  * Process one element, suppressing its transitions only when that is right.
  *
@@ -5890,18 +6267,38 @@ function darkify_settled_style(element, computedStyle) {
 }
 
 function darkify_process_element_settled(element) {
+  var plan = darkify_classify_element(element);
+  if (plan) {
+    darkify_finish_element(element, plan);
+  }
+}
+
+/**
+ * First half of an element's visit: what it is, and the classes that says.
+ *
+ * Returns what darkify_finish_element() needs for the second half, or null when
+ * the element is to be left as it is.
+ */
+function darkify_classify_element(element) {
   // Before any style read: everything under an app that themes itself is left
   // exactly as that app painted it.
   if (darkify_in_self_themed_subtree(element)) {
-    return;
+    return null;
   }
 
-  var computedStyle = window.getComputedStyle(element, null);
+  // Set when this visit is part of a batch: everything below was then read
+  // before the batch wrote anything. See darkify_process_batch().
+  var reads = darkify_reads_for(element);
+  var computedStyle = reads
+    ? reads.live_style
+    : window.getComputedStyle(element, null);
 
   // Anything mid transition reads as the colour it is heading for, so the
   // mapping below is made from the design's value and not from whichever
   // animation frame this pass happened to land on.
-  computedStyle = darkify_settled_style(element, computedStyle);
+  if (!reads) {
+    computedStyle = darkify_settled_style(element, computedStyle);
+  }
 
   var old_transition = "";
 
@@ -5910,90 +6307,91 @@ function darkify_process_element_settled(element) {
   //   // element.style.setProperty("transition", "none");
   // }
 
-  if (
-    element.classList.contains("darkify_style_all") ||
-    element.classList.contains("darkify_style_bg_txt") ||
-    element.classList.contains("darkify_style_bg_border") ||
-    element.classList.contains("darkify_style_txt_border") ||
-    element.classList.contains("darkify_style_bg") ||
-    element.classList.contains("darkify_style_txt") ||
-    element.classList.contains("darkify_style_border") ||
-    element.classList.contains("darkify_style_secondary_bg")
-  ) {
-    element.classList.remove("darkify_style_all");
-    element.classList.remove("darkify_style_bg_txt");
-    element.classList.remove("darkify_style_bg_border");
-    element.classList.remove("darkify_style_txt_border");
-    element.classList.remove("darkify_style_bg");
-    element.classList.remove("darkify_style_txt");
-    element.classList.remove("darkify_style_border");
-    element.classList.remove("darkify_style_secondary_bg");
-  }
+  if (darkify_has_engine_output(element)) {
+    if (
+      element.classList.contains("darkify_style_all") ||
+      element.classList.contains("darkify_style_bg_txt") ||
+      element.classList.contains("darkify_style_bg_border") ||
+      element.classList.contains("darkify_style_txt_border") ||
+      element.classList.contains("darkify_style_bg") ||
+      element.classList.contains("darkify_style_txt") ||
+      element.classList.contains("darkify_style_border") ||
+      element.classList.contains("darkify_style_secondary_bg")
+    ) {
+      element.classList.remove("darkify_style_all");
+      element.classList.remove("darkify_style_bg_txt");
+      element.classList.remove("darkify_style_bg_border");
+      element.classList.remove("darkify_style_txt_border");
+      element.classList.remove("darkify_style_bg");
+      element.classList.remove("darkify_style_txt");
+      element.classList.remove("darkify_style_border");
+      element.classList.remove("darkify_style_secondary_bg");
+    }
 
-  // Before anything reads `computedStyle` below: drop the translucency-fix
-  // background this pass stamped on a previous visit. It writes
-  // `background-color` inline, so leaving it in place would let Darkify's own
-  // output be read back below as the design's alpha and re-applied on top of
-  // itself — the element fading a little further on every pass.
-  if (element.hasAttribute("data-darkify_alpha_bg")) {
-    element.style.removeProperty("background-color");
-    element.removeAttribute("data-darkify_alpha_bg");
-  }
+    // Before anything reads `computedStyle` below: drop the translucency-fix
+    // background this pass stamped on a previous visit. It writes
+    // `background-color` inline, so leaving it in place would let Darkify's own
+    // output be read back below as the design's alpha and re-applied on top of
+    // itself — the element fading a little further on every pass.
+    if (element.hasAttribute("data-darkify_alpha_bg")) {
+      element.style.removeProperty("background-color");
+      element.removeAttribute("data-darkify_alpha_bg");
+    }
 
-  // The deterministic writers' inline declarations have to come off for the
-  // same reason: they carry `!important`, so they'd survive the class reset
-  // above and answer for the element below, where everything is classified
-  // from `computedStyle`. Each one re-applies at the end of this function (or
-  // is left off, if the design no longer needs it), so nothing is lost.
-  if (element.classList.contains("darkify_gradient_flattened")) {
-    darkify_restore_inline(element, "darkifyGradientPrev", [
-      "background-image",
-      "background-color",
-    ]);
-    element.classList.remove("darkify_gradient_flattened");
-  }
-  if (element.classList.contains("darkify_shadow_neutralized")) {
-    darkify_restore_inline(element, "darkifyShadowPrev", DARKIFY_SHADOW_PROPS);
-    element.classList.remove("darkify_shadow_neutralized");
-  }
-  if (element.classList.contains("darkify_icon_recoloured")) {
-    darkify_restore_inline(element, "darkifyIconPrev", ["color", "fill", "stroke", "background-color"]);
-    element.classList.remove("darkify_icon_recoloured");
-  }
-  if (element.classList.contains("darkify_overlay_flattened")) {
-    darkify_restore_inline(element, "darkifyOverlayPrev", ["background-color"]);
-    element.classList.remove("darkify_overlay_flattened");
-  }
-  if (element.classList.contains("darkify_color_overridden")) {
-    darkify_restore_inline(element, "darkifyOverridePrev", DARKIFY_OVERRIDE_PROPS);
-    element.classList.remove("darkify_color_overridden");
-  }
+    // The deterministic writers' inline declarations have to come off for the
+    // same reason: they carry `!important`, so they'd survive the class reset
+    // above and answer for the element below, where everything is classified
+    // from `computedStyle`. Each one re-applies at the end of this function (or
+    // is left off, if the design no longer needs it), so nothing is lost.
+    if (element.classList.contains("darkify_gradient_flattened")) {
+      darkify_restore_inline(element, "darkifyGradientPrev", [
+        "background-image",
+        "background-color",
+      ]);
+      element.classList.remove("darkify_gradient_flattened");
+    }
+    if (element.classList.contains("darkify_shadow_neutralized")) {
+      darkify_restore_inline(element, "darkifyShadowPrev", DARKIFY_SHADOW_PROPS);
+      element.classList.remove("darkify_shadow_neutralized");
+    }
+    if (element.classList.contains("darkify_icon_recoloured")) {
+      darkify_restore_inline(element, "darkifyIconPrev", ["color", "fill", "stroke", "background-color"]);
+      element.classList.remove("darkify_icon_recoloured");
+    }
+    if (element.classList.contains("darkify_overlay_flattened")) {
+      darkify_restore_inline(element, "darkifyOverlayPrev", ["background-color"]);
+      element.classList.remove("darkify_overlay_flattened");
+    }
+    if (element.classList.contains("darkify_color_overridden")) {
+      darkify_restore_inline(element, "darkifyOverridePrev", DARKIFY_OVERRIDE_PROPS);
+      element.classList.remove("darkify_color_overridden");
+    }
 
-  // Same reasoning for the transparent-side markers, and they would fail in a
-  // nastier way if left on: each one forces its side to `transparent`, which is
-  // exactly the state that causes it to be applied. Measured again while still
-  // marked, every marked side re-measures as transparent and the marker becomes
-  // permanent — including on an element whose border the design does draw.
-  // Clearing them first means each pass measures the design, not the last pass.
-  for (
-    var darkify_side_index = 0;
-    darkify_side_index < DARKIFY_BORDER_SIDES.length;
-    darkify_side_index++
-  ) {
-    element.classList.remove(
-      "darkify_border_keep_" + DARKIFY_BORDER_SIDES[darkify_side_index],
-    );
+    // Same reasoning for the transparent-side markers, and they would fail in a
+    // nastier way if left on: each one forces its side to `transparent`, which is
+    // exactly the state that causes it to be applied. Measured again while still
+    // marked, every marked side re-measures as transparent and the marker becomes
+    // permanent — including on an element whose border the design does draw.
+    // Clearing them first means each pass measures the design, not the last pass.
+    for (
+      var darkify_side_index = 0;
+      darkify_side_index < DARKIFY_BORDER_SIDES.length;
+      darkify_side_index++
+    ) {
+      element.classList.remove(
+        "darkify_border_keep_" + DARKIFY_BORDER_SIDES[darkify_side_index],
+      );
+    }
   }
-
 
   var nodeName = element.nodeName.toLowerCase();
-  var backgroundColor = computedStyle.backgroundColor;
-  var color = computedStyle.color;
-  var borderColor = darkify_border_color_for_classification(
-    element,
-    computedStyle,
-  );
-  var backgroundImage = computedStyle.backgroundImage;
+  var design = reads || computedStyle;
+  var backgroundColor = design.backgroundColor;
+  var color = design.color;
+  var borderColor = reads
+    ? darkify_apply_border_reading(element, reads.borders)
+    : darkify_border_color_for_classification(element, computedStyle);
+  var backgroundImage = design.backgroundImage;
 
   // A mask icon's `background-color` is its ink, not a surface (see
   // darkify_is_mask_icon()). Classify it as if it had no background, so it
@@ -6060,22 +6458,21 @@ function darkify_process_element_settled(element) {
         // Generated boxes for the same reason: a builder's overlay is exactly
         // the element most likely to carry its surface on a `::before`, and
         // skipping it here is what let those sections stay light.
-        darkify_process_pseudo_surfaces(element, computedStyle);
-        darkify_process_deterministic_fixes(element);
+        return { style: computedStyle, fixes_only: true };
       }
 
       // if (old_transition !== "") {
       //   element.style.setProperty("transition", old_transition);
       // }
       // element.classList.remove("darkify_processed");
-      return;
+      return null;
     }
   }
 
   // The element's colours resolve to the page's own dark tokens, so its theme
   // has already dressed it — and its whole subtree with it.
-  if (darkify_mark_if_self_themed(element, computedStyle)) {
-    return;
+  if (darkify_mark_if_self_themed(element, design)) {
+    return null;
   }
 
   var has_background_img_url = false;
@@ -6084,7 +6481,7 @@ function darkify_process_element_settled(element) {
     if (backgroundImage.indexOf("data:image/svg+xml") !== -1) {
       // An inline SVG is an icon, never a photograph — it needs recolouring to
       // stay legible, and the darkener would do the exact opposite.
-      darkify_process_icon_background(element, computedStyle);
+      darkify_process_icon_background(element, design);
     } else if (darkify_enable_bg_image_darken === "1") {
       darkify_darken_bg_image(element, darken_level);
     }
@@ -6216,24 +6613,22 @@ function darkify_process_element_settled(element) {
   // colour, which on a dark page flares white under the cursor (Modern Cart's
   // quantity stepper hovers to `#f0f9ff`). Text is what makes a link a link, so
   // a button carrying a glyph instead stays a button.
-  var carries_glyph = !!(
-    element.querySelector && element.querySelector("svg, img, canvas")
-  );
-  var carries_text = !!(element.textContent || "").trim();
-
+  //
+  // Worked out only for something that could take the button treatment: it reads
+  // the element's whole text, which on a page wrapper is the whole page.
+  var may_be_button =
+    nodeName === "button" || hasTargetClass || element.type === "submit";
   var paints_like_link =
-    !carries_glyph &&
-    carries_text &&
+    may_be_button &&
     (backgroundColor === "rgba(0, 0, 0, 0)" ||
       backgroundColor === "rgba(255, 255, 255, 0)") &&
     (borderColor === "rgba(0, 0, 0, 0)" ||
       borderColor === "rgba(255, 255, 255, 0)" ||
-      computedStyle.borderTopWidth === "0px");
+      design.borderTopWidth === "0px") &&
+    !(element.querySelector && element.querySelector("svg, img, canvas")) &&
+    !!(element.textContent || "").trim();
 
-  if (
-    (nodeName === "button" || hasTargetClass || element.type === "submit") &&
-    !paints_like_link
-  ) {
+  if (may_be_button && !paints_like_link) {
     element.classList.add("darkify_style_button");
     element.classList.remove("darkify_style_secondary_bg");
     element.classList.remove("darkify_style_all");
@@ -6276,8 +6671,22 @@ function darkify_process_element_settled(element) {
     }
   }
 
-  darkify_process_pseudo_surfaces(element, computedStyle);
+  return { style: computedStyle, background: backgroundColor };
+}
+
+/**
+ * Second half of an element's visit: its generated boxes and the declarations
+ * that have to be written inline. All of it reads the element as its classes
+ * have just painted it, so it only runs once those are on.
+ */
+function darkify_finish_element(element, plan) {
+  darkify_process_pseudo_surfaces(element, plan.style);
   darkify_process_deterministic_fixes(element);
+  if (plan.fixes_only) {
+    return;
+  }
+
+  var backgroundColor = plan.background;
 
   // Translucency last, run once per pass: a semi-transparent background left
   // as-is would let the dark page show through wherever the design intended
@@ -6287,7 +6696,7 @@ function darkify_process_element_settled(element) {
     darkify_bg_alpha &&
     darkify_bg_alpha.a > 0 &&
     darkify_bg_alpha.a < 1 &&
-    !darkify_color_may_be_animating(computedStyle)
+    !darkify_color_may_be_animating(plan.style)
   ) {
     element.dataset.darkify_alpha_bg = backgroundColor;
     darkify_fix_background_color_alpha(element);
@@ -6368,11 +6777,9 @@ function darkify_init_processes() {
 
   darkify_debug_time("walk_ms", function () {
   darkify_suspend_class_watch(function () {
-    document
-      .querySelectorAll(DARKIFY_WALK_SELECTOR)
-      .forEach(function (element) {
-        darkify_process_element(element);
-      });
+    darkify_process_batch(
+      Array.from(document.querySelectorAll(DARKIFY_WALK_SELECTOR)),
+    );
   }, true);
   });
 

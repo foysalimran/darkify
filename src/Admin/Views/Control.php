@@ -57,6 +57,11 @@ class Control
                                     ),
 
                                     // ===== AVAILABILITY =====
+                                    // Renders nothing unless an AI provider is connected.
+                                    array(
+                                        'type'  => 'settings_assistant',
+                                        'title' => esc_html__('Settings Assistant', 'darkify'),
+                                    ),
                                     array(
                                         'type'          => 'heading',
                                         'title'         => esc_html__('Availability', 'darkify'),
@@ -114,7 +119,7 @@ class Control
                                     array(
                                         'type'       => 'submessage',
                                         'style'      => 'info',
-                                        'content'    => '<strong>' . esc_html__('OS Aware takes priority.', 'darkify') . '</strong> ' . esc_html__('Both are on, so visitors following the system “dark” setting get dark mode automatically; Default Dark Mode applies only when no system preference is detected.', 'darkify'),
+                                        'content'    => '<strong>' . esc_html__('Default Dark Mode takes priority.', 'darkify') . '</strong> ' . esc_html__('Both are on, so every new visitor starts in dark mode, even when their device is set to light. To follow each visitor’s device instead, turn off Default Dark Mode. A choice made with the switch is always remembered.', 'darkify'),
                                         'dependency' => array('enable_default_dark_mode|enable_os_aware', '==|==', 'true|true'),
                                     ),
 
@@ -259,6 +264,26 @@ class Control
                                                 ),
                                             ),
                                         ),
+                                    ),
+
+                                    // ===== AI AGENTS =====
+                                    array(
+                                        'type'          => 'heading',
+                                        'title'         => esc_html__('AI Agents', 'darkify'),
+                                        'section_start' => true,
+                                    ),
+                                    array(
+                                        'id'         => 'ai_agent_changes',
+                                        'type'       => 'switcher',
+                                        'title'      => esc_html__('Let AI Agents Change Settings', 'darkify'),
+                                        'title_help' => '<div class="darkify-info-label">' .
+                                            esc_html__('Let an AI agent you connected to WordPress (WordPress 6.9 or later) change the dark mode settings and color palette of the live website. It acts with an administrator account, and its changes are public at once. When this is off, the tools Darkify gives agents only read the settings, generate palettes and check contrast.', 'darkify') .
+                                            '</div>',
+                                        'text_on'    => esc_html__('Enabled', 'darkify'),
+                                        'text_off'   => esc_html__('Disabled', 'darkify'),
+                                        'text_width' => 100,
+                                        'default'    => false,
+                                        'class'      => 'switcher_pro_only',
                                     ),
                                 ),
                             ),
@@ -576,7 +601,7 @@ class Control
                         ),
                     ),
                 ),
-            ),
+            )
         );
     }
 }

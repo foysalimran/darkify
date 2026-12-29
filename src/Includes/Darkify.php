@@ -14,6 +14,7 @@ namespace ThemeAtelier\Darkify\Includes;
 use ThemeAtelier\Darkify\Admin\Admin;
 use ThemeAtelier\Darkify\Admin\Assets;
 use ThemeAtelier\Darkify\Admin\Menu;
+use ThemeAtelier\Darkify\Admin\Rest\AssistantRest;
 use ThemeAtelier\Darkify\Admin\Rest\HelpRest;
 use ThemeAtelier\Darkify\Admin\Rest\PreviewRest;
 use ThemeAtelier\Darkify\Admin\Rest\SignupRest;
@@ -247,6 +248,9 @@ class Darkify
         new PreviewRest();
         // The one-time "setup tips by email" card on Darkify's own screens.
         new SignupRest();
+        // Palette generator, settings assistant, and the abilities that offer the
+        // same to AI agents (their hooks fire only on WordPress 6.9 and later).
+        new Abilities(new AssistantRest());
     }
 
     /**

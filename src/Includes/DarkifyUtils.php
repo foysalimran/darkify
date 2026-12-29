@@ -19,11 +19,7 @@ if (!class_exists('DarkifyUtils')) {
 
         public function isMobile()
         {
-            if (function_exists("wp_is_mobile")) {
-                return wp_is_mobile();
-            } else {
-                return preg_match("/(android|avantgo|blackberry|bolt|boost|cricket|docomo|fone|hiptop|mini|mobi|palm|phone|pie|tablet|up\.browser|up\.link|webos|wos)/i", $_SERVER["HTTP_USER_AGENT"]);
-            }
+            return wp_is_mobile();
         }
         public function is_hidden_by_user_agent($hide_on_desktop, $hide_dark_mode_on_mobile, $type_of_hide_by)
         {
@@ -67,6 +63,46 @@ if (!class_exists('DarkifyUtils')) {
                 "--darkify_switch_dark_mode_color" => $switch_dark_mode_color,
             );
             return $styles;
+        }
+
+        /**
+         * Turn a switch size in percent into a scale: "150" is 1.5. Text that
+         * does not start with a number means the normal size, because PHP 8
+         * stops with a fatal error when it has to divide such text.
+         *
+         * @param mixed $percent Shortcode attribute or saved setting.
+         * @return float
+         */
+        public static function switch_scale($percent)
+        {
+            if (!is_scalar($percent) || !preg_match('/^\s*\+?\.?\d/', (string) $percent)) {
+                return 1.0;
+            }
+            return (float) $percent / 100;
+        }
+
+        /**
+         * Shortcode attributes are printed as CSS values. Replace any that could
+         * end the declaration or load something with its default, so whoever
+         * writes a post can set the switch's look but not add other CSS.
+         * Colors in any notation, var() and gradients stay as they are.
+         *
+         * @param array $atts     Attributes from shortcode_atts().
+         * @param array $defaults Their defaults.
+         * @return array
+         */
+        public static function safe_style_atts($atts, $defaults)
+        {
+            foreach ($atts as $key => $value) {
+                $value = is_scalar($value) ? (string) $value : ';';
+                if (
+                    preg_match('/[;{}<>\\\\"\'@!]|\/\*|(url|image|image-set|src)\s*\(/i', $value)
+                    || substr_count($value, '(') !== substr_count($value, ')')
+                ) {
+                    $atts[$key] = $defaults[$key];
+                }
+            }
+            return $atts;
         }
 
         public function generateSwitchStylesForShortcode($atts)

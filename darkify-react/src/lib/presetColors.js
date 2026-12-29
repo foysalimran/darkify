@@ -26,7 +26,30 @@ function firstColor(...candidates) {
 }
 
 export function getPresetColors(values = {}) {
-  const set = values.color_pallets || "set1";
+  const own = values.custom_palette;
+  // The generated palette is complete or absent; without it the site falls back
+  // to set1 (see header_script.php).
+  if (values.color_pallets === "custom" && own?.bg) {
+    return {
+      bg: own.bg,
+      secondaryBg: own.secondary_bg,
+      textColor: own.text_color,
+      linkColor: own.link_color,
+      linkHoverColor: own.link_hover_color,
+      inputBg: own.input_bg,
+      inputTextColor: own.input_text_color,
+      inputPlaceholderColor: own.input_placeholder_color,
+      borderColor: own.border_color,
+      btnBg: own.btn_bg,
+      btnTextColor: own.btn_text_color,
+      btnHoverBg: own.btn_hover_bg,
+      btnHoverTextColor: own.btn_text_hover_color,
+      btnBorderColor: own.btn_border_color,
+      btnHoverBorderColor: own.btn_hover_border_color,
+    };
+  }
+  const chosen = values.color_pallets || "set1";
+  const set = chosen === "custom" ? "set1" : chosen;
 
   const bg = asObject(values[`dark_mode_color_${set}`]);
   const text = asObject(values[`dark_mode_link_color_${set}`]);

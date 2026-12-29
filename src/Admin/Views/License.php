@@ -37,7 +37,7 @@ class License
                         'type' => 'license',
                         ),
                 ),
-            ),
+            )
         );
     }
 }

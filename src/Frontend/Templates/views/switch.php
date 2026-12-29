@@ -1,6 +1,7 @@
 <?php
 
 use ThemeAtelier\Darkify\Includes\Darkify;
+use ThemeAtelier\Darkify\Includes\DarkifyUtils;
 
 if (!defined('ABSPATH')) {
     die;
@@ -144,7 +145,7 @@ $enable_dark_switcher = isset($options["enable_dark_switcher"]) ? $options["enab
 $switch_size = isset($options["switch_size"]) ? $options["switch_size"] : '1';
 $switch_size_custom = isset($options["switch_size_custom"]) ? $options["switch_size_custom"] : '100';
 if ($switch_size === 'custom') {
-    $switch_size = $switch_size_custom / 100;
+    $switch_size = DarkifyUtils::switch_scale($switch_size_custom);
 }
 
 $tooltip_text = isset($tooltip_on_floating_switch['tooltip_text']) ? $tooltip_on_floating_switch['tooltip_text'] : esc_html__('Toggle Dark Mode', 'darkify');
@@ -162,7 +163,7 @@ if ($render_mobile_switch) {
     $switch_size_in_mobile = isset($options["switch_size_in_mobile"]) ? $options["switch_size_in_mobile"] : '1';
     $switch_size_custom_in_mobile = isset($options["switch_size_custom_in_mobile"]) ? $options["switch_size_custom_in_mobile"] : '100';
     if ($switch_size_in_mobile === 'custom') {
-        $switch_size_in_mobile = $switch_size_custom_in_mobile / 100;
+        $switch_size_in_mobile = DarkifyUtils::switch_scale($switch_size_custom_in_mobile);
     }
 
     // Attention effect for the mobile switch is applied as a class on render (the default

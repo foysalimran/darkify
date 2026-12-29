@@ -16,6 +16,7 @@
 namespace ThemeAtelier\Darkify\Admin;
 
 use ThemeAtelier\Darkify\Admin\Rest\AbstractRestController;
+use ThemeAtelier\Darkify\Admin\Rest\AssistantRest;
 use ThemeAtelier\Darkify\Admin\Rest\SignupRest;
 
 if (! defined('ABSPATH')) {
@@ -198,6 +199,8 @@ class Assets
             'codeEditor'   => $this->code_editor,
             // The one-time "setup tips by email" card.
             'signup'       => SignupRest::config(),
+            // Palette generator and settings assistant.
+            'assistant'    => AssistantRest::config(),
         ];
     }
 }

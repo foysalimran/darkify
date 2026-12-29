@@ -4,7 +4,7 @@ Tags: dark mode, night mode, wordpress dark mode, dark, dark theme
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.2.17
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,14 @@ Darkify is designed to work with popular WordPress themes, page builders, and mu
 - **Multiple Switch Placement Options**: Display the dark mode toggle as a floating button, menu item, shortcode, or by targeting a custom CSS selector.
 
 - **Mobile-Specific Controls**: Control switch visibility, position, spacing, and behavior separately for mobile devices.
+
+- **Palette Generator**: Turn one brand color into a complete dark palette, in a balanced, soft or true black look. Text, links, form fields and buttons of the palette meet the WCAG AA contrast ratio. Works without AI.
+
+- **AI Palette & Settings Assistant**: Describe the look or the behavior you want in your own words. Uses the AI provider you connected to WordPress (WordPress 7.0 or later), and you approve every change.
+
+- **Contrast Check**: See whether the text, link and button colors of your dark preset are readable, and fix the ones that are not with one click.
+
+- **Ready for AI Agents**: Registers abilities with the WordPress Abilities API, so an AI agent you connected can read your dark mode settings, generate palettes and check contrast with administrator permission. It cannot change your site; Darkify Pro has a setting that allows that, off by default.
 
 - **Color Presets & Customization**: Choose from 5 predefined dark color presets — 11 in total with Pro — or manually configure background, text, link, and UI colors.
 
@@ -255,6 +263,8 @@ Darkify is fully compatible with the most popular WordPress slider plugins:
 
 Darkify works without any outside account or service. It connects to the services below only in the cases described.
 
+* **The AI provider you connect to WordPress** (Settings > Connectors, WordPress 7.0 or later): only if you connected one, and only when you press "Design palette" or "Suggest settings". WordPress sends the provider the text you typed, plus the colors your theme uses (for a palette) or your current dark mode settings (for a settings suggestion). No page content or visitor data is sent. Which company receives it, and its terms and privacy policy, depend on the provider you chose, for example [Anthropic](https://www.anthropic.com/legal/privacy), [Google](https://policies.google.com/privacy) or [OpenAI](https://openai.com/policies/privacy-policy/). With no provider connected, nothing is sent and every other feature works, including palettes from a brand color.
+
 * **WordPress.org Plugin API** (api.wordpress.org): the Help page loads the list of recommended ThemeAtelier plugins. Only the request for the list is sent. [WordPress.org privacy policy](https://wordpress.org/about/privacy/)
 * **darkifywp.com** (our own site): only if you enter your email address in the "Get Darkify setup tips by email" card and click the button. Your server then sends that address, and nothing else about you or your site, so we can email you setup tips, news and offers. You can unsubscribe in every email. If you close the card, nothing is sent and it does not come back. [Terms](https://themeatelier.net/terms-conditions/), [privacy policy](https://themeatelier.net/privacy-policy/)
 
@@ -270,7 +280,7 @@ Dark Reader runs entirely in the browser on the pages you are already viewing. I
 	
 ➡️ **[Eventful – Events Showcase and Filter Bar for The Events Calendar](https://wordpress.org/plugins/eventful/)** -  An event display plugin for The Events Calendar that helps you showcase events in clean, modern, and fully responsive layouts without any coding.
 
-➡️ **[Greet – Video Bubble Warm Welcome Plugin](https://wordpress.org/plugins/greet-bubble/)** - A video welcome bubble plugin that helps you greet visitors warmly and provide quick contact options to boost engagement.
+➡️ **[GreetPlayer – Video Player, Video Bubble & Audio Player Plugin](https://wordpress.org/plugins/greet-bubble/)** – Create engaging video welcome bubbles, embed customizable video and audio players, organize playlists, and turn visitor engagement into leads with built-in calls to action.
 
 ➡️ **[Domain For Sale](https://wordpress.org/plugins/domain-for-sale/)** - A domain listing and offer management plugin that helps you list domains, collect buyer offers, and manage secure sales with escrow payments directly from WordPress.
 
@@ -373,6 +383,19 @@ Darkify does not collect personal data and stores user preferences locally in th
 Yes. Every switch (floating, menu, shortcode, Gutenberg block and Elementor widget) is a real button. Visitors can reach it with the Tab key and turn dark mode on or off with Enter or Space. Screen readers announce it as "Dark mode" together with whether it is on or off. Keyboard focus shows a visible outline, and the switch animations follow the visitor's "Reduce motion" setting.
 
 == Changelog ==
+= 2.3.0 – 29 December 2026 =
+* New: Palette Generator. Pick one brand color and get a complete dark palette in three looks: Balanced, Soft or True black. No AI needed.
+* New: Describe the palette you want in words, using the AI provider you connected to WordPress (WordPress 7.0 or later). Text that would be hard to read is corrected automatically.
+* New: Settings Assistant. Say what you want, such as "dark from 8 pm to 6 am", and check the suggested settings before you save them. Needs a connected AI provider.
+* New: Contrast Check shows whether the selected palette is readable (WCAG AA, 4.5:1) and can make a readable version.
+* New: AI agents you connected to WordPress (6.9 or later) can read your dark mode settings, generate palettes and check contrast. They cannot change your site.
+* Improved: Dark mode takes less work for the browser when a page opens and when the switch is used.
+* Fixed: Link and button text of the Midnight Reverie preset was hard to read. Colors you already saved are not changed; Contrast Check points them out.
+* Fixed: A text color set directly on an element could be lost in dark mode.
+* Fixed: A switch size that is not a number, or is left empty, could stop a page with an error.
+* Fixed: Tools > Download Backup no longer includes a Darkify Pro license key saved on the same site.
+* Fixed: The notice about Default Dark Mode and OS Aware now says which one wins.
+
 = 2.2.17 – 23 December 2026 =
 * Fixed: Most plugin icons were missing on the Recommended tab of Darkify's Help page.
 * Improved: The Dark Mode Switcher block uses the current block version (API version 3), so WordPress no longer logs a deprecation notice for it.
@@ -501,4 +524,8 @@ Yes. Every switch (floating, menu, shortcode, Gutenberg block and Elementor widg
 For releases before 2.0.3, see the full changelog: [https://plugins.svn.wordpress.org/darkify/trunk/changelog.txt](https://plugins.svn.wordpress.org/darkify/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+Build a readable dark palette from one brand color, or describe it to your AI provider. Dark mode also takes less work for the browser. Clear your page cache after updating.
+
 Update to the latest version for new features, improvements, and bug fixes.

@@ -268,10 +268,13 @@ function useColorPickerContext() {
 }
 
 /** Root — owns HSVA + output-format state, converting to/from the `value`
- *  string at the boundary. */
-function ColorPicker({ value, onChange, className, children }) {
+ *  string at the boundary. `opaque` limits the output to `#rrggbb`, for values
+ *  that must be measurable (generated palettes). */
+function ColorPicker({ value, onChange, opaque = false, className, children }) {
   const [hsva, setHsvaState] = useState(() => parseColorSafe(value));
-  const [format, setFormatState] = useState(() => detectFormat(value));
+  const [format, setFormatState] = useState(() =>
+    opaque ? "hex" : detectFormat(value),
+  );
 
   // `setHsva()` round-trips through `onChange` -> the parent updates `value`
   // -> this effect fires again. Without this guard, that echo re-parses our
@@ -288,18 +291,21 @@ function ColorPicker({ value, onChange, className, children }) {
     // An externally-changed value may be in a different format (e.g. a saved
     // `rgba(...)` loading into the picker) — follow it so the selector and
     // text field show the format the stored value is actually in.
-    const nextFormat = detectFormat(value);
+    const nextFormat = opaque ? "hex" : detectFormat(value);
     formatRef.current = nextFormat;
     setFormatState(nextFormat);
-  }, [value]);
+  }, [value, opaque]);
 
   const emit = useCallback(
     (nextHsva, nextFormat) => {
-      const out = formatColor(nextHsva, nextFormat);
+      const out = formatColor(
+        opaque ? { ...nextHsva, a: 1 } : nextHsva,
+        nextFormat,
+      );
       lastEmitted.current = out;
       onChange?.(out);
     },
-    [onChange],
+    [onChange, opaque],
   );
 
   const setHsva = useCallback(
@@ -329,8 +335,8 @@ function ColorPicker({ value, onChange, className, children }) {
   );
 
   const ctx = useMemo(
-    () => ({ hsva, setHsva, format, setFormat }),
-    [hsva, setHsva, format, setFormat],
+    () => ({ hsva, setHsva, format, setFormat, opaque }),
+    [hsva, setHsva, format, setFormat, opaque],
   );
 
   return (
@@ -633,7 +639,7 @@ function ColorPickerOutput({ className }) {
  * snaps back and shows a short message rather than saving a broken color.
  */
 function ColorPickerFormat({ className }) {
-  const { hsva, setHsva, format } = useColorPickerContext();
+  const { hsva, setHsva, format, opaque } = useColorPickerContext();
 
   // Base (opaque) color in the active format — the alpha lives in the % field.
   const base = formatColor({ ...hsva, a: 1 }, format);
@@ -681,20 +687,22 @@ function ColorPickerFormat({ className }) {
           aria-label={__("Color value", "darkify")}
           aria-invalid={invalid}
         />
-        <div className="flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-input px-2 text-xs text-muted-foreground">
-          <input
-            type="number"
-            min={0}
-            max={100}
-            value={Number.isFinite(hsva.a) ? Math.round(hsva.a * 100) : 100}
-            onChange={(e) =>
-              setHsva({ a: clamp(Number(e.target.value) || 0, 0, 100) / 100 })
-            }
-            aria-label={__("Opacity percent", "darkify")}
-            className="w-7 bg-transparent text-right outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none !p-0 !h-8 border-0"
-          />
-          <span>%</span>
-        </div>
+        {!opaque && (
+          <div className="flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-input px-2 text-xs text-muted-foreground">
+            <input
+              type="number"
+              min={0}
+              max={100}
+              value={Number.isFinite(hsva.a) ? Math.round(hsva.a * 100) : 100}
+              onChange={(e) =>
+                setHsva({ a: clamp(Number(e.target.value) || 0, 0, 100) / 100 })
+              }
+              aria-label={__("Opacity percent", "darkify")}
+              className="w-7 bg-transparent text-right outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none !p-0 !h-8 border-0"
+            />
+            <span>%</span>
+          </div>
+        )}
       </div>
       {invalid && (
         <p className="mt-1 text-[11px] leading-tight text-destructive">

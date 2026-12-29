@@ -17,6 +17,7 @@
 namespace ThemeAtelier\Darkify\Admin\Rest;
 
 use ThemeAtelier\Darkify\Admin\Schema\SchemaDefaults;
+use ThemeAtelier\Darkify\Includes\Palette;
 use ThemeAtelier\Darkify\Admin\Schema\SchemaRegistry;
 
 if (! defined('ABSPATH')) {
@@ -640,6 +641,42 @@ abstract class AbstractRestController
         }
     }
 
+    /**
+     * Merge sanitized values over the stored option and save it.
+     *
+     * Shared by the settings screen and by Darkify's abilities, so both fire the
+     * same hooks.
+     *
+     * @param string $key       Option key.
+     * @param array  $sanitized Values that already went through sanitize_values()
+     *                          and strip_pro_keys().
+     * @return array The option as saved.
+     */
+    protected function persist(string $key, array $sanitized): array
+    {
+        $existing = \get_option($key, []);
+        $existing = \is_array($existing) ? $existing : [];
+        $data     = \array_merge($existing, $sanitized);
+
+        /**
+         * The same filter/actions the retired options framework fired around a
+         * save, with the same names and argument order, so anything hooked into
+         * them keeps working. The second argument used to be the framework
+         * instance; it is now this controller — callbacks in the wild use the
+         * `$data` array, which is unchanged.
+         */
+        $data = \apply_filters("darkify_{$key}_save", $data, $this);
+
+        \do_action("darkify_{$key}_save_before", $data, $this);
+
+        \update_option($key, $data);
+
+        \do_action("darkify_{$key}_saved", $data, $this);
+        \do_action("darkify_{$key}_save_after", $data, $this);
+
+        return $data;
+    }
+
     // ─── Sanitization ───────────────────────────────────────────────────────────
 
     /**
@@ -684,6 +721,11 @@ abstract class AbstractRestController
         // where the frontend expects either a URL or nothing.
         if ($value === null) {
             return null;
+        }
+
+        // The generated palette is all-or-nothing: 15 hex colors, or empty.
+        if ($type === 'palette_generator') {
+            return Palette::sanitize($value);
         }
 
         if (\is_array($value)) {

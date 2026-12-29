@@ -103,25 +103,7 @@ class SettingsRest extends AbstractRestController
         // what the request claims (the locked UI never submits them anyway).
         $sanitized = $this->strip_pro_keys($sanitized, $sections);
 
-        $existing = \get_option($key, []);
-        $existing = \is_array($existing) ? $existing : [];
-        $data     = \array_merge($existing, $sanitized);
-
-        /**
-         * The same filter/actions the retired options framework fired around a
-         * save, with the same names and argument order, so anything hooked into
-         * them keeps working. The second argument used to be the framework
-         * instance; it is now this controller — callbacks in the wild use the
-         * `$data` array, which is unchanged.
-         */
-        $data = \apply_filters("darkify_{$key}_save", $data, $this);
-
-        \do_action("darkify_{$key}_save_before", $data, $this);
-
-        \update_option($key, $data);
-
-        \do_action("darkify_{$key}_saved", $data, $this);
-        \do_action("darkify_{$key}_save_after", $data, $this);
+        $data = $this->persist($key, $sanitized);
 
         return \rest_ensure_response([
             'saved'  => true,
