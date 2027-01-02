@@ -137,8 +137,8 @@ class AssistantRest extends AbstractRestController
         foreach ($answer['changes'] as $name => $value) {
             $rows[] = [
                 'label' => $map[$name]['label'],
-                'from'  => self::display($now[$name], $map[$name]['type'], $presets),
-                'to'    => self::display($value, $map[$name]['type'], $presets),
+                'from'  => self::display($now[$name], $map[$name], $presets),
+                'to'    => self::display($value, $map[$name], $presets),
             ];
         }
 
@@ -151,13 +151,17 @@ class AssistantRest extends AbstractRestController
     }
 
     /** @param mixed $value */
-    private static function display($value, string $type, array $presets): string
+    private static function display($value, array $setting, array $presets): string
     {
+        $type = $setting['type'];
         if ('boolean' === $type) {
             return $value ? \__('On', 'darkify') : \__('Off', 'darkify');
         }
         if ('percent' === $type) {
             return $value . '%';
+        }
+        if ('choice' === $type) {
+            return $setting['choices'][$value] ?? (string) $value;
         }
         return 'preset' === $type && isset($presets[$value]) ? $presets[$value] : (string) $value;
     }

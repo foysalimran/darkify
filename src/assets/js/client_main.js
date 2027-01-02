@@ -2337,6 +2337,7 @@ function darkify_process_deterministic_fixes(element) {
 
 darkify_init_keyboard_shortcut_listener();
 darkify_init_os_mode_change_listener();
+darkify_init_device_listener();
 darkify_init_switch_a11y();
 
 /*
@@ -2929,6 +2930,9 @@ function darkify_change_state() {
 }
 
 function darkify_switch_trigger() {
+  if (!darkify_device_allowed()) {
+    return;
+  }
   darkify_set_dark_mode(
     !document.documentElement.classList.contains("darkify_dark_mode_enabled"),
     true,
@@ -2958,6 +2962,56 @@ function darkify_set_dark_mode(dark, save) {
   }
 
   darkify_process_iframes(); // ✅ darkify proceed iframe
+}
+
+/**
+ * The "Dark Mode On" setting as a media query list, or null for every device.
+ *
+ * Inside an iframe the window around it is asked, because the query is about
+ * the device and not about the size of the frame. The admin's Live Preview is
+ * the exception: its frame has the size of the device being previewed. The
+ * <head> snippet makes the same choice (header_script.php).
+ */
+function darkify_device_query() {
+  const rule =
+    typeof darkify_dark_mode_devices === "object" ? darkify_dark_mode_devices : null;
+  if (darkify_is_this_admin_panel !== "0" || !rule || !rule.q) {
+    return null;
+  }
+  let view = window;
+  if (
+    typeof darkify_is_admin_live_preview === "undefined" ||
+    darkify_is_admin_live_preview !== "1"
+  ) {
+    try {
+      view = window.top.matchMedia ? window.top : window;
+    } catch (e) {
+      // A page of another site is around this one.
+    }
+  }
+  return view.matchMedia(rule.q);
+}
+
+/** Whether this device may show dark mode at all. */
+function darkify_device_allowed() {
+  const query = darkify_device_query();
+  return !query || query.matches === (darkify_dark_mode_devices.y === 1);
+}
+
+/** Follow a window that is resized or a device that is turned. */
+function darkify_init_device_listener() {
+  const query = darkify_device_query();
+  if (!query || !query.addEventListener || _dkf_iframe_disabled) {
+    return;
+  }
+  query.addEventListener("change", function () {
+    if (darkify_device_allowed()) {
+      document.documentElement.removeAttribute("data-darkify-device");
+    } else {
+      document.documentElement.setAttribute("data-darkify-device", "off");
+    }
+    darkify_set_dark_mode(darkify_check_preloading());
+  });
 }
 
 /** The mode the visitor chose on this site: "1" dark, "0" light, "" none. */
@@ -5219,6 +5273,9 @@ function darkify_recheck_on_css_loaded_later() {
 }
 
 function darkify_check_preloading() {
+  if (!darkify_device_allowed()) {
+    return false;
+  }
   let isPreloaded = false;
   const lastState = localStorage.darkify_last_state
     ? localStorage.darkify_last_state

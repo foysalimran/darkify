@@ -357,6 +357,11 @@ html.darkify_dark_mode_enabled.darkify_fouc_guard body {
   visibility: hidden !important;
 }
 
+/* "Dark Mode On" leaves this device out: nothing to switch here. */
+html[data-darkify-device="off"] .darkify_switch {
+  display: none !important;
+}
+
 /* ========================
     Admin Bar Menu Design
 ===========================*/

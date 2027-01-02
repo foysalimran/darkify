@@ -21,6 +21,35 @@ if (!class_exists('DarkifyUtils')) {
         {
             return wp_is_mobile();
         }
+        /**
+         * The "Dark Mode On" setting: all, phones_tablets, phones or computers.
+         */
+        public static function dark_mode_devices($options): string
+        {
+            $devices = is_array($options) && isset($options['dark_mode_devices']) ? (string) $options['dark_mode_devices'] : 'all';
+            return in_array($devices, array('phones_tablets', 'phones', 'computers'), true) ? $devices : 'all';
+        }
+
+        /**
+         * The same setting as a media query for the browser, so that one cached
+         * page is right for every device: `q` the query (empty = every device),
+         * `y` 1 when it has to match and 0 when it must not.
+         *
+         * Width alone would take a large tablet for a laptop and a phone held
+         * sideways for a tablet, so touch counts as well.
+         */
+        public static function device_queries(string $devices): array
+        {
+            $phones  = '(max-width: 600px), (max-height: 500px) and (pointer: coarse)';
+            $tablets = '(max-width: 1024px), (max-width: 1366px) and (pointer: coarse)';
+            $rules   = array(
+                'phones'         => array('q' => $phones, 'y' => 1),
+                'phones_tablets' => array('q' => $tablets, 'y' => 1),
+                'computers'      => array('q' => $tablets, 'y' => 0),
+            );
+            return isset($rules[$devices]) ? $rules[$devices] : array('q' => '', 'y' => 1);
+        }
+
         public function is_hidden_by_user_agent($hide_on_desktop, $hide_dark_mode_on_mobile, $type_of_hide_by)
         {
             if ($this->isMobile()) {

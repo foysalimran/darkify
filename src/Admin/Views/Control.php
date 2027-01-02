@@ -72,13 +72,43 @@ class Control
                                         'type'    => 'switcher',
                                         'title' => esc_html__('Frontend Dark Mode', 'darkify'),
                                         'title_help' => '<div class="darkify-info-label">' .
-                                            __('Show the dark mode floating switch on your website frontend. This is the master control for everything below.', 'darkify') .
+                                            __('Turn dark mode on for your website. This is the master control for everything below.', 'darkify') .
                                             '</div>' . '' . '',
                                         'text_on'    => esc_html__('Enabled', 'darkify'),
                                         'text_off'    => esc_html__('Disabled', 'darkify'),
                                         'text_width' => 100,
                                         'default' => true,
                                         // Commit instantly (master toggle governs the whole frontend feature).
+                                        'auto_save' => true,
+                                    ),
+                                    array(
+                                        'id'      => 'dark_mode_devices',
+                                        'type'    => 'button_set',
+                                        'title' => esc_html__('Dark Mode On', 'darkify'),
+                                        'title_help' =>
+                                        '<div class="darkify-info-label">' .
+                                            __('Choose which devices get dark mode. On the others the site stays light and the switches are hidden. Phones and tablets are recognized by screen size and touch, in the visitor’s browser, so this also works with page caching.', 'darkify') .
+                                            '</div>',
+                                        'options' => array(
+                                            'all'            => esc_html__('All Devices', 'darkify'),
+                                            'phones_tablets' => esc_html__('Phones and Tablets', 'darkify'),
+                                            'phones'         => esc_html__('Phones', 'darkify'),
+                                            'computers'      => esc_html__('Computers', 'darkify'),
+                                        ),
+                                        'default' => 'all',
+                                    ),
+                                    array(
+                                        'id'      => 'show_floating_switch',
+                                        'type'    => 'switcher',
+                                        'title' => esc_html__('Floating Switch', 'darkify'),
+                                        'title_help' =>
+                                        '<div class="darkify-info-label">' .
+                                            __('Show the floating switch on every page. Turn it off when the switch is in your menu, a widget or a block, or when dark mode should only follow the device or the schedule.', 'darkify') .
+                                            '</div>',
+                                        'text_on'    => esc_html__('Enabled', 'darkify'),
+                                        'text_off'    => esc_html__('Disabled', 'darkify'),
+                                        'text_width' => 100,
+                                        'default' => true,
                                         'auto_save' => true,
                                     ),
                                     array(

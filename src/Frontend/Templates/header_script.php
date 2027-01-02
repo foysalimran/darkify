@@ -37,6 +37,7 @@ ob_start();
 $options = get_option('darkify');
 // Controls
 $enable_default_dark_mode   = isset($options['enable_default_dark_mode']) ? $options['enable_default_dark_mode'] : '';
+$dark_mode_devices = DarkifyUtils::dark_mode_devices($options);
 $enable_os_aware = isset($options['enable_os_aware']) ? $options['enable_os_aware'] : true;
 $enable_keyboard_shortcut = isset($options['enable_keyboard_shortcut']) ? $options['enable_keyboard_shortcut'] : true;
 $keyboard_shortcut_keys = isset($options['keyboard_shortcut_keys']) && $options['keyboard_shortcut_keys'] ? $options['keyboard_shortcut_keys'] : 'ctrl+alt+d';
@@ -227,19 +228,32 @@ if (!is_admin()) { ?>
      * for the same guard through window.darkify_hold_paint() when it starts.
      *
      * f = frontend dark mode is on, a = Default Dark Mode, o = OS aware,
-     * i = stay light inside an iframe.
+     * i = stay light inside an iframe, l = the admin's Live Preview.
+     *
+     * q and y are the Dark Mode On setting: the page may be dark when the media
+     * query q matches (y = 1) or does not match (y = 0); an empty q is every
+     * device. Where it may not, data-darkify-device="off" on the html element
+     * hides the switches from the first frame. An attribute, because themes that
+     * reset the classes of the html element leave it alone. Inside an iframe the
+     * device is that of the window around it, except in the Live Preview, whose
+     * frame has the size of the device being previewed.
      */
     $darkify_prepaint_flags = array(
         'f' => true,
         'a' => ! empty($enable_default_dark_mode),
         'o' => ! empty($enable_os_aware),
         'i' => ! $enable_frontend_iframe_dark_mode && ! apply_filters('darkify_is_admin_live_preview', false),
+        'l' => (bool) apply_filters('darkify_is_admin_live_preview', false),
     );
     ?>
     <script type="text/javascript" class="darkify_inline_js">(function(){
-        var c=<?php echo wp_json_encode(array_map('intval', $darkify_prepaint_flags)); ?>,h=document.documentElement,s=localStorage.darkify_last_state,t=localStorage.darkify_selected_theme||'set1',w=false;
+        var c=<?php echo wp_json_encode(array_map('intval', $darkify_prepaint_flags) + DarkifyUtils::device_queries($dark_mode_devices)); ?>,h=document.documentElement,s=localStorage.darkify_last_state,t=localStorage.darkify_selected_theme||'set1',w=false;
         if(!c.f){return;}
         if(c.i){if(window!==window.top){return;}}
+        if(c.q){if(window.matchMedia){
+            var v=window;if(!c.l){try{if(window.top.matchMedia){v=window.top;}}catch(e){}}
+            if(v.matchMedia(c.q).matches!==(c.y===1)){h.setAttribute('data-darkify-device','off');return;}
+        }}
         var g=function(){
             if(h.classList.contains('darkify_fouc_guard')){return;}
             h.classList.add('darkify_dark_mode_enabled');h.classList.add('darkify-'+t);h.classList.add('darkify_prepaint');h.classList.add('darkify_fouc_guard');
@@ -567,6 +581,7 @@ if ($enable_scrollbar_dark) {
     var darkify_editor_palette_default = "<?php echo esc_attr(!empty($options['block_editor_palette']) ? $options['block_editor_palette'] : 'auto'); ?>";
     var darkify_editor_palette_switcher = "<?php echo esc_attr(!isset($options['show_block_editor_palette']) || !empty($options['show_block_editor_palette']) ? '1' : ''); ?>";
     var darkify_enable_default_dark_mode = "<?php echo esc_attr($enable_default_dark_mode); ?>";
+    var darkify_dark_mode_devices = <?php echo wp_json_encode(DarkifyUtils::device_queries($dark_mode_devices)); ?>;
     var darkify_enable_os_aware = "<?php echo esc_attr($enable_os_aware); ?>";
     var darkify_enable_keyboard_shortcut = "<?php echo esc_attr($enable_keyboard_shortcut); ?>";
     var darkify_keyboard_shortcut_keys = "<?php echo esc_attr($keyboard_shortcut_keys); ?>";
