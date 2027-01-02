@@ -24,7 +24,7 @@ class DBUpdates
      * @var array
      */
     private static $updates = array(
-        '1.4.5' => 'updates/update-1.4.5.php',
+        '1.4.6' => 'updates/update-1.4.6.php',
     );
     
     /**

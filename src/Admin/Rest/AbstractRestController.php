@@ -656,7 +656,7 @@ abstract class AbstractRestController
     {
         $existing = \get_option($key, []);
         $existing = \is_array($existing) ? $existing : [];
-        $data     = \array_merge($existing, $sanitized);
+        $data     = $this->merge_saved($existing, $sanitized);
 
         /**
          * The same filter/actions the retired options framework fired around a
@@ -675,6 +675,25 @@ abstract class AbstractRestController
         \do_action("darkify_{$key}_save_after", $data, $this);
 
         return $data;
+    }
+
+    /**
+     * The saved values with the submitted ones over them.
+     *
+     * A fieldset stores its children under its own id, and a submitted one can
+     * be missing some of them (strip_pro_keys() drops the locked ones). Those
+     * keep their saved value instead of disappearing with the old fieldset.
+     * Lists and emptied values replace the saved ones as they are.
+     */
+    protected function merge_saved(array $saved, array $submitted): array
+    {
+        foreach ($submitted as $key => $value) {
+            $both = isset($saved[$key]) && \is_array($saved[$key]) && \is_array($value)
+                && $this->is_assoc_array($saved[$key]) && $this->is_assoc_array($value);
+
+            $saved[$key] = $both ? $this->merge_saved($saved[$key], $value) : $value;
+        }
+        return $saved;
     }
 
     // ─── Sanitization ───────────────────────────────────────────────────────────
@@ -981,18 +1000,28 @@ abstract class AbstractRestController
         }
     }
 
-    /** Unset a nested key addressed by a path of ids. */
+    /**
+     * Unset a nested key addressed by a path of ids.
+     *
+     * A fieldset left empty by this is dropped too. When all of its children
+     * are locked, saving it as an empty array would wipe the saved values.
+     */
     protected function unset_path(array &$values, array $path): void
     {
-        $last = \array_pop($path);
-        $ref  = &$values;
-        foreach ($path as $step) {
-            if (! isset($ref[$step]) || ! \is_array($ref[$step])) {
+        $step = \array_shift($path);
+        if (! \array_key_exists($step, $values)) {
+            return;
+        }
+        if ($path) {
+            if (! \is_array($values[$step]) || ! $values[$step]) {
                 return;
             }
-            $ref = &$ref[$step];
+            $this->unset_path($values[$step], $path);
+            if ($values[$step]) {
+                return;
+            }
         }
-        unset($ref[$last]);
+        unset($values[$step]);
     }
 
     /**

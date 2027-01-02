@@ -1,6 +1,6 @@
 {
   "name": "darkify",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Darkify is for a stylish, modern darkmode look that people love.",
   "main": "index.js",
   "scripts": {

@@ -4,7 +4,7 @@ Tags: dark mode, night mode, wordpress dark mode, dark, dark theme
 Requires at least: 5.5
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,7 +54,13 @@ Darkify is designed to work with popular WordPress themes, page builders, and mu
 
 - **Keyboard Shortcut**: Allow users to toggle dark mode with a keyboard shortcut. **Ctrl + Alt + D** works out of the box, and you can record any key combination you prefer instead. A shortcut that types a character never fires while visitors are typing in a form.
 
-- **Multiple Floating Switch Designs**: Choose from 5 floating switch styles — 16 in total with Pro — and pick the screen corner it sits in, with its own margin controls.
+- **Multiple Floating Switch Designs**: Choose from 6 floating switch styles — 17 in total with Pro — and pick the screen corner it sits in, with its own margin controls.
+
+- **Light, Dark and Auto Switch**: With Auto in the Three-Way design, visitors follow your settings again, such as their device or your time range.
+
+- **Dark Mode by Device**: All devices, phones and tablets, only phones, or only computers.
+
+- **Usage Counts**: See how many page views are in dark mode and how often visitors switch, without IP addresses or cookies. Off by default.
 
 - **Switch Attention Effect**: Enable an animation on the floating switch to draw visitor attention. Choose from multiple effect styles including Pulse to highlight the toggle without being intrusive.
 
@@ -66,13 +72,13 @@ Darkify is designed to work with popular WordPress themes, page builders, and mu
 
 - **Shortcode Switch**:  Place the dark mode toggle anywhere on the site using a shortcode, including pages, posts, widgets, or templates. Style it independently of the floating switch, or reuse the global settings.
 
-- **Dark Mode Gutenberg Block**: Instantly add a sleek dark mode toggle to any post or page using the Gutenberg block. Place it anywhere and give your visitors full control over their viewing experience.
+- **Dark Mode Gutenberg Block**: Add a dark mode toggle to any post or page with the Gutenberg block.
 
 - **Per-Block Switch Styling**: Set the switch style, size, background, icon color, text color, border, corner radius, and alignment for each block directly inside the Gutenberg editor.
 
-- **Dark Mode Elementor Widget**: Seamlessly insert a customizable dark mode switch into any Elementor layout. Design it your way and match it perfectly with your site’s style.
+- **Dark Mode Elementor Widget**: Add a customizable dark mode switch to any Elementor layout.
 
-- **Dark Mode Widget Support**: Easily enable dark mode for WordPress widgets and keep your entire site visually consistent—no extra setup, no hassle.
+- **Dark Mode Widget Support**: Dark mode also covers WordPress widgets, without extra setup.
 
 - **Multiple Switch Placement Options**: Display the dark mode toggle as a floating button, menu item, shortcode, or by targeting a custom CSS selector.
 
@@ -223,8 +229,8 @@ Darkify is fully compatible with the most popular WordPress slider plugins:
 
 🎨 **Design & Customization Options**
 
-- **16+ Floating Switch Designs**  
-  Choose from a diverse collection of floating switch styles to perfectly match your website’s look and feel.
+- **17 Floating Switch Designs**  
+  Find the switch style that matches your website.
 
 - **Draggable Switch Positioning**  
   Allow users to move the floating dark mode switch anywhere on the screen. This drag-and-drop flexibility ensures convenient access from any page or section.
@@ -258,6 +264,12 @@ Darkify is fully compatible with the most popular WordPress slider plugins:
 
 - **Allow / Disallow Posts**  
   Decide which specific posts support dark mode. Maintain full editorial control over how your content appears across different post types.
+
+- **Exclude Content Types, Categories and Tags**  
+  Keep whole groups of content light, such as all products or one category, or turn dark mode off for a single page in the editor.
+
+- **Weekly Email**  
+  Get last week's usage counts by email, next to the week before.
 
 == External services ==
 
@@ -350,13 +362,13 @@ Absolutely. You can enable the **OS Aware Dark Mode** feature, which automatical
 Yes, the plugin includes a **Time Based Auto Dark Mode** feature where you can pick a specific "From" and "To" time to automate the transition based on the user's local time.
 
 = Can I customize the appearance of the dark mode switch? =
-Yes, Darkify offers a range of **Switch Togglers** (e.g., Orbit, Classic, Expand, Inner Moon, Within), with more available in Pro. You can also fully customize the switch background, size, icon color, and border.
+Yes, Darkify offers a range of **Switch Togglers** (e.g., Orbit, Classic, Expand, Inner Moon, Within, Three-Way), with more available in Pro. You can also fully customize the switch background, size, icon color, and border.
 
 = Does the plugin allow me to exclude certain pages or elements? =
-Yes, the **Advanced** settings allow you to disallow Dark Mode on specific page slugs. You can also fine-tune the experience by allowing or disallowing specific HTML elements, tags, or CSS IDs.
+Yes. In the **Advanced** settings you can allow or disallow specific HTML elements, tags, or CSS IDs. Darkify Pro can also leave out whole pages, posts, content types, categories and tags.
 
 = Will my images and videos look too bright in Dark Mode? =
-Darkify includes **Image and Video Controls** that allow you to lower brightness, apply grayscale levels, or even replace specific media files with dark-mode-optimized versions to maintain a perfect aesthetic.
+Darkify includes **Image and Video Controls** that allow you to lower brightness and apply grayscale levels. Darkify Pro can also replace specific media files with dark-mode-optimized versions.
 
 = Can I change the color scheme to match my brand? =
 Definitely. You can choose from several **Color Presets** (like Midnight Reverie or Verdant Depths) or manually customize the background, text, link, and button colors.
@@ -377,12 +389,24 @@ Yes, Darkify is **WooCommerce ready**. It applies dark mode styling to WooCommer
 No coding is required. You can manage everything—from color presets to switch styles—through our intuitive settings dashboard.
 
 = Is Darkify Dark Mode GDPR compliant? =
-Darkify does not collect personal data and stores user preferences locally in the browser.
+Darkify does not collect personal data and stores user preferences locally in the browser. If you turn on Usage Counts (off by default), your site also stores four totals per day: light and dark page views, and switches to dark and to light. It stores no IP addresses, sets no cookies, and sends nothing to us.
 
 = Is the dark mode switch accessible? =
-Yes. Every switch (floating, menu, shortcode, Gutenberg block and Elementor widget) is a real button. Visitors can reach it with the Tab key and turn dark mode on or off with Enter or Space. Screen readers announce it as "Dark mode" together with whether it is on or off. Keyboard focus shows a visible outline, and the switch animations follow the visitor's "Reduce motion" setting.
+Yes. Every switch (floating, menu, shortcode, Gutenberg block and Elementor widget) is a real button. Visitors can reach it with the Tab key and turn dark mode on or off with Enter or Space. Screen readers announce it as "Dark mode" together with whether it is on or off. Keyboard focus shows a visible outline, and the switch animations follow the visitor's "Reduce motion" setting. The Three-Way switch is a group of three choices that works with the Tab and arrow keys.
 
 == Changelog ==
+= 2.4.0 – 02 January 2027 =
+* New: Three-Way switch with Light, Dark and Auto. Auto forgets the visitor's choice and follows your settings again, such as the visitor's device or your time range. Use it as the floating switch, in a menu, in the block, in Elementor or with `[darkify switch="17"]`.
+* New: Devices with Dark Mode (Controls > Frontend): all devices, phones and tablets, only phones, or only computers.
+* New: Floating Switch setting. Turn the floating switch off and keep dark mode on, for example when the switch is in your menu.
+* New: Usage Counts, off by default. See how many page views are in dark mode and how often visitors switch, in the settings and on the dashboard. Only totals per day are stored on your own site, without IP addresses or cookies.
+* Improved: The Settings Assistant and connected AI agents know the new settings.
+* Fixed: When a device changed between light and dark by itself, Darkify saved that as the visitor's own choice.
+* Fixed: With Default Dark Mode, OS Aware or a time range, a first visit could show the light page for a moment.
+* Fixed: Saving in the free version could delete image settings made earlier with Darkify Pro.
+* Fixed: With the floating switch at the top of the screen, one of its mobile offsets used the value of the other.
+* Fixed: The live preview did not show dark mode when Iframe Dark Mode was off.
+
 = 2.3.0 – 29 December 2026 =
 * New: Palette Generator. Pick one brand color and get a complete dark palette in three looks: Balanced, Soft or True black. No AI needed.
 * New: Describe the palette you want in words, using the AI provider you connected to WordPress (WordPress 7.0 or later). Text that would be hard to read is corrected automatically.
@@ -524,6 +548,9 @@ Yes. Every switch (floating, menu, shortcode, Gutenberg block and Elementor widg
 For releases before 2.0.3, see the full changelog: [https://plugins.svn.wordpress.org/darkify/trunk/changelog.txt](https://plugins.svn.wordpress.org/darkify/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+New switch with Light, Dark and Auto, dark mode by device, and usage counts without cookies. Clear your page cache after updating.
 
 = 2.3.0 =
 Build a readable dark palette from one brand color, or describe it to your AI provider. Dark mode also takes less work for the browser. Clear your page cache after updating.

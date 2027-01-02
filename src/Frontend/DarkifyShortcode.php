@@ -101,6 +101,8 @@ if (!class_exists('DarkifyShortcode')) {
                 $switcher_number = 'within';
             } elseif ($switcher_number === '5') {
                 $switcher_number = 'orbit';
+            } elseif ($switcher_number === '17') {
+                $switcher_number = 'modes';
             }
             $switch_size = DarkifyUtils::switch_scale($atts['switch_size']);
             // switcher_wrapper() escapes each dynamic value internally, so its

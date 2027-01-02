@@ -56,7 +56,7 @@ class Elementor_Darkify extends \Elementor\Widget_Base
 
     public function get_style_depends()
     {
-        return ['theme-classic', 'theme-expand', 'theme-inner-moon', 'theme-within', 'theme-orbit'];
+        return ['theme-classic', 'theme-expand', 'theme-inner-moon', 'theme-within', 'theme-orbit', 'theme-modes'];
     }
 
     /**
@@ -86,6 +86,7 @@ class Elementor_Darkify extends \Elementor\Widget_Base
             'inner-moon' => __('Inner Moon', 'darkify'),
             'within'     => __('Within', 'darkify'),
             'orbit'      => __('Orbit', 'darkify'),
+            'modes'      => __('Three-Way', 'darkify'),
             'around'     => __('Around', 'darkify'),
             'dark-side'  => __('Dark Side', 'darkify'),
             'horizon'    => __('Horizon', 'darkify'),
@@ -131,7 +132,7 @@ class Elementor_Darkify extends \Elementor\Widget_Base
                  * stops a mouse but not the keyboard, since the inputs are only
                  * clip-hidden and stay focusable.
                  */
-                'unlocked'    => 5,
+                'unlocked'    => 6,
                 /*
                  * Was `1`, which matches no option, so a fresh widget showed
                  * nothing selected while still rendering Classic (the shortcode

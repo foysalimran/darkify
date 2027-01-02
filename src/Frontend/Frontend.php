@@ -125,6 +125,7 @@ class Frontend
         wp_register_style('theme-inner-moon', DARKIFY_DIR_URL . 'src/assets/css/switcher/inner-moon' . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
         wp_register_style('theme-within',     DARKIFY_DIR_URL . 'src/assets/css/switcher/within'     . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
         wp_register_style('theme-orbit',      DARKIFY_DIR_URL . 'src/assets/css/switcher/orbit'      . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
+        wp_register_style('theme-modes',      DARKIFY_DIR_URL . 'src/assets/css/switcher/modes'      . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
     }
 
     function darkify_client_enqueue()
@@ -304,7 +305,7 @@ class Frontend
     {
         $map = [
             '1' => 'classic', '2' => 'expand', '3' => 'inner-moon',
-            '4' => 'within',  '5' => 'orbit',
+            '4' => 'within',  '5' => 'orbit',  '17' => 'modes',
         ];
         if (is_numeric($switch_value)) {
             return $map[(string) $switch_value] ?? 'classic';
@@ -339,6 +340,7 @@ class Frontend
         wp_register_style('theme-expand',     DARKIFY_DIR_URL . 'src/assets/css/switcher/expand'     . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
         wp_register_style('theme-inner-moon', DARKIFY_DIR_URL . 'src/assets/css/switcher/inner-moon' . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
         wp_register_style('theme-orbit',      DARKIFY_DIR_URL . 'src/assets/css/switcher/orbit'      . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
+        wp_register_style('theme-modes',      DARKIFY_DIR_URL . 'src/assets/css/switcher/modes'      . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
         wp_register_style('theme-within',     DARKIFY_DIR_URL . 'src/assets/css/switcher/within'     . $min . '.css', array('darkify-client-main'), DARKIFY_VERSION, 'all');
 
         // Determine which variants are actually needed on this page.
@@ -363,8 +365,8 @@ class Frontend
      */
     private function darkify_collect_page_variants($options)
     {
-        $all_variants = array('classic', 'expand', 'inner-moon', 'orbit', 'within');
-        $num_map      = array('1' => 'classic', '2' => 'expand', '3' => 'inner-moon', '4' => 'within', '5' => 'orbit');
+        $all_variants = array('classic', 'expand', 'inner-moon', 'orbit', 'within', 'modes');
+        $num_map      = array('1' => 'classic', '2' => 'expand', '3' => 'inner-moon', '4' => 'within', '5' => 'orbit', '17' => 'modes');
         $variants     = array();
 
         // 1. Global / floating switcher variant (always present when dark mode is active).

@@ -28,7 +28,7 @@ class AssistantSettings
     const OPTION = 'darkify';
 
     /**
-     * @return array<string,array{path:string[],type:string,label:string,about:string}>
+     * @return array<string,array{path:string[],type:string,label:string,about:string,choices?:array<string,string>}>
      */
     public static function map(): array
     {
@@ -38,6 +38,24 @@ class AssistantSettings
                 'type'  => 'boolean',
                 'label' => \__('Frontend Dark Mode', 'darkify'),
                 'about' => 'Master switch for dark mode on the public website.',
+            ),
+            'dark_mode_devices'      => array(
+                'path'    => array('dark_mode_devices'),
+                'type'    => 'choice',
+                'choices' => array(
+                    'all'            => \__('All Devices', 'darkify'),
+                    'phones_tablets' => \__('Phones and Tablets', 'darkify'),
+                    'phones'         => \__('Phones', 'darkify'),
+                    'computers'      => \__('Computers', 'darkify'),
+                ),
+                'label'   => \__('Devices with Dark Mode', 'darkify'),
+                'about'   => 'Devices that get dark mode: all, phones_tablets, phones or computers. The others stay light.',
+            ),
+            'floating_switch'        => array(
+                'path'  => array('show_floating_switch'),
+                'type'  => 'boolean',
+                'label' => \__('Floating Switch', 'darkify'),
+                'about' => 'The floating switch on every page. Switches in menus, widgets and blocks stay.',
             ),
             'dark_by_default'        => array(
                 'path'  => array('enable_default_dark_mode'),
@@ -74,6 +92,12 @@ class AssistantSettings
                 'type'  => 'boolean',
                 'label' => \__('Keyboard Shortcut', 'darkify'),
                 'about' => 'Visitors can switch dark mode with a keyboard shortcut.',
+            ),
+            'usage_counts'           => array(
+                'path'  => array('usage_counts'),
+                'type'  => 'boolean',
+                'label' => \__('Usage Counts', 'darkify'),
+                'about' => 'Anonymous daily totals of light and dark page views and of switches.',
             ),
             'color_preset'           => array(
                 'path'  => array('color_pallets'),
@@ -183,7 +207,7 @@ class AssistantSettings
         $valid    = array();
         $rejected = array();
         foreach ($changes as $name => $value) {
-            $clean = isset($map[$name]) ? self::clean($value, $map[$name]['type']) : null;
+            $clean = isset($map[$name]) ? self::clean($value, $map[$name]) : null;
             if (null === $clean) {
                 $rejected[] = \sanitize_text_field((string) $name);
                 continue;
@@ -239,18 +263,20 @@ class AssistantSettings
      * @param mixed $value
      * @return mixed The value in its stored type, or null when unusable.
      */
-    private static function clean($value, string $type)
+    private static function clean($value, array $setting)
     {
         if (! \is_scalar($value)) {
             return null;
         }
-        switch ($type) {
+        switch ($setting['type']) {
             case 'boolean':
                 return \filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
             case 'percent':
                 return \is_numeric($value) && $value >= 0 && $value <= 100 ? (int) $value : null;
             case 'time':
                 return \preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string) $value) ? (string) $value : null;
+            case 'choice':
+                return isset($setting['choices'][(string) $value]) ? (string) $value : null;
             case 'preset':
                 return \array_key_exists((string) $value, self::presets()) ? (string) $value : null;
         }
