@@ -1000,18 +1000,28 @@ abstract class AbstractRestController
         }
     }
 
-    /** Unset a nested key addressed by a path of ids. */
+    /**
+     * Unset a nested key addressed by a path of ids.
+     *
+     * A fieldset left empty by this is dropped too. When all of its children
+     * are locked, saving it as an empty array would wipe the saved values.
+     */
     protected function unset_path(array &$values, array $path): void
     {
-        $last = \array_pop($path);
-        $ref  = &$values;
-        foreach ($path as $step) {
-            if (! isset($ref[$step]) || ! \is_array($ref[$step])) {
+        $step = \array_shift($path);
+        if (! \array_key_exists($step, $values)) {
+            return;
+        }
+        if ($path) {
+            if (! \is_array($values[$step]) || ! $values[$step]) {
                 return;
             }
-            $ref = &$ref[$step];
+            $this->unset_path($values[$step], $path);
+            if ($values[$step]) {
+                return;
+            }
         }
-        unset($ref[$last]);
+        unset($values[$step]);
     }
 
     /**
