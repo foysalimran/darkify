@@ -86,7 +86,7 @@ class Elementor_Darkify extends \Elementor\Widget_Base
             'inner-moon' => __('Inner Moon', 'darkify'),
             'within'     => __('Within', 'darkify'),
             'orbit'      => __('Orbit', 'darkify'),
-            'modes'      => __('Light / Dark / Auto', 'darkify'),
+            'modes'      => __('Three-Way', 'darkify'),
             'around'     => __('Around', 'darkify'),
             'dark-side'  => __('Dark Side', 'darkify'),
             'horizon'    => __('Horizon', 'darkify'),

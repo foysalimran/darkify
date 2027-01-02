@@ -84,7 +84,7 @@ class Control
                                     array(
                                         'id'      => 'dark_mode_devices',
                                         'type'    => 'button_set',
-                                        'title' => esc_html__('Dark Mode On', 'darkify'),
+                                        'title' => esc_html__('Devices with Dark Mode', 'darkify'),
                                         'title_help' =>
                                         '<div class="darkify-info-label">' .
                                             __('Choose which devices get dark mode. On the others the site stays light and the switches are hidden. Phones and tablets are recognized by screen size and touch, in the visitor’s browser, so this also works with page caching.', 'darkify') .
@@ -297,6 +297,41 @@ class Control
                                     ),
 
                                     // ===== AI AGENTS =====
+                                    array(
+                                        'type'          => 'heading',
+                                        'title'         => esc_html__('Usage', 'darkify'),
+                                        'section_start' => true,
+                                    ),
+                                    array(
+                                        'id'         => 'usage_counts',
+                                        'type'       => 'switcher',
+                                        'title'      => esc_html__('Usage Counts', 'darkify'),
+                                        'title_help' => '<div class="darkify-info-label">' .
+                                            __('See how many page views are in dark mode and how often visitors switch. Darkify only keeps totals per day, for 13 months. It stores no IP addresses and nothing about single visitors, and sets no cookies.', 'darkify') .
+                                            '</div>',
+                                        'text_on'    => esc_html__('Enabled', 'darkify'),
+                                        'text_off'   => esc_html__('Disabled', 'darkify'),
+                                        'text_width' => 100,
+                                        'default'    => false,
+                                        // Commit instantly (the report below depends on it).
+                                        'auto_save'  => true,
+                                    ),
+                                    array(
+                                        'type'       => 'usage_report',
+                                        'dependency' => array('usage_counts', '==', 'true'),
+                                    ),
+                                    array(
+                                        'id'         => 'usage_email',
+                                        'type'       => 'switcher',
+                                        'title'      => esc_html__('Weekly Email', 'darkify'),
+                                        'title_help' => '<div class="darkify-info-label">' . __('Get last week’s counts by email every Monday morning, next to the week before.', 'darkify') . '</div>',
+                                        'text_on'    => esc_html__('Enabled', 'darkify'),
+                                        'text_off'   => esc_html__('Disabled', 'darkify'),
+                                        'text_width' => 100,
+                                        'default'    => false,
+                                        'class'      => 'switcher_pro_only',
+                                        'dependency' => array('usage_counts', '==', 'true'),
+                                    ),
                                     array(
                                         'type'          => 'heading',
                                         'title'         => esc_html__('AI Agents', 'darkify'),

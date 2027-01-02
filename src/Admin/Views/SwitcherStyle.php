@@ -99,7 +99,7 @@ class SwitcherStyle
 
                                             'modes' => array(
                                                 'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/modes.svg',
-                                                'text'            => esc_html__('Light / Dark / Auto', 'darkify'),
+                                                'text'            => esc_html__('Three-Way', 'darkify'),
                                                 'option_demo_url' => '',
                                             ),
 
@@ -613,7 +613,7 @@ class SwitcherStyle
 
                                             'modes' => array(
                                                 'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/modes.svg',
-                                                'text'            => esc_html__('Light / Dark / Auto', 'darkify'),
+                                                'text'            => esc_html__('Three-Way', 'darkify'),
                                                 'option_demo_url' => '',
                                             ),
 
@@ -1095,7 +1095,7 @@ class SwitcherStyle
 
                                                     'modes' => array(
                                                         'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/modes.svg',
-                                                        'text'            => esc_html__('Light / Dark / Auto', 'darkify'),
+                                                        'text'            => esc_html__('Three-Way', 'darkify'),
                                                         'option_demo_url' => '',
                                                     ),
                                                     'around' => array(

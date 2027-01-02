@@ -48,7 +48,7 @@ class AssistantSettings
                     'phones'         => \__('Phones', 'darkify'),
                     'computers'      => \__('Computers', 'darkify'),
                 ),
-                'label'   => \__('Dark Mode On', 'darkify'),
+                'label'   => \__('Devices with Dark Mode', 'darkify'),
                 'about'   => 'Devices that get dark mode: all, phones_tablets, phones or computers. The others stay light.',
             ),
             'floating_switch'        => array(
@@ -92,6 +92,12 @@ class AssistantSettings
                 'type'  => 'boolean',
                 'label' => \__('Keyboard Shortcut', 'darkify'),
                 'about' => 'Visitors can switch dark mode with a keyboard shortcut.',
+            ),
+            'usage_counts'           => array(
+                'path'  => array('usage_counts'),
+                'type'  => 'boolean',
+                'label' => \__('Usage Counts', 'darkify'),
+                'about' => 'Anonymous daily totals of light and dark page views and of switches.',
             ),
             'color_preset'           => array(
                 'path'  => array('color_pallets'),

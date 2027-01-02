@@ -45,6 +45,7 @@ function darkify_delete_plugin_data()
         'darkify_pro_db_version',
         'darkify_pro_first_version',
         'darkify_pro_activation_date',
+        'darkify_usage_table',
         'darkify_email_signup',
         'themeatelier_offer_banner_dismissed_new_year_2026',
     ];
@@ -53,6 +54,10 @@ function darkify_delete_plugin_data()
         delete_option($option_name);
         delete_site_option($option_name);
     }
+
+    // Usage counts.
+    global $wpdb;
+    $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}darkify_usage"); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 }
 
 // Load WPTP file.

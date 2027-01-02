@@ -251,6 +251,7 @@ class Darkify
         // Palette generator, settings assistant, and the abilities that offer the
         // same to AI agents (their hooks fire only on WordPress 6.9 and later).
         new Abilities(new AssistantRest());
+        new UsageCounts();
     }
 
     /**

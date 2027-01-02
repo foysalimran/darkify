@@ -130,7 +130,7 @@ class AdvancedSettings
                                 // Intro line, rendered plain above the section cards.
                                 array(
                                     'type'    => 'page_hint',
-                                    'content' => esc_html__('Limit where dark mode and the floating switch run, by specific pages or posts.', 'darkify'),
+                                    'content' => esc_html__('Limit where dark mode and the floating switch run, by page, post, content type or category.', 'darkify'),
                                 ),
                                 array(
                                     'type'          => 'heading',

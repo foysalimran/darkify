@@ -22,7 +22,7 @@ if (!class_exists('DarkifyUtils')) {
             return wp_is_mobile();
         }
         /**
-         * The "Dark Mode On" setting: all, phones_tablets, phones or computers.
+         * The "Devices with Dark Mode" setting: all, phones_tablets, phones or computers.
          */
         public static function dark_mode_devices($options): string
         {

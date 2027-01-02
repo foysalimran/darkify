@@ -2,6 +2,7 @@
 
 use ThemeAtelier\Darkify\Includes\DarkifyUtils;
 use ThemeAtelier\Darkify\Includes\Palette;
+use ThemeAtelier\Darkify\Includes\UsageCounts;
 
 // don't call the file directly.
 if (!defined('ABSPATH')) {
@@ -230,7 +231,7 @@ if (!is_admin()) { ?>
      * f = frontend dark mode is on, a = Default Dark Mode, o = OS aware,
      * i = stay light inside an iframe, l = the admin's Live Preview.
      *
-     * q and y are the Dark Mode On setting: the page may be dark when the media
+     * q and y are the Devices with Dark Mode setting: the page may be dark when the media
      * query q matches (y = 1) or does not match (y = 0); an empty q is every
      * device. Where it may not, data-darkify-device="off" on the html element
      * hides the switches from the first frame. An attribute, because themes that
@@ -583,6 +584,7 @@ if ($enable_scrollbar_dark) {
     var darkify_editor_palette_switcher = "<?php echo esc_attr(!isset($options['show_block_editor_palette']) || !empty($options['show_block_editor_palette']) ? '1' : ''); ?>";
     var darkify_enable_default_dark_mode = "<?php echo esc_attr($enable_default_dark_mode); ?>";
     var darkify_dark_mode_devices = <?php echo wp_json_encode(DarkifyUtils::device_queries($dark_mode_devices)); ?>;
+    var darkify_usage = <?php echo wp_json_encode(UsageCounts::browser_config(), JSON_HEX_TAG | JSON_HEX_AMP); ?>;
     var darkify_enable_os_aware = "<?php echo esc_attr($enable_os_aware); ?>";
     var darkify_enable_keyboard_shortcut = "<?php echo esc_attr($enable_keyboard_shortcut); ?>";
     var darkify_keyboard_shortcut_keys = "<?php echo esc_attr($keyboard_shortcut_keys); ?>";

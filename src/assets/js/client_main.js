@@ -2982,6 +2982,9 @@ function darkify_set_dark_mode(dark, save) {
       darkify_init_observer();
     }
     htmlElement.classList.toggle("darkify_dark_mode_enabled", dark);
+    if (save) {
+      darkify_count(dark ? "to_dark" : "to_light");
+    }
   }
 
   if (save) {
@@ -2992,7 +2995,7 @@ function darkify_set_dark_mode(dark, save) {
 }
 
 /**
- * The "Dark Mode On" setting as a media query list, or null for every device.
+ * The "Devices with Dark Mode" setting as a media query list, or null for every device.
  *
  * Inside an iframe the window around it is asked, because the query is about
  * the device and not about the size of the frame. The admin's Live Preview is
@@ -7114,3 +7117,44 @@ function darkify_guard_html_classes() {
   });
 }
 darkify_guard_html_classes();
+
+/* --------------------------------------------------------------------------
+   Usage counts (Controls > Usage, off by default).
+
+   `darkify_usage` is null unless the site owner turned the counts on and this
+   visitor counts. One in `r` page views reports whether it is light or dark,
+   and a switch reports itself once per page view and direction. The report is
+   that one word; nothing is read from or stored in the browser for it.
+   -------------------------------------------------------------------------- */
+var darkify_counted = {};
+function darkify_count(event) {
+  if (
+    typeof darkify_usage !== "object" ||
+    !darkify_usage ||
+    darkify_counted[event] ||
+    window !== window.top ||
+    navigator.webdriver ||
+    !navigator.sendBeacon
+  ) {
+    return;
+  }
+  darkify_counted[event] = true;
+  navigator.sendBeacon(darkify_usage.u, new URLSearchParams({ event: event }));
+}
+function darkify_count_view() {
+  if (Math.random() * darkify_usage.r < 1) {
+    darkify_count(
+      document.documentElement.classList.contains("darkify_dark_mode_enabled")
+        ? "dark"
+        : "light",
+    );
+  }
+}
+if (typeof darkify_usage === "object" && darkify_usage) {
+  if (document.prerendering) {
+    // Loaded ahead by the browser; it may never be shown.
+    document.addEventListener("prerenderingchange", darkify_count_view);
+  } else {
+    window.addEventListener("load", darkify_count_view);
+  }
+}

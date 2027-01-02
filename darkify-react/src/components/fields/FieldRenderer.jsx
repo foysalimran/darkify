@@ -46,6 +46,7 @@ import { format, parse, isValid } from "date-fns";
 
 import { Input } from "@/components/ui/input";
 import { ColorField } from "@/components/fields/ColorField";
+import { UsageReport } from "@/components/fields/UsageReport";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -4605,6 +4606,9 @@ function FieldInner({
   }
   if (type === "readability") {
     return <ReadabilityField />;
+  }
+  if (type === "usage_report") {
+    return <UsageReport />;
   }
   if (type === "settings_assistant") {
     return <SettingsAssistantField />;
