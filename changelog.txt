@@ -3,7 +3,7 @@
 Complete release history for Darkify. The plugin's readme.txt carries only the
 most recent releases, because WordPress.org caps that section at 5,000 words.
 
-= 2.4.0 – Unreleased =
+= 2.4.0 – 02 January 2027 =
 * New: Switch design 17 "Three-Way" (`modes`; shortcode `switch="17"`, block, Elementor widget, menu, floating): Light, Dark and Auto next to each other, built as a radio group with one tab stop and arrow keys. Auto removes the saved choice, so OS Aware, the schedule or the default decide again. The other designs keep their two states.
 * New: `dark_mode_devices`: all devices, phones and tablets, phones, or computers. Decided in the browser with media queries, so it works with page caching. On other devices the site stays light and the switches are hidden; the visitor's saved choice is not touched.
 * New: `show_floating_switch`: turns the floating switch off while dark mode stays on.

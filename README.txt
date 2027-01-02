@@ -395,7 +395,7 @@ Darkify does not collect personal data and stores user preferences locally in th
 Yes. Every switch (floating, menu, shortcode, Gutenberg block and Elementor widget) is a real button. Visitors can reach it with the Tab key and turn dark mode on or off with Enter or Space. Screen readers announce it as "Dark mode" together with whether it is on or off. Keyboard focus shows a visible outline, and the switch animations follow the visitor's "Reduce motion" setting. The Three-Way switch is a group of three choices that works with the Tab and arrow keys.
 
 == Changelog ==
-= 2.4.0 – Unreleased =
+= 2.4.0 – 02 January 2027 =
 * New: Three-Way switch with Light, Dark and Auto. Auto forgets the visitor's choice and follows your settings again, such as the visitor's device or your time range. Use it as the floating switch, in a menu, in the block, in Elementor or with `[darkify switch="17"]`.
 * New: Devices with Dark Mode (Controls > Frontend): all devices, phones and tablets, only phones, or only computers.
 * New: Floating Switch setting. Turn the floating switch off and keep dark mode on, for example when the switch is in your menu.
