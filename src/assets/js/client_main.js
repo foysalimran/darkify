@@ -2926,6 +2926,33 @@ function darkify_change_state() {
       .classList.contains("darkify_dark_mode_enabled")
       ? "1"
       : "0";
+    darkify_show_mode();
+  }
+}
+
+/** Tell the Light / Dark / Auto switches what the visitor chose. */
+function darkify_show_mode() {
+  const saved = darkify_saved_choice();
+  document.documentElement.setAttribute(
+    "data-darkify-mode",
+    saved ? (saved === "1" ? "dark" : "light") : "auto",
+  );
+}
+
+/**
+ * The visitor picked Light, Dark or Auto. Auto forgets the saved choice, so the
+ * site's own rules decide again: the device, the schedule or the default.
+ */
+function darkify_choose_mode(mode) {
+  if (!darkify_device_allowed()) {
+    return;
+  }
+  if (mode === "auto") {
+    localStorage.removeItem("darkify_last_state");
+    darkify_show_mode();
+    darkify_set_dark_mode(darkify_check_preloading());
+  } else {
+    darkify_set_dark_mode(mode === "dark", true);
   }
 }
 
@@ -4073,12 +4100,21 @@ function darkify_init_switch_a11y() {
     )
       ? "true"
       : "false";
-    if (!force && pressed === last_pressed) {
+    var mode = document.documentElement.getAttribute("data-darkify-mode");
+    if (!force && pressed + mode === last_pressed) {
       return;
     }
-    last_pressed = pressed;
+    last_pressed = pressed + mode;
     var switches = document.querySelectorAll(".darkify_switch");
     for (var i = 0; i < switches.length; i++) {
+      if (switches[i].classList.contains("switch-modes")) {
+        switches[i].querySelectorAll("[role=radio]").forEach(function (radio) {
+          var chosen = radio.value === (mode || "light");
+          radio.setAttribute("aria-checked", chosen ? "true" : "false");
+          radio.tabIndex = chosen ? 0 : -1;
+        });
+        continue;
+      }
       if (switches[i].getAttribute("aria-pressed") !== pressed) {
         switches[i].setAttribute("aria-pressed", pressed);
       }
@@ -4093,7 +4129,28 @@ function darkify_init_switch_a11y() {
     if (!el || el.hasAttribute("onclick")) {
       return;
     }
+    if (el.classList.contains("switch-modes")) {
+      var radio = target.closest("[role=radio]");
+      if (radio) {
+        darkify_choose_mode(radio.value);
+      }
+      return;
+    }
     darkify_switch_trigger();
+  });
+
+  // Light / Dark / Auto: one tab stop, and the arrow keys choose.
+  document.addEventListener("keydown", function (event) {
+    var radio = event.target;
+    var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step || !radio.closest || !radio.closest(".switch-modes [role=radio]")) {
+      return;
+    }
+    event.preventDefault();
+    var all = Array.from(radio.parentNode.children);
+    var next = all[(all.indexOf(radio) + step + all.length) % all.length];
+    darkify_choose_mode(next.value);
+    next.focus();
   });
 
   // A switch inserted after the last sync (a popup, a lazy-loaded section)
@@ -4101,7 +4158,7 @@ function darkify_init_switch_a11y() {
   // it out on focus.
   document.addEventListener("focusin", function (event) {
     var target = event.target;
-    if (target && target.classList && target.classList.contains("darkify_switch")) {
+    if (target && target.closest && target.closest(".darkify_switch")) {
       sync(true);
     }
   });
@@ -4110,7 +4167,7 @@ function darkify_init_switch_a11y() {
     sync(false);
   }).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ["class", "data-darkify-mode"],
   });
 
   if (document.readyState === "loading") {

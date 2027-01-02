@@ -3546,6 +3546,7 @@ const SWITCH_NUMBERS = {
   duality: "14",
   dual: "15",
   shift: "16",
+  modes: "17",
 };
 
 function buildSwitcherShortcode(values) {

@@ -250,6 +250,7 @@ if (!is_admin()) { ?>
         var c=<?php echo wp_json_encode(array_map('intval', $darkify_prepaint_flags) + DarkifyUtils::device_queries($dark_mode_devices)); ?>,h=document.documentElement,s=localStorage.darkify_last_state,t=localStorage.darkify_selected_theme||'set1',w=false;
         if(!c.f){return;}
         if(c.i){if(window!==window.top){return;}}
+        h.setAttribute('data-darkify-mode',s==='1'?'dark':s==='0'?'light':'auto');
         if(c.q){if(window.matchMedia){
             var v=window;if(!c.l){try{if(window.top.matchMedia){v=window.top;}}catch(e){}}
             if(v.matchMedia(c.q).matches!==(c.y===1)){h.setAttribute('data-darkify-device','off');return;}
