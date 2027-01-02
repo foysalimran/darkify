@@ -213,6 +213,33 @@ class AdvancedSettings
                                     'multiple'    => true,
                                     'dependency' => array('allowed_posts', '==', ''),
                                 ),
+                                array(
+                                    'type'          => 'heading',
+                                    'title'         => esc_html__('Content Restriction', 'darkify'),
+                                    'section_start' => true,
+                                ),
+                                array(
+                                    'id' => 'disallowed_post_types',
+                                    'type'  => 'select',
+                                    'title' => esc_html__('Disallowed Content Types', 'darkify'),
+                                    'title_help'  => '<div class="darkify-info-label">' . __('Dark mode will not be applied to these types of content.', 'darkify') . '</div><div class="darkify-short-content">' . __('Choose whole types, for example Products. This covers their single pages and their archive. It also applies to pages and posts in an Allow Only list.', 'darkify') . '</div>',
+                                    'placeholder' => esc_html__('Select content types', 'darkify'),
+                                    'class'   => 'only_pro',
+                                    'options'     => 'post_type',
+                                    'chosen'      => true,
+                                    'multiple'    => true,
+                                ),
+                                array(
+                                    'id' => 'disallowed_terms',
+                                    'type'  => 'select',
+                                    'title' => esc_html__('Disallowed Categories and Tags', 'darkify'),
+                                    'title_help'  => '<div class="darkify-info-label">' . __('Dark mode will not be applied to these categories and tags.', 'darkify') . '</div><div class="darkify-short-content">' . __('Choose categories, tags, product categories or other terms. This covers their archive, everything in them, and the categories below them. To leave out one page, use the Dark Mode box in its editor.', 'darkify') . '</div>',
+                                    'placeholder' => esc_html__('Select categories and tags', 'darkify'),
+                                    'class'   => 'only_pro',
+                                    'options'     => array(),
+                                    'chosen'      => true,
+                                    'multiple'    => true,
+                                ),
                             )
                         ),
                         array(
