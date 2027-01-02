@@ -4,12 +4,14 @@
 // iframe and the parent site has "Frontend Iframe Dark Mode" turned OFF.
 // This is the only reliable guard for same-origin embedded pages that have
 // their own copy of Darkify running — they must not self-initialize dark mode.
+// The admin's own Live Preview is the exception: it shows this page in an iframe.
 var _dkf_iframe_disabled = (
     window !== window.top &&
     typeof darkify_is_this_admin_panel !== "undefined" &&
     darkify_is_this_admin_panel !== "1" &&
     typeof darkify_enable_frontend_iframe_dark_mode !== "undefined" &&
-    darkify_enable_frontend_iframe_dark_mode !== "1"
+    darkify_enable_frontend_iframe_dark_mode !== "1" &&
+    !(typeof darkify_is_admin_live_preview !== "undefined" && darkify_is_admin_live_preview === "1")
 );
 
 let has_process_run_at_least_once = false;
@@ -2927,22 +2929,41 @@ function darkify_change_state() {
 }
 
 function darkify_switch_trigger() {
-  if (!has_process_run_at_least_once) {
-    darkify_init_processes();
-    darkify_init_observer();
+  darkify_set_dark_mode(
+    !document.documentElement.classList.contains("darkify_dark_mode_enabled"),
+    true,
+  );
+}
+
+/**
+ * Put the page in dark or light mode.
+ *
+ * `save` keeps the mode as the visitor's own choice. Leave it out for changes
+ * the visitor did not ask for on this site (the device's theme, for example):
+ * a saved choice wins over every automatic rule from then on.
+ */
+function darkify_set_dark_mode(dark, save) {
+  const htmlElement = document.documentElement;
+
+  if (htmlElement.classList.contains("darkify_dark_mode_enabled") !== dark) {
+    if (!has_process_run_at_least_once) {
+      darkify_init_processes();
+      darkify_init_observer();
+    }
+    htmlElement.classList.toggle("darkify_dark_mode_enabled", dark);
   }
 
-  const htmlElement = document.getElementsByTagName("html")[0];
-
-  if (htmlElement.classList.contains("darkify_dark_mode_enabled")) {
-    htmlElement.classList.remove("darkify_dark_mode_enabled");
-  } else {
-    htmlElement.classList.add("darkify_dark_mode_enabled");
+  if (save) {
+    darkify_change_state();
   }
-
-  darkify_change_state();
 
   darkify_process_iframes(); // ✅ darkify proceed iframe
+}
+
+/** The mode the visitor chose on this site: "1" dark, "0" light, "" none. */
+function darkify_saved_choice() {
+  const saved = localStorage.darkify_last_state;
+  return saved === "1" || saved === "0" ? saved : "";
 }
 
 function darkify_theme_select(theme) {
@@ -3938,21 +3959,26 @@ function darkify_is_editable_target(target) {
 }
 
 function darkify_init_os_mode_change_listener() {
-  if (darkify_is_this_admin_panel === "0" && darkify_enable_os_aware === "1") {
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (event) => {
-        const mode = event.matches ? "dark" : "light";
-        const htmlElement = document.getElementsByTagName("html")[0];
-        if (mode === "dark") {
-          htmlElement.classList.add("darkify_dark_mode_enabled");
-        } else if (mode === "light") {
-          htmlElement.classList.remove("darkify_dark_mode_enabled");
-        }
-
-        darkify_change_state();
-      });
+  if (
+    darkify_is_this_admin_panel !== "0" ||
+    darkify_enable_os_aware !== "1" ||
+    _dkf_iframe_disabled
+  ) {
+    return;
   }
+  const device = window.matchMedia("(prefers-color-scheme: dark)");
+  // Safari before 14 has no addEventListener on media queries.
+  if (!device.addEventListener) {
+    return;
+  }
+  // The device's theme only decides for visitors who made no choice here, and
+  // it is never saved as their choice. Before 2.4.0 both happened: a phone that
+  // turns dark every evening replaced what the visitor had picked.
+  device.addEventListener("change", function () {
+    if (!darkify_saved_choice()) {
+      darkify_set_dark_mode(darkify_check_preloading());
+    }
+  });
 }
 
 function darkify_init_alternative_dark_mode_switch() {
@@ -6898,6 +6924,16 @@ if (!_dkf_iframe_disabled && darkify_check_preloading()) {
   // lets the snippet's failsafe release the guard on schedule.
   window.darkify_engine_loaded = true;
 
+  // A page that starts dark because of the schedule is not known to the <head>
+  // snippet, so its guard against the light first frame is asked for here. Only
+  // while the page is still being read: later the visitor has already seen it.
+  if (
+    document.readyState === "loading" &&
+    typeof window.darkify_hold_paint === "function"
+  ) {
+    window.darkify_hold_paint();
+  }
+
   document
     .getElementsByTagName("html")[0]
     .classList.add("darkify_dark_mode_enabled");
@@ -6924,8 +6960,9 @@ if (document.readyState !== "loading") {
    the palette class (`darkify-<palette>`) that went with it, but only while
    Darkify's own rules still say "dark" (darkify_check_preloading: the visitor's
    saved choice, else Default/OS-aware/time-based dark mode). Every route that
-   turns dark mode off itself (the switch, the keyboard shortcut, an OS change)
-   saves the "0" state synchronously first, so it is never undone here. The
+   turns dark mode off itself leaves rules that say "light" (the switch and the
+   keyboard shortcut save "0" first; an OS change asks the same rules), so it is
+   never undone here. The
    pre-paint classes (darkify_prepaint, darkify_fouc_guard) are not restored:
    they only hide the page until the first paint.
    -------------------------------------------------------------------------- */
