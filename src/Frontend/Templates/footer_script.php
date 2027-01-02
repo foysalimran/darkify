@@ -21,8 +21,10 @@ $normal_custom_css = isset($options["normal_custom_css"]) ? $options["normal_cus
 $custom_css = isset($options["custom_css"]) ? $options["custom_css"] : "";
 $admin_custom_css = isset($options['admin_custom_css']) ? $options['admin_custom_css'] : "";
 
+$show_floating_switch = isset($options['show_floating_switch']) ? $options['show_floating_switch'] : true;
+
 if (!is_admin()) {
-    if ($enable_dark_mode_switch) {
+    if ($enable_dark_mode_switch && $show_floating_switch) {
         if (!$this->utils->is_hidden_by_user_agent($hide_on_desktop, $hide_dark_mode_on_mobile, $type_of_hide_by)) {
             include_once DarkifyUtils::darkify_locate_template('views/switch.php');
         }

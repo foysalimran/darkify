@@ -251,6 +251,7 @@ class Darkify
         // Palette generator, settings assistant, and the abilities that offer the
         // same to AI agents (their hooks fire only on WordPress 6.9 and later).
         new Abilities(new AssistantRest());
+        new UsageCounts();
     }
 
     /**
@@ -267,7 +268,20 @@ class Darkify
 
     public static function switcher($variant, $unique_id)
     {
-        if ('classic' == $variant) {
+        if ('modes' === $variant) {
+            // Three choices instead of two states, each one a button of its own, so
+            // switcher_wrapper() puts them in a radio group and not in a button.
+            $modes = array(
+                'light' => array(__('Light', 'darkify'), '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>'),
+                'dark'  => array(__('Dark', 'darkify'), '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg>'),
+                'auto'  => array(__('Auto', 'darkify'), '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><path fill="currentColor" d="M12 3.7a8.3 8.3 0 0 1 0 16.6z"/></svg>'),
+            );
+            $html = '';
+            foreach ($modes as $mode => $data) {
+                $html .= '<button type="button" role="radio" value="' . $mode . '" aria-checked="false" tabindex="' . ('light' === $mode ? '0' : '-1') . '" aria-label="' . esc_attr($data[0]) . '">' . $data[1] . '</button>';
+            }
+            return $html;
+        } elseif ('classic' == $variant) {
             return '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0px" height="0px" fill="currentColor" stroke-linecap="round" class="theme-toggle__classic" viewBox="0 0 32 32"><clipPath id="theme-toggle__classic__cutout_' . esc_attr($unique_id) . '"><path d="M0-5h30a1 1 0 0 0 9 13v24H0Z" /></clipPath><g clip-path="url(#theme-toggle__classic__cutout_' . esc_attr($unique_id) . ')"><circle cx="16" cy="16" r="9.34" /><g stroke="currentColor" stroke-width="1.5"><path d="M16 5.5v-4" /><path d="M16 30.5v-4" /><path d="M1.5 16h4" /><path d="M26.5 16h4" /><path d="m23.4 8.6 2.8-2.8" /><path d="m5.7 26.3 2.9-2.9" /><path d="m5.8 5.8 2.8 2.8" /><path d="m23.4 23.4 2.9 2.9" /></g></g></svg>';
         } else if ('expand' == $variant) {
             return '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0px" height="0px" fill="currentColor" class="theme-toggle__expand" viewBox="0 0 32 32"><clipPath id="theme-toggle__expand__cutout_' . esc_attr($unique_id) . '"><path d="M0-11h25a1 1 0 0017 13v30H0Z" /></clipPath><g clip-path="url(#theme-toggle__expand__cutout_' . esc_attr($unique_id) . ')"><circle cx="16" cy="16" r="8.4" /><path d="M18.3 3.2c0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3S14.7.9 16 .9s2.3 1 2.3 2.3zm-4.6 25.6c0-1.3 1-2.3 2.3-2.3s2.3 1 2.3 2.3-1 2.3-2.3 2.3-2.3-1-2.3-2.3zm15.1-10.5c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zM3.2 13.7c1.3 0 2.3 1 2.3 2.3s-1 2.3-2.3 2.3S.9 17.3.9 16s1-2.3 2.3-2.3zm5.8-7C9 7.9 7.9 9 6.7 9S4.4 8 4.4 6.7s1-2.3 2.3-2.3S9 5.4 9 6.7zm16.3 21c-1.3 0-2.3-1-2.3-2.3s1-2.3 2.3-2.3 2.3 1 2.3 2.3-1 2.3-2.3 2.3zm2.4-21c0 1.3-1 2.3-2.3 2.3S23 7.9 23 6.7s1-2.3 2.3-2.3 2.4 1 2.4 2.3zM6.7 23C8 23 9 24 9 25.3s-1 2.3-2.3 2.3-2.3-1-2.3-2.3 1-2.3 2.3-2.3z" /></g></svg>';
@@ -313,6 +327,14 @@ class Darkify
          *   requires. The tooltip only repeats the label visually, so it is
          *   hidden from assistive technology to avoid announcing it twice.
          */
+        if ('modes' === $variant) {
+            // Light, Dark and Auto are three choices, not one thing that is on or
+            // off: a radio group says which one is chosen. client_main.js keeps
+            // `aria-checked` and the one tab stop in step and moves with the arrows.
+            $label = apply_filters('darkify_switch_label', __('Color mode', 'darkify'), $type);
+            return '<span role="radiogroup" style="' . $style . '" id="darkify_switch_' . esc_attr($unique_id) . '" class="' . $classes . '" aria-label="' . esc_attr($label) . '"><span class="theme-toggle">' . self::switcher($variant, $unique_id) . '</span>' . ($type !== 'shortcode' && $floating_switch_width ? '<span class="darkify_tooltiptext" aria-hidden="true">' . esc_html($tooltip_on_floating_switch) . '</span>' : '') . '</span>';
+        }
+
         $label = apply_filters('darkify_switch_label', __('Dark mode', 'darkify'), $type);
         return '<button type="button" style="' . $style . '" id="darkify_switch_' . esc_attr($unique_id) . '" class="' . $classes . '" aria-pressed="false" aria-label="' . esc_attr($label) . '"><span class="theme-toggle">' . self::switcher($variant, $unique_id) . '</span>' . ($type !== 'shortcode' && $floating_switch_width ? '<span class="darkify_tooltiptext" aria-hidden="true">' . esc_html($tooltip_on_floating_switch) . '</span>' : '') . '</button>';
     }
@@ -354,7 +376,7 @@ class Darkify
                  * the keyboard walked straight past, and which silently changed
                  * meaning if the style list were ever reordered.
                  */
-                'unlocked_styles' => 5,
+                'unlocked_styles' => 6,
             )
         );
     }

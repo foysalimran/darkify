@@ -2,6 +2,7 @@
 
 use ThemeAtelier\Darkify\Includes\DarkifyUtils;
 use ThemeAtelier\Darkify\Includes\Palette;
+use ThemeAtelier\Darkify\Includes\UsageCounts;
 
 // don't call the file directly.
 if (!defined('ABSPATH')) {
@@ -37,6 +38,7 @@ ob_start();
 $options = get_option('darkify');
 // Controls
 $enable_default_dark_mode   = isset($options['enable_default_dark_mode']) ? $options['enable_default_dark_mode'] : '';
+$dark_mode_devices = DarkifyUtils::dark_mode_devices($options);
 $enable_os_aware = isset($options['enable_os_aware']) ? $options['enable_os_aware'] : true;
 $enable_keyboard_shortcut = isset($options['enable_keyboard_shortcut']) ? $options['enable_keyboard_shortcut'] : true;
 $keyboard_shortcut_keys = isset($options['keyboard_shortcut_keys']) && $options['keyboard_shortcut_keys'] ? $options['keyboard_shortcut_keys'] : 'ctrl+alt+d';
@@ -219,7 +221,56 @@ if (!is_admin()) { ?>
     if ($enable_url_parameter) { ?>
     <script type="text/javascript" class="darkify_inline_js">(function(){try{var v=new URLSearchParams(window.location.search).get('<?php echo esc_attr($url_parameter_name); ?>');if(v===null){return;}var m={'1':'1','on':'1','true':'1','dark':'1','0':'0','off':'0','false':'0','light':'0'};var k=v.toLowerCase();if(m.hasOwnProperty(k)){localStorage.darkify_last_state=m[k];}}catch(e){}}());</script>
     <?php } ?>
-    <script type="text/javascript" class="darkify_inline_js">(function(){var s=localStorage.darkify_last_state,t=localStorage.darkify_selected_theme||'set1';if(s==='1'){var h=document.documentElement;h.classList.add('darkify_dark_mode_enabled');h.classList.add('darkify-'+t);h.classList.add('darkify_prepaint');h.classList.add('darkify_fouc_guard');var r=function(){h.classList.remove('darkify_prepaint');h.classList.remove('darkify_fouc_guard');};var n=0;var p=function(){if(!h.classList.contains('darkify_fouc_guard')){return;}n=n+1;if(n===40){r();return;}if(document.readyState!=='loading'){if(!window.darkify_engine_loaded){r();return;}}setTimeout(p,100);};setTimeout(p,100);}}());</script>
+    <?php
+    /*
+     * Which visits start dark: the remembered choice, and without one Default
+     * Dark Mode and the device's theme. The schedule is left to the engine (its
+     * hours and sunset need more code than belongs in the <head>), which asks
+     * for the same guard through window.darkify_hold_paint() when it starts.
+     *
+     * f = frontend dark mode is on, a = Default Dark Mode, o = OS aware,
+     * i = stay light inside an iframe, l = the admin's Live Preview.
+     *
+     * q and y are the Devices with Dark Mode setting: the page may be dark when the media
+     * query q matches (y = 1) or does not match (y = 0); an empty q is every
+     * device. Where it may not, data-darkify-device="off" on the html element
+     * hides the switches from the first frame. An attribute, because themes that
+     * reset the classes of the html element leave it alone. Inside an iframe the
+     * device is that of the window around it, except in the Live Preview, whose
+     * frame has the size of the device being previewed.
+     */
+    $darkify_prepaint_flags = array(
+        'f' => true,
+        'a' => ! empty($enable_default_dark_mode),
+        'o' => ! empty($enable_os_aware),
+        'i' => ! $enable_frontend_iframe_dark_mode && ! apply_filters('darkify_is_admin_live_preview', false),
+        'l' => (bool) apply_filters('darkify_is_admin_live_preview', false),
+    );
+    ?>
+    <script type="text/javascript" class="darkify_inline_js">(function(){
+        var c=<?php echo wp_json_encode(array_map('intval', $darkify_prepaint_flags) + DarkifyUtils::device_queries($dark_mode_devices)); ?>,h=document.documentElement,s=localStorage.darkify_last_state,t=localStorage.darkify_selected_theme||'set1',w=false;
+        if(!c.f){return;}
+        if(c.i){if(window!==window.top){return;}}
+        h.setAttribute('data-darkify-mode',s==='1'?'dark':s==='0'?'light':'auto');
+        if(c.q){if(window.matchMedia){
+            var v=window;if(!c.l){try{if(window.top.matchMedia){v=window.top;}}catch(e){}}
+            if(v.matchMedia(c.q).matches!==(c.y===1)){h.setAttribute('data-darkify-device','off');return;}
+        }}
+        var g=function(){
+            if(h.classList.contains('darkify_fouc_guard')){return;}
+            h.classList.add('darkify_dark_mode_enabled');h.classList.add('darkify-'+t);h.classList.add('darkify_prepaint');h.classList.add('darkify_fouc_guard');
+            var r=function(){h.classList.remove('darkify_prepaint');h.classList.remove('darkify_fouc_guard');};
+            var n=0;
+            var p=function(){if(!h.classList.contains('darkify_fouc_guard')){return;}n=n+1;if(n===40){r();return;}if(document.readyState!=='loading'){if(!window.darkify_engine_loaded){r();return;}}setTimeout(p,100);};
+            setTimeout(p,100);
+        };
+        window.darkify_hold_paint=g;
+        if(s==='1'){w=true;}else if(s!=='0'){
+            if(c.a){w=true;}
+            if(c.o){if(window.matchMedia){if(window.matchMedia('(prefers-color-scheme: dark)').matches){w=true;}}}
+        }
+        if(w){g();}
+    }());</script>
     <style type="text/css" class="darkify_inline_css">
         :root {
             <?php
@@ -532,6 +583,8 @@ if ($enable_scrollbar_dark) {
     var darkify_editor_palette_default = "<?php echo esc_attr(!empty($options['block_editor_palette']) ? $options['block_editor_palette'] : 'auto'); ?>";
     var darkify_editor_palette_switcher = "<?php echo esc_attr(!isset($options['show_block_editor_palette']) || !empty($options['show_block_editor_palette']) ? '1' : ''); ?>";
     var darkify_enable_default_dark_mode = "<?php echo esc_attr($enable_default_dark_mode); ?>";
+    var darkify_dark_mode_devices = <?php echo wp_json_encode(DarkifyUtils::device_queries($dark_mode_devices)); ?>;
+    var darkify_usage = <?php echo wp_json_encode(UsageCounts::browser_config(), JSON_HEX_TAG | JSON_HEX_AMP); ?>;
     var darkify_enable_os_aware = "<?php echo esc_attr($enable_os_aware); ?>";
     var darkify_enable_keyboard_shortcut = "<?php echo esc_attr($enable_keyboard_shortcut); ?>";
     var darkify_keyboard_shortcut_keys = "<?php echo esc_attr($keyboard_shortcut_keys); ?>";
@@ -543,6 +596,7 @@ if ($enable_scrollbar_dark) {
     var darkify_switch_attention_effect = "<?php echo esc_attr($switch_attention_effect); ?>";
 
     var darkify_alternative_dark_mode_switch = "<?php echo esc_attr($alternative_dark_mode_switcher); ?>";
+    var darkify_is_admin_live_preview = "<?php echo esc_attr(apply_filters('darkify_is_admin_live_preview', false) ? '1' : '0'); ?>";
     var darkify_enable_frontend_iframe_dark_mode = "<?php echo esc_attr($enable_frontend_iframe_dark_mode); ?>";
     var darkify_enable_low_image_brightness = "<?php echo esc_attr($enable_low_image_brightness); ?>";
     var darkify_image_brightness_to = "<?php echo esc_attr($low_image_brightness_label); ?>";

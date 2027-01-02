@@ -4,12 +4,14 @@
 // iframe and the parent site has "Frontend Iframe Dark Mode" turned OFF.
 // This is the only reliable guard for same-origin embedded pages that have
 // their own copy of Darkify running — they must not self-initialize dark mode.
+// The admin's own Live Preview is the exception: it shows this page in an iframe.
 var _dkf_iframe_disabled = (
     window !== window.top &&
     typeof darkify_is_this_admin_panel !== "undefined" &&
     darkify_is_this_admin_panel !== "1" &&
     typeof darkify_enable_frontend_iframe_dark_mode !== "undefined" &&
-    darkify_enable_frontend_iframe_dark_mode !== "1"
+    darkify_enable_frontend_iframe_dark_mode !== "1" &&
+    !(typeof darkify_is_admin_live_preview !== "undefined" && darkify_is_admin_live_preview === "1")
 );
 
 let has_process_run_at_least_once = false;
@@ -2335,6 +2337,7 @@ function darkify_process_deterministic_fixes(element) {
 
 darkify_init_keyboard_shortcut_listener();
 darkify_init_os_mode_change_listener();
+darkify_init_device_listener();
 darkify_init_switch_a11y();
 
 /*
@@ -2923,26 +2926,128 @@ function darkify_change_state() {
       .classList.contains("darkify_dark_mode_enabled")
       ? "1"
       : "0";
+    darkify_show_mode();
+  }
+}
+
+/** Tell the Light / Dark / Auto switches what the visitor chose. */
+function darkify_show_mode() {
+  const saved = darkify_saved_choice();
+  document.documentElement.setAttribute(
+    "data-darkify-mode",
+    saved ? (saved === "1" ? "dark" : "light") : "auto",
+  );
+}
+
+/**
+ * The visitor picked Light, Dark or Auto. Auto forgets the saved choice, so the
+ * site's own rules decide again: the device, the schedule or the default.
+ */
+function darkify_choose_mode(mode) {
+  if (!darkify_device_allowed()) {
+    return;
+  }
+  if (mode === "auto") {
+    localStorage.removeItem("darkify_last_state");
+    darkify_show_mode();
+    darkify_set_dark_mode(darkify_check_preloading());
+  } else {
+    darkify_set_dark_mode(mode === "dark", true);
   }
 }
 
 function darkify_switch_trigger() {
-  if (!has_process_run_at_least_once) {
-    darkify_init_processes();
-    darkify_init_observer();
+  if (!darkify_device_allowed()) {
+    return;
+  }
+  darkify_set_dark_mode(
+    !document.documentElement.classList.contains("darkify_dark_mode_enabled"),
+    true,
+  );
+}
+
+/**
+ * Put the page in dark or light mode.
+ *
+ * `save` keeps the mode as the visitor's own choice. Leave it out for changes
+ * the visitor did not ask for on this site (the device's theme, for example):
+ * a saved choice wins over every automatic rule from then on.
+ */
+function darkify_set_dark_mode(dark, save) {
+  const htmlElement = document.documentElement;
+
+  if (htmlElement.classList.contains("darkify_dark_mode_enabled") !== dark) {
+    if (!has_process_run_at_least_once) {
+      darkify_init_processes();
+      darkify_init_observer();
+    }
+    htmlElement.classList.toggle("darkify_dark_mode_enabled", dark);
+    if (save) {
+      darkify_count(dark ? "to_dark" : "to_light");
+    }
   }
 
-  const htmlElement = document.getElementsByTagName("html")[0];
-
-  if (htmlElement.classList.contains("darkify_dark_mode_enabled")) {
-    htmlElement.classList.remove("darkify_dark_mode_enabled");
-  } else {
-    htmlElement.classList.add("darkify_dark_mode_enabled");
+  if (save) {
+    darkify_change_state();
   }
-
-  darkify_change_state();
 
   darkify_process_iframes(); // ✅ darkify proceed iframe
+}
+
+/**
+ * The "Devices with Dark Mode" setting as a media query list, or null for every device.
+ *
+ * Inside an iframe the window around it is asked, because the query is about
+ * the device and not about the size of the frame. The admin's Live Preview is
+ * the exception: its frame has the size of the device being previewed. The
+ * <head> snippet makes the same choice (header_script.php).
+ */
+function darkify_device_query() {
+  const rule =
+    typeof darkify_dark_mode_devices === "object" ? darkify_dark_mode_devices : null;
+  if (darkify_is_this_admin_panel !== "0" || !rule || !rule.q) {
+    return null;
+  }
+  let view = window;
+  if (
+    typeof darkify_is_admin_live_preview === "undefined" ||
+    darkify_is_admin_live_preview !== "1"
+  ) {
+    try {
+      view = window.top.matchMedia ? window.top : window;
+    } catch (e) {
+      // A page of another site is around this one.
+    }
+  }
+  return view.matchMedia(rule.q);
+}
+
+/** Whether this device may show dark mode at all. */
+function darkify_device_allowed() {
+  const query = darkify_device_query();
+  return !query || query.matches === (darkify_dark_mode_devices.y === 1);
+}
+
+/** Follow a window that is resized or a device that is turned. */
+function darkify_init_device_listener() {
+  const query = darkify_device_query();
+  if (!query || !query.addEventListener || _dkf_iframe_disabled) {
+    return;
+  }
+  query.addEventListener("change", function () {
+    if (darkify_device_allowed()) {
+      document.documentElement.removeAttribute("data-darkify-device");
+    } else {
+      document.documentElement.setAttribute("data-darkify-device", "off");
+    }
+    darkify_set_dark_mode(darkify_check_preloading());
+  });
+}
+
+/** The mode the visitor chose on this site: "1" dark, "0" light, "" none. */
+function darkify_saved_choice() {
+  const saved = localStorage.darkify_last_state;
+  return saved === "1" || saved === "0" ? saved : "";
 }
 
 function darkify_theme_select(theme) {
@@ -3938,21 +4043,26 @@ function darkify_is_editable_target(target) {
 }
 
 function darkify_init_os_mode_change_listener() {
-  if (darkify_is_this_admin_panel === "0" && darkify_enable_os_aware === "1") {
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (event) => {
-        const mode = event.matches ? "dark" : "light";
-        const htmlElement = document.getElementsByTagName("html")[0];
-        if (mode === "dark") {
-          htmlElement.classList.add("darkify_dark_mode_enabled");
-        } else if (mode === "light") {
-          htmlElement.classList.remove("darkify_dark_mode_enabled");
-        }
-
-        darkify_change_state();
-      });
+  if (
+    darkify_is_this_admin_panel !== "0" ||
+    darkify_enable_os_aware !== "1" ||
+    _dkf_iframe_disabled
+  ) {
+    return;
   }
+  const device = window.matchMedia("(prefers-color-scheme: dark)");
+  // Safari before 14 has no addEventListener on media queries.
+  if (!device.addEventListener) {
+    return;
+  }
+  // The device's theme only decides for visitors who made no choice here, and
+  // it is never saved as their choice. Before 2.4.0 both happened: a phone that
+  // turns dark every evening replaced what the visitor had picked.
+  device.addEventListener("change", function () {
+    if (!darkify_saved_choice()) {
+      darkify_set_dark_mode(darkify_check_preloading());
+    }
+  });
 }
 
 function darkify_init_alternative_dark_mode_switch() {
@@ -3993,12 +4103,21 @@ function darkify_init_switch_a11y() {
     )
       ? "true"
       : "false";
-    if (!force && pressed === last_pressed) {
+    var mode = document.documentElement.getAttribute("data-darkify-mode");
+    if (!force && pressed + mode === last_pressed) {
       return;
     }
-    last_pressed = pressed;
+    last_pressed = pressed + mode;
     var switches = document.querySelectorAll(".darkify_switch");
     for (var i = 0; i < switches.length; i++) {
+      if (switches[i].classList.contains("switch-modes")) {
+        switches[i].querySelectorAll("[role=radio]").forEach(function (radio) {
+          var chosen = radio.value === (mode || "light");
+          radio.setAttribute("aria-checked", chosen ? "true" : "false");
+          radio.tabIndex = chosen ? 0 : -1;
+        });
+        continue;
+      }
       if (switches[i].getAttribute("aria-pressed") !== pressed) {
         switches[i].setAttribute("aria-pressed", pressed);
       }
@@ -4013,7 +4132,28 @@ function darkify_init_switch_a11y() {
     if (!el || el.hasAttribute("onclick")) {
       return;
     }
+    if (el.classList.contains("switch-modes")) {
+      var radio = target.closest("[role=radio]");
+      if (radio) {
+        darkify_choose_mode(radio.value);
+      }
+      return;
+    }
     darkify_switch_trigger();
+  });
+
+  // Light / Dark / Auto: one tab stop, and the arrow keys choose.
+  document.addEventListener("keydown", function (event) {
+    var radio = event.target;
+    var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step || !radio.closest || !radio.closest(".switch-modes [role=radio]")) {
+      return;
+    }
+    event.preventDefault();
+    var all = Array.from(radio.parentNode.children);
+    var next = all[(all.indexOf(radio) + step + all.length) % all.length];
+    darkify_choose_mode(next.value);
+    next.focus();
   });
 
   // A switch inserted after the last sync (a popup, a lazy-loaded section)
@@ -4021,7 +4161,7 @@ function darkify_init_switch_a11y() {
   // it out on focus.
   document.addEventListener("focusin", function (event) {
     var target = event.target;
-    if (target && target.classList && target.classList.contains("darkify_switch")) {
+    if (target && target.closest && target.closest(".darkify_switch")) {
       sync(true);
     }
   });
@@ -4030,7 +4170,7 @@ function darkify_init_switch_a11y() {
     sync(false);
   }).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ["class", "data-darkify-mode"],
   });
 
   if (document.readyState === "loading") {
@@ -5193,6 +5333,9 @@ function darkify_recheck_on_css_loaded_later() {
 }
 
 function darkify_check_preloading() {
+  if (!darkify_device_allowed()) {
+    return false;
+  }
   let isPreloaded = false;
   const lastState = localStorage.darkify_last_state
     ? localStorage.darkify_last_state
@@ -6898,6 +7041,16 @@ if (!_dkf_iframe_disabled && darkify_check_preloading()) {
   // lets the snippet's failsafe release the guard on schedule.
   window.darkify_engine_loaded = true;
 
+  // A page that starts dark because of the schedule is not known to the <head>
+  // snippet, so its guard against the light first frame is asked for here. Only
+  // while the page is still being read: later the visitor has already seen it.
+  if (
+    document.readyState === "loading" &&
+    typeof window.darkify_hold_paint === "function"
+  ) {
+    window.darkify_hold_paint();
+  }
+
   document
     .getElementsByTagName("html")[0]
     .classList.add("darkify_dark_mode_enabled");
@@ -6924,8 +7077,9 @@ if (document.readyState !== "loading") {
    the palette class (`darkify-<palette>`) that went with it, but only while
    Darkify's own rules still say "dark" (darkify_check_preloading: the visitor's
    saved choice, else Default/OS-aware/time-based dark mode). Every route that
-   turns dark mode off itself (the switch, the keyboard shortcut, an OS change)
-   saves the "0" state synchronously first, so it is never undone here. The
+   turns dark mode off itself leaves rules that say "light" (the switch and the
+   keyboard shortcut save "0" first; an OS change asks the same rules), so it is
+   never undone here. The
    pre-paint classes (darkify_prepaint, darkify_fouc_guard) are not restored:
    they only hide the page until the first paint.
    -------------------------------------------------------------------------- */
@@ -6963,3 +7117,44 @@ function darkify_guard_html_classes() {
   });
 }
 darkify_guard_html_classes();
+
+/* --------------------------------------------------------------------------
+   Usage counts (Controls > Usage, off by default).
+
+   `darkify_usage` is null unless the site owner turned the counts on and this
+   visitor counts. One in `r` page views reports whether it is light or dark,
+   and a switch reports itself once per page view and direction. The report is
+   that one word; nothing is read from or stored in the browser for it.
+   -------------------------------------------------------------------------- */
+var darkify_counted = {};
+function darkify_count(event) {
+  if (
+    typeof darkify_usage !== "object" ||
+    !darkify_usage ||
+    darkify_counted[event] ||
+    window !== window.top ||
+    navigator.webdriver ||
+    !navigator.sendBeacon
+  ) {
+    return;
+  }
+  darkify_counted[event] = true;
+  navigator.sendBeacon(darkify_usage.u, new URLSearchParams({ event: event }));
+}
+function darkify_count_view() {
+  if (Math.random() * darkify_usage.r < 1) {
+    darkify_count(
+      document.documentElement.classList.contains("darkify_dark_mode_enabled")
+        ? "dark"
+        : "light",
+    );
+  }
+}
+if (typeof darkify_usage === "object" && darkify_usage) {
+  if (document.prerendering) {
+    // Loaded ahead by the browser; it may never be shown.
+    document.addEventListener("prerenderingchange", darkify_count_view);
+  } else {
+    window.addEventListener("load", darkify_count_view);
+  }
+}

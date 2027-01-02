@@ -3,7 +3,7 @@
 Complete release history for Darkify. The plugin's readme.txt carries only the
 most recent releases, because WordPress.org caps that section at 5,000 words.
 
-= 2.3.0 – 28 December 2026 =
+= 2.3.0 – 29 December 2026 =
 * New: Palette Generator (Colors > Preset). Builds a complete dark palette from one brand color, in three looks: Balanced, Soft and True black. It suggests the colors the site already uses (Site Editor palette, Elementor site kit, theme palette; filter `darkify_brand_colors`). The colors are calculated on the site's own server, without AI. The result is stored as `custom_palette` in the `darkify` option and selected with `color_pallets` = `custom`.
 * New: Describe a palette in words. Uses the AI provider connected to WordPress itself (WordPress 7.0+, Settings > Connectors). Darkify has no AI service or key of its own. Whatever the model returns, each text color that misses 4.5:1 on its background is moved to the nearest shade that passes (`Palette::enforce()`).
 * New: Settings Assistant (Controls > Frontend), shown only when an AI provider is connected. Turns a sentence into suggested settings, shown as old and new values. Nothing is saved until you apply the suggestion and press Save. It can reach 13 listed settings (`AssistantSettings::map()`), not custom CSS or element and page rules.

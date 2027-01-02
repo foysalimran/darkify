@@ -1,15 +1,15 @@
-# Copyright (C) 2026 ThemeAtelier
+# Copyright (C) 2027 ThemeAtelier
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
 "Project-Id-Version: Darkify 2.3.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/darkify\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T15:52:30+00:00\n"
+"POT-Creation-Date: 2027-01-02T02:22:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: darkify\n"
@@ -68,14 +68,16 @@ msgid "Go Pro!"
 msgstr ""
 
 #: src/Admin/Admin.php:509
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3503
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3504
 msgid "Live Demo"
 msgstr ""
 
 #: src/Admin/Admin.php:559
-#: src/Frontend/Templates/footer_script.php:176
+#: src/Frontend/Templates/footer_script.php:178
 #: src/Includes/Abilities.php:43
-#: src/Includes/Darkify.php:316
+#: src/Includes/Darkify.php:338
+#: darkify-react/src/components/fields/UsageReport.jsx:14
+#: darkify-react/src/components/fields/UsageReport.jsx:203
 msgid "Dark mode"
 msgstr ""
 
@@ -85,247 +87,254 @@ msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:84
 #: src/Admin/Views/SwitcherStyle.php:78
-#: src/Admin/Views/SwitcherStyle.php:580
-#: src/Admin/Views/SwitcherStyle.php:1059
+#: src/Admin/Views/SwitcherStyle.php:592
+#: src/Admin/Views/SwitcherStyle.php:1077
 msgid "Classic"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:85
 #: src/Admin/Views/SwitcherStyle.php:84
-#: src/Admin/Views/SwitcherStyle.php:586
-#: src/Admin/Views/SwitcherStyle.php:1064
+#: src/Admin/Views/SwitcherStyle.php:598
+#: src/Admin/Views/SwitcherStyle.php:1082
 msgid "Expand"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:86
 #: src/Admin/Views/SwitcherStyle.php:90
-#: src/Admin/Views/SwitcherStyle.php:592
-#: src/Admin/Views/SwitcherStyle.php:1069
+#: src/Admin/Views/SwitcherStyle.php:604
+#: src/Admin/Views/SwitcherStyle.php:1087
 msgid "Inner Moon"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:87
 #: src/Admin/Views/SwitcherStyle.php:96
-#: src/Admin/Views/SwitcherStyle.php:598
-#: src/Admin/Views/SwitcherStyle.php:1074
+#: src/Admin/Views/SwitcherStyle.php:610
+#: src/Admin/Views/SwitcherStyle.php:1092
 msgid "Within"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:88
 #: src/Admin/Views/SwitcherStyle.php:72
-#: src/Admin/Views/SwitcherStyle.php:574
-#: src/Admin/Views/SwitcherStyle.php:1054
+#: src/Admin/Views/SwitcherStyle.php:586
+#: src/Admin/Views/SwitcherStyle.php:1072
 msgid "Orbit"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:89
 #: src/Admin/Views/SwitcherStyle.php:102
-#: src/Admin/Views/SwitcherStyle.php:604
-#: src/Admin/Views/SwitcherStyle.php:1079
-msgid "Around"
+#: src/Admin/Views/SwitcherStyle.php:616
+#: src/Admin/Views/SwitcherStyle.php:1098
+msgid "Three-Way"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:90
-#: src/Admin/Views/SwitcherStyle.php:109
-#: src/Admin/Views/SwitcherStyle.php:611
-#: src/Admin/Views/SwitcherStyle.php:1085
-msgid "Dark Side"
+#: src/Admin/Views/SwitcherStyle.php:108
+#: src/Admin/Views/SwitcherStyle.php:622
+#: src/Admin/Views/SwitcherStyle.php:1103
+msgid "Around"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:91
-#: src/Admin/Views/SwitcherStyle.php:116
-#: src/Admin/Views/SwitcherStyle.php:618
-#: src/Admin/Views/SwitcherStyle.php:1091
-msgid "Horizon"
+#: src/Admin/Views/SwitcherStyle.php:115
+#: src/Admin/Views/SwitcherStyle.php:629
+#: src/Admin/Views/SwitcherStyle.php:1109
+msgid "Dark Side"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:92
-#: src/Admin/Views/SwitcherStyle.php:123
-#: src/Admin/Views/SwitcherStyle.php:625
-#: src/Admin/Views/SwitcherStyle.php:1097
-msgid "Eclipse"
+#: src/Admin/Views/SwitcherStyle.php:122
+#: src/Admin/Views/SwitcherStyle.php:636
+#: src/Admin/Views/SwitcherStyle.php:1115
+msgid "Horizon"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:93
-#: src/Admin/Views/SwitcherStyle.php:130
-#: src/Admin/Views/SwitcherStyle.php:632
-#: src/Admin/Views/SwitcherStyle.php:1103
-msgid "Lightbulb"
+#: src/Admin/Views/SwitcherStyle.php:129
+#: src/Admin/Views/SwitcherStyle.php:643
+#: src/Admin/Views/SwitcherStyle.php:1121
+msgid "Eclipse"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:94
-#: src/Admin/Views/SwitcherStyle.php:137
-#: src/Admin/Views/SwitcherStyle.php:639
-#: src/Admin/Views/SwitcherStyle.php:1109
-msgid "Dark Inner"
+#: src/Admin/Views/SwitcherStyle.php:136
+#: src/Admin/Views/SwitcherStyle.php:650
+#: src/Admin/Views/SwitcherStyle.php:1127
+msgid "Lightbulb"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:95
-#: src/Admin/Views/SwitcherStyle.php:144
-#: src/Admin/Views/SwitcherStyle.php:646
-#: src/Admin/Views/SwitcherStyle.php:1115
-msgid "Half Sun"
+#: src/Admin/Views/SwitcherStyle.php:143
+#: src/Admin/Views/SwitcherStyle.php:657
+#: src/Admin/Views/SwitcherStyle.php:1133
+msgid "Dark Inner"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:96
-#: src/Admin/Views/SwitcherStyle.php:151
-#: src/Admin/Views/SwitcherStyle.php:653
-#: src/Admin/Views/SwitcherStyle.php:1121
-msgid "Simple"
+#: src/Admin/Views/SwitcherStyle.php:150
+#: src/Admin/Views/SwitcherStyle.php:664
+#: src/Admin/Views/SwitcherStyle.php:1139
+msgid "Half Sun"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:97
 #: src/Admin/Views/SwitcherStyle.php:157
-#: src/Admin/Views/SwitcherStyle.php:659
-#: src/Admin/Views/SwitcherStyle.php:1127
-msgid "Duality"
+#: src/Admin/Views/SwitcherStyle.php:671
+#: src/Admin/Views/SwitcherStyle.php:1145
+msgid "Simple"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:98
 #: src/Admin/Views/SwitcherStyle.php:163
-#: src/Admin/Views/SwitcherStyle.php:665
-#: src/Admin/Views/SwitcherStyle.php:1133
-msgid "Dual"
+#: src/Admin/Views/SwitcherStyle.php:677
+#: src/Admin/Views/SwitcherStyle.php:1151
+msgid "Duality"
 msgstr ""
 
 #: src/Admin/elementor/widgets/elementor-widget.php:99
 #: src/Admin/Views/SwitcherStyle.php:169
-#: src/Admin/Views/SwitcherStyle.php:671
-#: src/Admin/Views/SwitcherStyle.php:1139
+#: src/Admin/Views/SwitcherStyle.php:683
+#: src/Admin/Views/SwitcherStyle.php:1157
+msgid "Dual"
+msgstr ""
+
+#: src/Admin/elementor/widgets/elementor-widget.php:100
+#: src/Admin/Views/SwitcherStyle.php:175
+#: src/Admin/Views/SwitcherStyle.php:689
+#: src/Admin/Views/SwitcherStyle.php:1163
 msgid "Shift"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:111
-#: src/Admin/Views/SwitcherStyle.php:1049
-#: src/Admin/blocks/src/edit.js:348
+#: src/Admin/elementor/widgets/elementor-widget.php:112
+#: src/Admin/Views/SwitcherStyle.php:1067
+#: src/Admin/blocks/src/edit.js:349
 msgid "Switch Style"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:154
-#: src/Admin/blocks/src/edit.js:361
+#: src/Admin/elementor/widgets/elementor-widget.php:155
+#: src/Admin/blocks/src/edit.js:362
 msgid "Size & Shape"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:161
-#: src/Admin/Views/SwitcherStyle.php:179
-#: src/Admin/Views/SwitcherStyle.php:682
-#: src/Admin/Views/SwitcherStyle.php:1149
-#: src/Admin/blocks/src/edit.js:365
-#: src/Admin/blocks/src/edit.js:372
+#: src/Admin/elementor/widgets/elementor-widget.php:162
+#: src/Admin/Views/SwitcherStyle.php:191
+#: src/Admin/Views/SwitcherStyle.php:700
+#: src/Admin/Views/SwitcherStyle.php:1173
+#: src/Admin/blocks/src/edit.js:366
+#: src/Admin/blocks/src/edit.js:373
 msgid "Switch Size"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:164
-#: src/Admin/Views/SwitcherStyle.php:182
-#: src/Admin/Views/SwitcherStyle.php:685
-#: src/Admin/Views/SwitcherStyle.php:1151
+#: src/Admin/elementor/widgets/elementor-widget.php:165
+#: src/Admin/Views/SwitcherStyle.php:194
+#: src/Admin/Views/SwitcherStyle.php:703
+#: src/Admin/Views/SwitcherStyle.php:1175
 msgid "XS"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:165
-#: src/Admin/Views/SwitcherStyle.php:183
-#: src/Admin/Views/SwitcherStyle.php:686
-#: src/Admin/Views/SwitcherStyle.php:1152
+#: src/Admin/elementor/widgets/elementor-widget.php:166
+#: src/Admin/Views/SwitcherStyle.php:195
+#: src/Admin/Views/SwitcherStyle.php:704
+#: src/Admin/Views/SwitcherStyle.php:1176
 msgid "S"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:166
-#: src/Admin/Views/SwitcherStyle.php:184
-#: src/Admin/Views/SwitcherStyle.php:687
-#: src/Admin/Views/SwitcherStyle.php:1153
+#: src/Admin/elementor/widgets/elementor-widget.php:167
+#: src/Admin/Views/SwitcherStyle.php:196
+#: src/Admin/Views/SwitcherStyle.php:705
+#: src/Admin/Views/SwitcherStyle.php:1177
 msgid "M"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:167
-#: src/Admin/Views/SwitcherStyle.php:185
-#: src/Admin/Views/SwitcherStyle.php:688
-#: src/Admin/Views/SwitcherStyle.php:1154
+#: src/Admin/elementor/widgets/elementor-widget.php:168
+#: src/Admin/Views/SwitcherStyle.php:197
+#: src/Admin/Views/SwitcherStyle.php:706
+#: src/Admin/Views/SwitcherStyle.php:1178
 msgid "L"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:168
-#: src/Admin/Views/SwitcherStyle.php:186
-#: src/Admin/Views/SwitcherStyle.php:689
-#: src/Admin/Views/SwitcherStyle.php:1155
+#: src/Admin/elementor/widgets/elementor-widget.php:169
+#: src/Admin/Views/SwitcherStyle.php:198
+#: src/Admin/Views/SwitcherStyle.php:707
+#: src/Admin/Views/SwitcherStyle.php:1179
 msgid "XL"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:169
-#: src/Admin/Views/SwitcherStyle.php:187
-#: src/Admin/Views/SwitcherStyle.php:690
-#: src/Admin/Views/SwitcherStyle.php:1156
+#: src/Admin/elementor/widgets/elementor-widget.php:170
+#: src/Admin/Views/SwitcherStyle.php:199
+#: src/Admin/Views/SwitcherStyle.php:708
+#: src/Admin/Views/SwitcherStyle.php:1180
 msgid "XXL"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:170
-#: src/Admin/Views/SwitcherStyle.php:188
-#: src/Admin/Views/SwitcherStyle.php:691
-#: src/Admin/Views/SwitcherStyle.php:1157
+#: src/Admin/elementor/widgets/elementor-widget.php:171
+#: src/Admin/Views/SwitcherStyle.php:200
+#: src/Admin/Views/SwitcherStyle.php:709
+#: src/Admin/Views/SwitcherStyle.php:1181
 msgid "Custom"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:178
-#: src/Admin/Views/SwitcherStyle.php:195
-#: src/Admin/Views/SwitcherStyle.php:699
-#: src/Admin/Views/SwitcherStyle.php:1164
+#: src/Admin/elementor/widgets/elementor-widget.php:179
+#: src/Admin/Views/SwitcherStyle.php:207
+#: src/Admin/Views/SwitcherStyle.php:717
+#: src/Admin/Views/SwitcherStyle.php:1188
 msgid "Custom Switch Size"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:186
+#: src/Admin/elementor/widgets/elementor-widget.php:187
 msgid "Percent of the default size."
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:195
-#: src/Admin/blocks/src/edit.js:404
-#: src/Admin/blocks/src/edit.js:414
+#: src/Admin/elementor/widgets/elementor-widget.php:196
+#: src/Admin/blocks/src/edit.js:405
+#: src/Admin/blocks/src/edit.js:415
 msgid "Border Width"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:216
-#: src/Admin/blocks/src/edit.js:422
-#: src/Admin/blocks/src/edit.js:432
+#: src/Admin/elementor/widgets/elementor-widget.php:217
+#: src/Admin/blocks/src/edit.js:423
+#: src/Admin/blocks/src/edit.js:433
 msgid "Border Radius"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:236
+#: src/Admin/elementor/widgets/elementor-widget.php:237
 msgid "Alignment"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:240
-#: src/Admin/Views/SwitcherStyle.php:428
+#: src/Admin/elementor/widgets/elementor-widget.php:241
+#: src/Admin/Views/SwitcherStyle.php:440
 msgid "Left"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:244
+#: src/Admin/elementor/widgets/elementor-widget.php:245
 msgid "Center"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:248
-#: src/Admin/Views/SwitcherStyle.php:429
+#: src/Admin/elementor/widgets/elementor-widget.php:249
+#: src/Admin/Views/SwitcherStyle.php:441
 msgid "Right"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:276
+#: src/Admin/elementor/widgets/elementor-widget.php:277
 #: src/Admin/Views/ColorControl.php:33
 #: darkify-react/src/pages/Help.jsx:70
-#: src/Admin/blocks/src/edit.js:441
+#: src/Admin/blocks/src/edit.js:442
 msgid "Colors"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:284
-#: src/Admin/Views/SwitcherStyle.php:210
-#: src/Admin/Views/SwitcherStyle.php:227
-#: src/Admin/Views/SwitcherStyle.php:714
+#: src/Admin/elementor/widgets/elementor-widget.php:285
+#: src/Admin/Views/SwitcherStyle.php:222
+#: src/Admin/Views/SwitcherStyle.php:239
 #: src/Admin/Views/SwitcherStyle.php:732
-#: src/Admin/Views/SwitcherStyle.php:1176
-#: src/Admin/Views/SwitcherStyle.php:1189
-#: src/Admin/Views/SwitcherStyle.php:1203
-#: src/Admin/blocks/src/edit.js:469
+#: src/Admin/Views/SwitcherStyle.php:750
+#: src/Admin/Views/SwitcherStyle.php:1200
+#: src/Admin/Views/SwitcherStyle.php:1213
+#: src/Admin/Views/SwitcherStyle.php:1227
+#: src/Admin/blocks/src/edit.js:470
 msgid "Light Mode"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:289
-#: src/Admin/elementor/widgets/elementor-widget.php:332
+#: src/Admin/elementor/widgets/elementor-widget.php:290
+#: src/Admin/elementor/widgets/elementor-widget.php:333
 #: src/Admin/Views/ColorControl.php:156
 #: src/Admin/Views/ColorControl.php:241
 #: src/Admin/Views/ColorControl.php:263
@@ -337,38 +346,38 @@ msgstr ""
 #: src/Admin/Views/ColorControl.php:588
 #: src/Admin/Views/ColorControl.php:698
 #: src/Admin/Views/ColorControl.php:787
-#: src/Admin/Views/SwitcherStyle.php:473
-#: src/Admin/blocks/src/edit.js:486
+#: src/Admin/Views/SwitcherStyle.php:485
+#: src/Admin/blocks/src/edit.js:487
 msgid "Background"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:300
-#: src/Admin/elementor/widgets/elementor-widget.php:343
-#: src/Admin/blocks/src/edit.js:501
+#: src/Admin/elementor/widgets/elementor-widget.php:301
+#: src/Admin/elementor/widgets/elementor-widget.php:344
+#: src/Admin/blocks/src/edit.js:502
 msgid "Icon"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:315
-#: src/Admin/elementor/widgets/elementor-widget.php:358
+#: src/Admin/elementor/widgets/elementor-widget.php:316
+#: src/Admin/elementor/widgets/elementor-widget.php:359
 #: src/Admin/Views/ColorControl.php:220
 #: src/Admin/Views/ColorControl.php:329
 #: src/Admin/Views/ColorControl.php:437
 #: src/Admin/Views/ColorControl.php:548
 #: src/Admin/Views/ColorControl.php:655
 #: src/Admin/Views/ColorControl.php:766
-#: src/Admin/blocks/src/edit.js:536
+#: src/Admin/blocks/src/edit.js:537
 msgid "Border"
 msgstr ""
 
-#: src/Admin/elementor/widgets/elementor-widget.php:327
-#: src/Admin/Views/SwitcherStyle.php:211
-#: src/Admin/Views/SwitcherStyle.php:228
-#: src/Admin/Views/SwitcherStyle.php:715
+#: src/Admin/elementor/widgets/elementor-widget.php:328
+#: src/Admin/Views/SwitcherStyle.php:223
+#: src/Admin/Views/SwitcherStyle.php:240
 #: src/Admin/Views/SwitcherStyle.php:733
-#: src/Admin/Views/SwitcherStyle.php:1177
-#: src/Admin/Views/SwitcherStyle.php:1190
-#: src/Admin/Views/SwitcherStyle.php:1204
-#: src/Admin/blocks/src/edit.js:480
+#: src/Admin/Views/SwitcherStyle.php:751
+#: src/Admin/Views/SwitcherStyle.php:1201
+#: src/Admin/Views/SwitcherStyle.php:1214
+#: src/Admin/Views/SwitcherStyle.php:1228
+#: src/Admin/blocks/src/edit.js:481
 msgid "Dark Mode"
 msgstr ""
 
@@ -434,13 +443,13 @@ msgstr ""
 msgid "Brand %s"
 msgstr ""
 
-#: src/Admin/Rest/AssistantRest.php:157
-#: darkify-react/src/components/fields/FieldRenderer.jsx:4814
+#: src/Admin/Rest/AssistantRest.php:158
+#: darkify-react/src/components/fields/FieldRenderer.jsx:4819
 msgid "On"
 msgstr ""
 
-#: src/Admin/Rest/AssistantRest.php:157
-#: darkify-react/src/components/fields/FieldRenderer.jsx:4814
+#: src/Admin/Rest/AssistantRest.php:158
+#: darkify-react/src/components/fields/FieldRenderer.jsx:4819
 msgid "Off"
 msgstr ""
 
@@ -517,7 +526,7 @@ msgid "Dismiss this offer"
 msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:30
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3989
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3991
 #: darkify-react/src/pages/Help.jsx:82
 msgid "Advanced"
 msgstr ""
@@ -554,25 +563,25 @@ msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:86
 #: src/Admin/Views/AdvancedSettings.php:118
-#: src/Admin/Views/AdvancedSettings.php:263
-#: src/Admin/Views/SwitcherStyle.php:501
-#: src/Admin/Views/SwitcherStyle.php:520
-#: src/Admin/Views/SwitcherStyle.php:557
-#: src/Admin/Views/SwitcherStyle.php:803
-#: src/Admin/Views/SwitcherStyle.php:915
-#: src/Admin/Views/SwitcherStyle.php:1025
+#: src/Admin/Views/AdvancedSettings.php:290
+#: src/Admin/Views/SwitcherStyle.php:513
+#: src/Admin/Views/SwitcherStyle.php:532
+#: src/Admin/Views/SwitcherStyle.php:569
+#: src/Admin/Views/SwitcherStyle.php:821
+#: src/Admin/Views/SwitcherStyle.php:933
+#: src/Admin/Views/SwitcherStyle.php:1043
 msgid "Yes"
 msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:87
 #: src/Admin/Views/AdvancedSettings.php:119
-#: src/Admin/Views/AdvancedSettings.php:264
-#: src/Admin/Views/SwitcherStyle.php:502
-#: src/Admin/Views/SwitcherStyle.php:521
-#: src/Admin/Views/SwitcherStyle.php:558
-#: src/Admin/Views/SwitcherStyle.php:804
-#: src/Admin/Views/SwitcherStyle.php:916
-#: src/Admin/Views/SwitcherStyle.php:1026
+#: src/Admin/Views/AdvancedSettings.php:291
+#: src/Admin/Views/SwitcherStyle.php:514
+#: src/Admin/Views/SwitcherStyle.php:533
+#: src/Admin/Views/SwitcherStyle.php:570
+#: src/Admin/Views/SwitcherStyle.php:822
+#: src/Admin/Views/SwitcherStyle.php:934
+#: src/Admin/Views/SwitcherStyle.php:1044
 msgid "No"
 msgstr ""
 
@@ -597,7 +606,7 @@ msgid "Page/Posts Restriction"
 msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:133
-msgid "Limit where dark mode and the floating switch run, by specific pages or posts."
+msgid "Limit where dark mode and the floating switch run, by page, post, content type or category."
 msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:137
@@ -622,7 +631,7 @@ msgid "Select pages"
 msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:161
-#: src/Admin/Views/Control.php:574
+#: src/Admin/Views/Control.php:639
 msgid "Disallowed Pages"
 msgstr ""
 
@@ -667,73 +676,112 @@ msgstr ""
 msgid "Choose the posts where dark mode and the floating switch cannot work. Other posts will be able to process dark mode."
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:220
-#: src/Admin/Views/AdvancedSettings.php:231
-msgid "Custom CSS"
+#: src/Admin/Views/AdvancedSettings.php:218
+msgid "Content Restriction"
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:224
+msgid "Disallowed Content Types"
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:225
+msgid "Dark mode will not be applied to these types of content."
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:225
+msgid "Choose whole types, for example Products. This covers their single pages and their archive. It also applies to pages and posts in an Allow Only list."
 msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:226
-msgid "Add your own CSS for dark mode, and CSS that applies in both modes."
+msgid "Select content types"
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:235
+msgid "Disallowed Categories and Tags"
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:236
+msgid "Dark mode will not be applied to these categories and tags."
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:236
+msgid "Choose categories, tags, product categories or other terms. This covers their archive, everything in them, and the categories below them. To leave out one page, use the Dark Mode box in its editor."
 msgstr ""
 
 #: src/Admin/Views/AdvancedSettings.php:237
+msgid "Select categories and tags"
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:247
+#: src/Admin/Views/AdvancedSettings.php:258
+msgid "Custom CSS"
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:253
+msgid "Add your own CSS for dark mode, and CSS that applies in both modes."
+msgstr ""
+
+#: src/Admin/Views/AdvancedSettings.php:264
 msgid "Dark Mode CSS"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:240
+#: src/Admin/Views/AdvancedSettings.php:267
 msgid "The CSS code will only be applied when dark mode is active."
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:251
+#: src/Admin/Views/AdvancedSettings.php:278
 msgid "CSS Rules"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:255
+#: src/Admin/Views/AdvancedSettings.php:282
 msgid "CSS rules will be applied to all child elements of the specified CSS selectors."
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:258
+#: src/Admin/Views/AdvancedSettings.php:285
 msgid "Custom CSS selectors are automatically treated as Disallowed Elements. To override this behavior, use the :not-disallowed pseudo-class. Example: body:not-disallowed { ... }"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:271
+#: src/Admin/Views/AdvancedSettings.php:298
 msgid "Normal Mode CSS"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:274
+#: src/Admin/Views/AdvancedSettings.php:301
 msgid "The CSS code will be applied in both normal mode and dark mode."
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:293
-#: src/Admin/Views/AdvancedSettings.php:304
+#: src/Admin/Views/AdvancedSettings.php:320
+#: src/Admin/Views/AdvancedSettings.php:331
 msgid "Extras"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:299
+#: src/Admin/Views/AdvancedSettings.php:326
 msgid "Extra behaviors that don’t fit elsewhere."
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:310
+#: src/Admin/Views/AdvancedSettings.php:337
 msgid "Frontend Iframe Dark Mode"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:313
+#: src/Admin/Views/AdvancedSettings.php:340
 msgid "Apply dark mode to iframes when dark mode is active. Same-origin iframes receive full dark mode styling; cross-origin iframes (embedded third-party widgets) are dimmed to 60% brightness. Disable to keep all iframes at their original appearance."
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:317
-#: src/Admin/Views/AdvancedSettings.php:331
+#: src/Admin/Views/AdvancedSettings.php:344
+#: src/Admin/Views/AdvancedSettings.php:358
 #: src/Admin/Views/ColorControl.php:897
 #: src/Admin/Views/Control.php:77
-#: src/Admin/Views/Control.php:94
-#: src/Admin/Views/Control.php:111
-#: src/Admin/Views/Control.php:142
-#: src/Admin/Views/Control.php:167
-#: src/Admin/Views/Control.php:201
-#: src/Admin/Views/Control.php:282
-#: src/Admin/Views/Control.php:320
-#: src/Admin/Views/Control.php:444
-#: src/Admin/Views/Control.php:557
+#: src/Admin/Views/Control.php:108
+#: src/Admin/Views/Control.php:124
+#: src/Admin/Views/Control.php:141
+#: src/Admin/Views/Control.php:172
+#: src/Admin/Views/Control.php:197
+#: src/Admin/Views/Control.php:231
+#: src/Admin/Views/Control.php:312
+#: src/Admin/Views/Control.php:328
+#: src/Admin/Views/Control.php:347
+#: src/Admin/Views/Control.php:385
+#: src/Admin/Views/Control.php:509
+#: src/Admin/Views/Control.php:622
 #: src/Admin/Views/Media.php:70
 #: src/Admin/Views/Media.php:149
 #: src/Admin/Views/Media.php:227
@@ -741,28 +789,31 @@ msgstr ""
 #: src/Admin/Views/Media.php:278
 #: src/Admin/Views/Media.php:381
 #: src/Admin/Views/Media.php:457
-#: src/Admin/Views/SwitcherStyle.php:350
-#: src/Admin/Views/SwitcherStyle.php:359
-#: src/Admin/Views/SwitcherStyle.php:377
-#: src/Admin/Views/SwitcherStyle.php:412
-#: src/Admin/Views/SwitcherStyle.php:772
+#: src/Admin/Views/SwitcherStyle.php:362
+#: src/Admin/Views/SwitcherStyle.php:371
+#: src/Admin/Views/SwitcherStyle.php:389
+#: src/Admin/Views/SwitcherStyle.php:424
+#: src/Admin/Views/SwitcherStyle.php:790
 #: src/Admin/Views/Tools.php:54
 msgid "Enabled"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:318
-#: src/Admin/Views/AdvancedSettings.php:332
+#: src/Admin/Views/AdvancedSettings.php:345
+#: src/Admin/Views/AdvancedSettings.php:359
 #: src/Admin/Views/ColorControl.php:898
 #: src/Admin/Views/Control.php:78
-#: src/Admin/Views/Control.php:95
-#: src/Admin/Views/Control.php:112
-#: src/Admin/Views/Control.php:143
-#: src/Admin/Views/Control.php:168
-#: src/Admin/Views/Control.php:202
-#: src/Admin/Views/Control.php:283
-#: src/Admin/Views/Control.php:321
-#: src/Admin/Views/Control.php:445
-#: src/Admin/Views/Control.php:558
+#: src/Admin/Views/Control.php:109
+#: src/Admin/Views/Control.php:125
+#: src/Admin/Views/Control.php:142
+#: src/Admin/Views/Control.php:173
+#: src/Admin/Views/Control.php:198
+#: src/Admin/Views/Control.php:232
+#: src/Admin/Views/Control.php:313
+#: src/Admin/Views/Control.php:329
+#: src/Admin/Views/Control.php:348
+#: src/Admin/Views/Control.php:386
+#: src/Admin/Views/Control.php:510
+#: src/Admin/Views/Control.php:623
 #: src/Admin/Views/Media.php:71
 #: src/Admin/Views/Media.php:150
 #: src/Admin/Views/Media.php:228
@@ -770,20 +821,20 @@ msgstr ""
 #: src/Admin/Views/Media.php:279
 #: src/Admin/Views/Media.php:382
 #: src/Admin/Views/Media.php:458
-#: src/Admin/Views/SwitcherStyle.php:351
-#: src/Admin/Views/SwitcherStyle.php:360
-#: src/Admin/Views/SwitcherStyle.php:378
-#: src/Admin/Views/SwitcherStyle.php:413
-#: src/Admin/Views/SwitcherStyle.php:773
+#: src/Admin/Views/SwitcherStyle.php:363
+#: src/Admin/Views/SwitcherStyle.php:372
+#: src/Admin/Views/SwitcherStyle.php:390
+#: src/Admin/Views/SwitcherStyle.php:425
+#: src/Admin/Views/SwitcherStyle.php:791
 #: src/Admin/Views/Tools.php:55
 msgid "Disabled"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:326
+#: src/Admin/Views/AdvancedSettings.php:353
 msgid "Exclude Darkify from Caching & Optimization"
 msgstr ""
 
-#: src/Admin/Views/AdvancedSettings.php:329
+#: src/Admin/Views/AdvancedSettings.php:356
 msgid "Stops cache and optimization plugins (WP Rocket, LiteSpeed Cache, Autoptimize, SiteGround Optimizer, Cloudflare Rocket Loader, Jetpack Boost and similar) from delaying, deferring or combining Darkify's scripts. Keep it enabled to avoid a light flash or a switch that only works after the first click on cached pages. Darkify keeps the visitor's choice in their browser, so cached pages stay correct for every visitor either way."
 msgstr ""
 
@@ -804,68 +855,68 @@ msgid "Choose from pre-made dark-mode color presets."
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:68
-#: src/Admin/Views/Control.php:365
-#: src/Admin/Views/Control.php:478
+#: src/Admin/Views/Control.php:430
+#: src/Admin/Views/Control.php:543
 msgid "Carbon Mist"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:72
-#: src/Admin/Views/Control.php:369
-#: src/Admin/Views/Control.php:482
+#: src/Admin/Views/Control.php:434
+#: src/Admin/Views/Control.php:547
 msgid "Midnight Reverie"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:76
-#: src/Admin/Views/Control.php:373
-#: src/Admin/Views/Control.php:486
+#: src/Admin/Views/Control.php:438
+#: src/Admin/Views/Control.php:551
 msgid "Verdant Depths"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:80
-#: src/Admin/Views/Control.php:377
-#: src/Admin/Views/Control.php:490
+#: src/Admin/Views/Control.php:442
+#: src/Admin/Views/Control.php:555
 msgid "Celestial Tide"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:84
-#: src/Admin/Views/Control.php:381
-#: src/Admin/Views/Control.php:494
+#: src/Admin/Views/Control.php:446
+#: src/Admin/Views/Control.php:559
 msgid "Emberwood"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:88
-#: src/Admin/Views/Control.php:401
-#: src/Admin/Views/Control.php:514
+#: src/Admin/Views/Control.php:466
+#: src/Admin/Views/Control.php:579
 msgid "Glacier Drift"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:93
-#: src/Admin/Views/Control.php:406
-#: src/Admin/Views/Control.php:519
+#: src/Admin/Views/Control.php:471
+#: src/Admin/Views/Control.php:584
 msgid "Indigo Veil"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:98
-#: src/Admin/Views/Control.php:411
-#: src/Admin/Views/Control.php:524
+#: src/Admin/Views/Control.php:476
+#: src/Admin/Views/Control.php:589
 msgid "Duskmire"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:103
-#: src/Admin/Views/Control.php:416
-#: src/Admin/Views/Control.php:529
+#: src/Admin/Views/Control.php:481
+#: src/Admin/Views/Control.php:594
 msgid "Tidal Frost"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:108
-#: src/Admin/Views/Control.php:421
-#: src/Admin/Views/Control.php:534
+#: src/Admin/Views/Control.php:486
+#: src/Admin/Views/Control.php:599
 msgid "Blue Bastion"
 msgstr ""
 
 #: src/Admin/Views/ColorControl.php:113
-#: src/Admin/Views/Control.php:426
-#: src/Admin/Views/Control.php:539
+#: src/Admin/Views/Control.php:491
+#: src/Admin/Views/Control.php:604
 msgid "Crimson Veil"
 msgstr ""
 
@@ -922,7 +973,7 @@ msgstr ""
 #: src/Admin/Views/ColorControl.php:718
 #: darkify-react/src/components/fields/PaletteAssistant.jsx:273
 #: darkify-react/src/lib/contrast.js:32
-#: src/Admin/blocks/src/edit.js:519
+#: src/Admin/blocks/src/edit.js:520
 msgid "Text"
 msgstr ""
 
@@ -1219,7 +1270,7 @@ msgid "Decide how and when dark mode turns on for visitors on your public websit
 msgstr ""
 
 #: src/Admin/Views/Control.php:55
-#: src/Admin/Views/Control.php:301
+#: src/Admin/Views/Control.php:366
 msgid "View documentation"
 msgstr ""
 
@@ -1237,207 +1288,267 @@ msgid "Frontend Dark Mode"
 msgstr ""
 
 #: src/Admin/Views/Control.php:75
-msgid "Show the dark mode floating switch on your website frontend. This is the master control for everything below."
+msgid "Turn dark mode on for your website. This is the master control for everything below."
 msgstr ""
 
 #: src/Admin/Views/Control.php:87
-#: src/Includes/AssistantSettings.php:45
-msgid "Default Dark Mode"
+#: src/Includes/AssistantSettings.php:51
+msgid "Devices with Dark Mode"
 msgstr ""
 
 #: src/Admin/Views/Control.php:90
+msgid "Choose which devices get dark mode. On the others the site stays light and the switches are hidden. Phones and tablets are recognized by screen size and touch, in the visitor’s browser, so this also works with page caching."
+msgstr ""
+
+#: src/Admin/Views/Control.php:93
+#: src/Includes/AssistantSettings.php:46
+msgid "All Devices"
+msgstr ""
+
+#: src/Admin/Views/Control.php:94
+#: src/Includes/AssistantSettings.php:47
+msgid "Phones and Tablets"
+msgstr ""
+
+#: src/Admin/Views/Control.php:95
+#: src/Includes/AssistantSettings.php:48
+msgid "Phones"
+msgstr ""
+
+#: src/Admin/Views/Control.php:96
+#: src/Includes/AssistantSettings.php:49
+msgid "Computers"
+msgstr ""
+
+#: src/Admin/Views/Control.php:103
+#: src/Admin/Views/SwitcherStyle.php:43
+#: src/Includes/AssistantSettings.php:57
+msgid "Floating Switch"
+msgstr ""
+
+#: src/Admin/Views/Control.php:106
+msgid "Show the floating switch on every page. Turn it off when the switch is in your menu, a widget or a block, or when dark mode should only follow the device or the schedule."
+msgstr ""
+
+#: src/Admin/Views/Control.php:117
+#: src/Includes/AssistantSettings.php:63
+msgid "Default Dark Mode"
+msgstr ""
+
+#: src/Admin/Views/Control.php:120
 msgid "Enable dark mode by default on your website."
 msgstr ""
 
-#: src/Admin/Views/Control.php:104
-#: src/Includes/AssistantSettings.php:51
+#: src/Admin/Views/Control.php:134
+#: src/Includes/AssistantSettings.php:69
 msgid "OS Aware Dark Mode"
 msgstr ""
 
-#: src/Admin/Views/Control.php:107
+#: src/Admin/Views/Control.php:137
 msgid "Toggle dark mode based on the user’s device or operating system preference."
 msgstr ""
 
-#: src/Admin/Views/Control.php:122
+#: src/Admin/Views/Control.php:152
 msgid "Default Dark Mode takes priority."
 msgstr ""
 
-#: src/Admin/Views/Control.php:122
+#: src/Admin/Views/Control.php:152
 msgid "Both are on, so every new visitor starts in dark mode, even when their device is set to light. To follow each visitor’s device instead, turn off Default Dark Mode. A choice made with the switch is always remembered."
 msgstr ""
 
-#: src/Admin/Views/Control.php:129
+#: src/Admin/Views/Control.php:159
 msgid "Activation"
 msgstr ""
 
-#: src/Admin/Views/Control.php:135
-#: src/Includes/AssistantSettings.php:75
+#: src/Admin/Views/Control.php:165
+#: src/Includes/AssistantSettings.php:93
 msgid "Keyboard Shortcut"
 msgstr ""
 
-#: src/Admin/Views/Control.php:138
+#: src/Admin/Views/Control.php:168
 msgid "Let visitors toggle dark mode with a keyboard shortcut."
 msgstr ""
 
-#: src/Admin/Views/Control.php:162
+#: src/Admin/Views/Control.php:192
 msgid "URL Parameter"
 msgstr ""
 
-#: src/Admin/Views/Control.php:165
+#: src/Admin/Views/Control.php:195
 msgid "Toggle dark mode from a link. Add <code>?darkmode=1</code> to any page URL to open it in dark mode, or <code>?darkmode=0</code> to open it in light mode. The choice is remembered for the visitor, like using the switch."
 msgstr ""
 
-#: src/Admin/Views/Control.php:177
+#: src/Admin/Views/Control.php:207
 msgid "Parameter Name"
 msgstr ""
 
-#: src/Admin/Views/Control.php:180
+#: src/Admin/Views/Control.php:210
 msgid "The name used in the URL. Letters, numbers, hyphens and underscores only. Accepted values: <code>1</code>, <code>on</code>, <code>true</code>, <code>dark</code> to turn dark mode on; <code>0</code>, <code>off</code>, <code>false</code>, <code>light</code> to turn it off."
 msgstr ""
 
-#: src/Admin/Views/Control.php:194
-#: src/Includes/AssistantSettings.php:57
+#: src/Admin/Views/Control.php:224
+#: src/Includes/AssistantSettings.php:75
 msgid "Time Based Auto Dark Mode"
 msgstr ""
 
-#: src/Admin/Views/Control.php:197
+#: src/Admin/Views/Control.php:227
 msgid "Automatically enable dark mode based on the user’s local time."
 msgstr ""
 
-#: src/Admin/Views/Control.php:210
+#: src/Admin/Views/Control.php:240
 msgid "Pick a Time"
 msgstr ""
 
-#: src/Admin/Views/Control.php:213
+#: src/Admin/Views/Control.php:243
 msgid "Set the exact start and end times when dark mode should be automatically enabled or disabled."
 msgstr ""
 
-#: src/Admin/Views/Control.php:233
+#: src/Admin/Views/Control.php:263
 msgid "Fixed times"
 msgstr ""
 
-#: src/Admin/Views/Control.php:235
+#: src/Admin/Views/Control.php:265
 msgid "Sunrise & sunset"
 msgstr ""
 
-#: src/Admin/Views/Control.php:243
-#: src/Admin/Views/Control.php:244
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1738
+#: src/Admin/Views/Control.php:273
+#: src/Admin/Views/Control.php:274
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1739
 msgid "From"
 msgstr ""
 
-#: src/Admin/Views/Control.php:255
-#: src/Admin/Views/Control.php:256
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1747
+#: src/Admin/Views/Control.php:285
+#: src/Admin/Views/Control.php:286
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1748
 msgid "To"
 msgstr ""
 
-#: src/Admin/Views/Control.php:272
+#: src/Admin/Views/Control.php:302
+msgid "Usage"
+msgstr ""
+
+#: src/Admin/Views/Control.php:308
+#: src/Includes/AssistantSettings.php:99
+msgid "Usage Counts"
+msgstr ""
+
+#: src/Admin/Views/Control.php:310
+msgid "See how many page views are in dark mode and how often visitors switch. Darkify only keeps totals per day, for 13 months. It stores no IP addresses and nothing about single visitors, and sets no cookies."
+msgstr ""
+
+#: src/Admin/Views/Control.php:326
+msgid "Weekly Email"
+msgstr ""
+
+#: src/Admin/Views/Control.php:327
+msgid "Get last week’s counts by email every Monday morning, next to the week before."
+msgstr ""
+
+#: src/Admin/Views/Control.php:337
 msgid "AI Agents"
 msgstr ""
 
-#: src/Admin/Views/Control.php:278
+#: src/Admin/Views/Control.php:343
 msgid "Let AI Agents Change Settings"
 msgstr ""
 
-#: src/Admin/Views/Control.php:280
+#: src/Admin/Views/Control.php:345
 msgid "Let an AI agent you connected to WordPress (WordPress 6.9 or later) change the dark mode settings and color palette of the live website. It acts with an administrator account, and its changes are public at once. When this is off, the tools Darkify gives agents only read the settings, generate palettes and check contrast."
 msgstr ""
 
-#: src/Admin/Views/Control.php:292
+#: src/Admin/Views/Control.php:357
 msgid "Admin"
 msgstr ""
 
 #. translators: %s: documentation link
-#: src/Admin/Views/Control.php:300
+#: src/Admin/Views/Control.php:365
 #, php-format
 msgid "Bring dark mode to the WordPress admin dashboard and editors. %s"
 msgstr ""
 
-#: src/Admin/Views/Control.php:307
+#: src/Admin/Views/Control.php:372
 msgid "Admin Appearance"
 msgstr ""
 
-#: src/Admin/Views/Control.php:313
-#: src/Includes/AssistantSettings.php:105
+#: src/Admin/Views/Control.php:378
+#: src/Includes/AssistantSettings.php:129
 msgid "Admin Panel Dark Mode"
 msgstr ""
 
-#: src/Admin/Views/Control.php:316
+#: src/Admin/Views/Control.php:381
 msgid "Enable dark mode in the WordPress admin dashboard."
 msgstr ""
 
-#: src/Admin/Views/Control.php:353
+#: src/Admin/Views/Control.php:418
 msgid "Admin Panel Palette"
 msgstr ""
 
-#: src/Admin/Views/Control.php:356
+#: src/Admin/Views/Control.php:421
 msgid "Color preset for the WordPress admin. Auto lets Darkify derive each color from the original."
 msgstr ""
 
-#: src/Admin/Views/Control.php:361
-#: src/Admin/Views/Control.php:474
+#: src/Admin/Views/Control.php:426
+#: src/Admin/Views/Control.php:539
 msgid "Auto (recommended)"
 msgstr ""
 
-#: src/Admin/Views/Control.php:437
-#: src/Includes/AssistantSettings.php:111
+#: src/Admin/Views/Control.php:502
+#: src/Includes/AssistantSettings.php:135
 msgid "Block Editor Dark Mode"
 msgstr ""
 
-#: src/Admin/Views/Control.php:440
+#: src/Admin/Views/Control.php:505
 msgid "Enable the dark mode switch in the block editor to toggle between dark and light mode."
 msgstr ""
 
-#: src/Admin/Views/Control.php:452
+#: src/Admin/Views/Control.php:517
 msgid "Show Block Editor Palette"
 msgstr ""
 
-#: src/Admin/Views/Control.php:455
+#: src/Admin/Views/Control.php:520
 msgid "Show the palette dropdown in the block editor toolbar. When hidden, the editor always uses the Block Editor Palette chosen below."
 msgstr ""
 
-#: src/Admin/Views/Control.php:458
+#: src/Admin/Views/Control.php:523
 msgid "Show"
 msgstr ""
 
-#: src/Admin/Views/Control.php:459
+#: src/Admin/Views/Control.php:524
 msgid "Hide"
 msgstr ""
 
-#: src/Admin/Views/Control.php:466
+#: src/Admin/Views/Control.php:531
 msgid "Block Editor Palette"
 msgstr ""
 
-#: src/Admin/Views/Control.php:469
+#: src/Admin/Views/Control.php:534
 msgid "Color preset for the block editor, independent of the rest of the admin."
 msgstr ""
 
-#: src/Admin/Views/Control.php:550
+#: src/Admin/Views/Control.php:615
 msgid "Classic Editor Dark Mode"
 msgstr ""
 
-#: src/Admin/Views/Control.php:553
+#: src/Admin/Views/Control.php:618
 msgid "Enable the dark mode switch in the classic editor to toggle between dark and light modes."
 msgstr ""
 
-#: src/Admin/Views/Control.php:567
+#: src/Admin/Views/Control.php:632
 msgid "Scope & Customization"
 msgstr ""
 
-#: src/Admin/Views/Control.php:576
+#: src/Admin/Views/Control.php:641
 msgid "If an admin page URL looks like http://example.com/wp-admin/admin.php?page=darkify, then \"darkify\" is the page slug."
 msgstr ""
 
-#: src/Admin/Views/Control.php:580
+#: src/Admin/Views/Control.php:645
 msgid "Enter comma-separated page slugs. Example: darkify-dashboard, elementor"
 msgstr ""
 
-#: src/Admin/Views/Control.php:587
+#: src/Admin/Views/Control.php:652
 msgid "Admin Dark Mode CSS"
 msgstr ""
 
-#: src/Admin/Views/Control.php:590
+#: src/Admin/Views/Control.php:655
 msgid "The CSS code will only be applied when admin dark mode is active."
 msgstr ""
 
@@ -1468,7 +1579,7 @@ msgid "Brightness"
 msgstr ""
 
 #: src/Admin/Views/Media.php:64
-#: src/Includes/AssistantSettings.php:87
+#: src/Includes/AssistantSettings.php:111
 msgid "Low Brightness Images"
 msgstr ""
 
@@ -1731,10 +1842,6 @@ msgstr ""
 msgid "Switches"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:43
-msgid "Floating Switch"
-msgstr ""
-
 #. translators: %s: "Open the live preview" action link
 #: src/Admin/Views/SwitcherStyle.php:51
 #, php-format
@@ -1750,467 +1857,475 @@ msgid "Floating Switch Styles"
 msgstr ""
 
 #: src/Admin/Views/SwitcherStyle.php:63
-#: src/Admin/Views/SwitcherStyle.php:563
+#: src/Admin/Views/SwitcherStyle.php:575
 msgid "Switch Toggler"
 msgstr ""
 
 #: src/Admin/Views/SwitcherStyle.php:66
-#: src/Admin/Views/SwitcherStyle.php:566
+#: src/Admin/Views/SwitcherStyle.php:578
 msgid "Choose the default floating switch toggler."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:180
-#: src/Admin/Views/SwitcherStyle.php:683
+#: src/Admin/Views/SwitcherStyle.php:185
+msgid "What Auto does."
+msgstr ""
+
+#: src/Admin/Views/SwitcherStyle.php:185
+msgid "Auto forgets the visitor’s own choice, so your settings decide again: their device when OS Aware Dark Mode is on, the schedule, or Default Dark Mode."
+msgstr ""
+
+#: src/Admin/Views/SwitcherStyle.php:192
+#: src/Admin/Views/SwitcherStyle.php:701
 msgid "Choose the size of the floating toggle switch as you need."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:196
-#: src/Admin/Views/SwitcherStyle.php:700
-#: src/Admin/Views/SwitcherStyle.php:1165
+#: src/Admin/Views/SwitcherStyle.php:208
+#: src/Admin/Views/SwitcherStyle.php:718
+#: src/Admin/Views/SwitcherStyle.php:1189
 msgid "Scale in percentage relative to normal size."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:205
-#: src/Admin/Views/SwitcherStyle.php:709
-#: src/Admin/Views/SwitcherStyle.php:1174
+#: src/Admin/Views/SwitcherStyle.php:217
+#: src/Admin/Views/SwitcherStyle.php:727
+#: src/Admin/Views/SwitcherStyle.php:1198
 msgid "Switch Background"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:207
-#: src/Admin/Views/SwitcherStyle.php:711
+#: src/Admin/Views/SwitcherStyle.php:219
+#: src/Admin/Views/SwitcherStyle.php:729
 msgid "Customize the floating switch background to match your design."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:221
-#: src/Admin/Views/SwitcherStyle.php:726
-#: src/Admin/Views/SwitcherStyle.php:1187
+#: src/Admin/Views/SwitcherStyle.php:233
+#: src/Admin/Views/SwitcherStyle.php:744
+#: src/Admin/Views/SwitcherStyle.php:1211
 msgid "Switch Icon Color"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:223
-#: src/Admin/Views/SwitcherStyle.php:728
+#: src/Admin/Views/SwitcherStyle.php:235
+#: src/Admin/Views/SwitcherStyle.php:746
 msgid "Customize the floating switch icon color as needed."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:238
-#: src/Admin/Views/SwitcherStyle.php:744
-#: src/Admin/Views/SwitcherStyle.php:1215
+#: src/Admin/Views/SwitcherStyle.php:250
+#: src/Admin/Views/SwitcherStyle.php:762
+#: src/Admin/Views/SwitcherStyle.php:1239
 msgid "Switch Border"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:241
-#: src/Admin/Views/SwitcherStyle.php:747
+#: src/Admin/Views/SwitcherStyle.php:253
+#: src/Admin/Views/SwitcherStyle.php:765
 msgid "Customize the floating switch border and border radius."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:263
+#: src/Admin/Views/SwitcherStyle.php:275
 msgid "Switch Positioning"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:278
+#: src/Admin/Views/SwitcherStyle.php:290
 msgid "Switch Position"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:279
+#: src/Admin/Views/SwitcherStyle.php:291
 msgid "Choose the screen position where the Floating Switch should be displayed."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:281
-#: src/Admin/Views/SwitcherStyle.php:813
+#: src/Admin/Views/SwitcherStyle.php:293
+#: src/Admin/Views/SwitcherStyle.php:831
 msgid "Bottom Right"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:282
-#: src/Admin/Views/SwitcherStyle.php:814
+#: src/Admin/Views/SwitcherStyle.php:294
+#: src/Admin/Views/SwitcherStyle.php:832
 msgid "Bottom Left"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:283
-#: src/Admin/Views/SwitcherStyle.php:815
+#: src/Admin/Views/SwitcherStyle.php:295
+#: src/Admin/Views/SwitcherStyle.php:833
 msgid "Top Right"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:284
-#: src/Admin/Views/SwitcherStyle.php:816
+#: src/Admin/Views/SwitcherStyle.php:296
+#: src/Admin/Views/SwitcherStyle.php:834
 msgid "Top Left"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:291
+#: src/Admin/Views/SwitcherStyle.php:303
 msgid "Margin From Top Right"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:292
-#: src/Admin/Views/SwitcherStyle.php:826
+#: src/Admin/Views/SwitcherStyle.php:304
+#: src/Admin/Views/SwitcherStyle.php:844
 msgid "Customize default margin from the top right of the Floating Switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:305
+#: src/Admin/Views/SwitcherStyle.php:317
 msgid "Margin From Top Left"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:306
-#: src/Admin/Views/SwitcherStyle.php:840
+#: src/Admin/Views/SwitcherStyle.php:318
+#: src/Admin/Views/SwitcherStyle.php:858
 msgid "Customize default margin from the top left of the Floating Switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:319
+#: src/Admin/Views/SwitcherStyle.php:331
 msgid "Margin From Bottom Right"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:320
-#: src/Admin/Views/SwitcherStyle.php:854
+#: src/Admin/Views/SwitcherStyle.php:332
+#: src/Admin/Views/SwitcherStyle.php:872
 msgid "Customize default margin from the bottom right of the Floating Switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:333
+#: src/Admin/Views/SwitcherStyle.php:345
 msgid "Margin From Bottom Left"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:334
-#: src/Admin/Views/SwitcherStyle.php:868
+#: src/Admin/Views/SwitcherStyle.php:346
+#: src/Admin/Views/SwitcherStyle.php:886
 msgid "Customize default margin from the bottom left of the Floating Switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:349
+#: src/Admin/Views/SwitcherStyle.php:361
 msgid "Absolute Switch Position"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:353
+#: src/Admin/Views/SwitcherStyle.php:365
 msgid "Enable to make the floating switch scroll from its position with page scrolling."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:358
+#: src/Admin/Views/SwitcherStyle.php:370
 msgid "Draggable Position Change"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:362
+#: src/Admin/Views/SwitcherStyle.php:374
 msgid "Allow/Disallow users to change the floating switch position by dragging to where they want."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:369
+#: src/Admin/Views/SwitcherStyle.php:381
 msgid "Switch Extra"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:376
-#: src/Admin/Views/SwitcherStyle.php:771
+#: src/Admin/Views/SwitcherStyle.php:388
+#: src/Admin/Views/SwitcherStyle.php:789
 #: darkify-react/src/pages/Help.jsx:104
 msgid "Switch Attention Effect"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:380
-#: src/Admin/Views/SwitcherStyle.php:775
+#: src/Admin/Views/SwitcherStyle.php:392
+#: src/Admin/Views/SwitcherStyle.php:793
 msgid "Enable an animation to draw visitor attention to the floating dark mode switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:385
-#: src/Admin/Views/SwitcherStyle.php:781
+#: src/Admin/Views/SwitcherStyle.php:397
+#: src/Admin/Views/SwitcherStyle.php:799
 msgid "Attention Effect Style"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:386
-#: src/Admin/Views/SwitcherStyle.php:782
+#: src/Admin/Views/SwitcherStyle.php:398
+#: src/Admin/Views/SwitcherStyle.php:800
 msgid "Choose the animation style for the attention effect. Hover pauses the animation."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:388
-#: src/Admin/Views/SwitcherStyle.php:784
+#: src/Admin/Views/SwitcherStyle.php:400
+#: src/Admin/Views/SwitcherStyle.php:802
 msgid "Pulse"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:389
-#: src/Admin/Views/SwitcherStyle.php:785
+#: src/Admin/Views/SwitcherStyle.php:401
+#: src/Admin/Views/SwitcherStyle.php:803
 msgid "Radiance"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:390
-#: src/Admin/Views/SwitcherStyle.php:786
+#: src/Admin/Views/SwitcherStyle.php:402
+#: src/Admin/Views/SwitcherStyle.php:804
 msgid "Leap"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:391
-#: src/Admin/Views/SwitcherStyle.php:787
+#: src/Admin/Views/SwitcherStyle.php:403
+#: src/Admin/Views/SwitcherStyle.php:805
 msgid "Swing"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:392
-#: src/Admin/Views/SwitcherStyle.php:788
+#: src/Admin/Views/SwitcherStyle.php:404
+#: src/Admin/Views/SwitcherStyle.php:806
 msgid "Drift"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:393
-#: src/Admin/Views/SwitcherStyle.php:789
+#: src/Admin/Views/SwitcherStyle.php:405
+#: src/Admin/Views/SwitcherStyle.php:807
 msgid "Nudge"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:405
+#: src/Admin/Views/SwitcherStyle.php:417
 msgid "Tooltip on Floating Switch"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:408
+#: src/Admin/Views/SwitcherStyle.php:420
 msgid "Display a tooltip hint on the dark mode floating switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:420
+#: src/Admin/Views/SwitcherStyle.php:432
 msgid "Tooltip Position"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:423
+#: src/Admin/Views/SwitcherStyle.php:435
 msgid "Choose where the tooltip should appear relative to the floating switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:430
+#: src/Admin/Views/SwitcherStyle.php:442
 msgid "Top"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:431
+#: src/Admin/Views/SwitcherStyle.php:443
 msgid "Bottom"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:453
+#: src/Admin/Views/SwitcherStyle.php:465
 msgid "Tooltip Text"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:456
+#: src/Admin/Views/SwitcherStyle.php:468
 msgid "Add tooltip text for floating switch toggler."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:460
+#: src/Admin/Views/SwitcherStyle.php:472
 #: src/Frontend/Templates/views/switch.php:151
 msgid "Toggle Dark Mode"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:467
+#: src/Admin/Views/SwitcherStyle.php:479
 msgid "Tooltip Color"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:470
+#: src/Admin/Views/SwitcherStyle.php:482
 msgid "Customize the tooltip colors and appearance."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:474
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1848
+#: src/Admin/Views/SwitcherStyle.php:486
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1849
 msgid "Color"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:486
+#: src/Admin/Views/SwitcherStyle.php:498
 msgid "Switch Visibility"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:493
+#: src/Admin/Views/SwitcherStyle.php:505
 msgid "Hide Dark Mode Switch on Desktop"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:496
+#: src/Admin/Views/SwitcherStyle.php:508
 msgid "Hide the dark mode floating switch when users are browsing on a desktop or laptop."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:512
+#: src/Admin/Views/SwitcherStyle.php:524
 msgid "Hide Dark Mode on Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:515
+#: src/Admin/Views/SwitcherStyle.php:527
 msgid "Hide the dark mode floating switch when users are browsing on mobile devices."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:527
+#: src/Admin/Views/SwitcherStyle.php:539
 msgid "Hide Detection Method"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:531
+#: src/Admin/Views/SwitcherStyle.php:543
 msgid "Choose how mobile devices are detected: by User Agent, by Screen Size, or use Both for maximum accuracy."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:537
+#: src/Admin/Views/SwitcherStyle.php:549
 msgid "User Agent"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:538
+#: src/Admin/Views/SwitcherStyle.php:550
 msgid "Screen Size"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:539
+#: src/Admin/Views/SwitcherStyle.php:551
 msgid "Both"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:548
+#: src/Admin/Views/SwitcherStyle.php:560
 msgid "Mobile Switch"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:555
+#: src/Admin/Views/SwitcherStyle.php:567
 msgid "Different Switch in Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:556
+#: src/Admin/Views/SwitcherStyle.php:568
 msgid "Should the Floating Switch be displayed on different in mobile?"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:801
+#: src/Admin/Views/SwitcherStyle.php:819
 msgid "Different Switch Position in Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:802
+#: src/Admin/Views/SwitcherStyle.php:820
 msgid "Should the Floating Switch be displayed on different position in mobile?"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:810
+#: src/Admin/Views/SwitcherStyle.php:828
 msgid "Switch Position in Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:811
+#: src/Admin/Views/SwitcherStyle.php:829
 msgid "Choose the screen position where the Floating Switch should be displayed in mobile."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:825
+#: src/Admin/Views/SwitcherStyle.php:843
 msgid "Margin From Top Right in Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:839
+#: src/Admin/Views/SwitcherStyle.php:857
 msgid "Margin From Top Left in Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:853
+#: src/Admin/Views/SwitcherStyle.php:871
 msgid "Margin From Bottom Right in Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:867
+#: src/Admin/Views/SwitcherStyle.php:885
 msgid "Margin From Bottom Left in Mobile"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:884
+#: src/Admin/Views/SwitcherStyle.php:902
 msgid "Other Switches"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:890
+#: src/Admin/Views/SwitcherStyle.php:908
 msgid "Add dark-mode switches inside menus or anywhere on your site with a shortcode, and register custom elements as switches."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:893
-#: src/Admin/Views/SwitcherStyle.php:948
+#: src/Admin/Views/SwitcherStyle.php:911
+#: src/Admin/Views/SwitcherStyle.php:966
 msgid "Menu Switch"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:906
+#: src/Admin/Views/SwitcherStyle.php:924
 msgid "Enable Menu Switch"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:910
+#: src/Admin/Views/SwitcherStyle.php:928
 msgid "Display a dark mode switch inside a WordPress menu."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:922
+#: src/Admin/Views/SwitcherStyle.php:940
 msgid "Menu Switches"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:926
+#: src/Admin/Views/SwitcherStyle.php:944
 msgid "Choose the menu and position for your switch."
 msgstr ""
 
 #. translators: %s: URL to the Darkify Pro pricing page.
-#: src/Admin/Views/SwitcherStyle.php:933
+#: src/Admin/Views/SwitcherStyle.php:951
 #, php-format
 msgid "Want to use the switch in an unlimited number of menus? <a target=\"_blank\" href=\"%s\"><strong>Upgrade to Pro</strong></a>."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:950
+#: src/Admin/Views/SwitcherStyle.php:968
 msgid "No menu switches configured"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:951
+#: src/Admin/Views/SwitcherStyle.php:969
 msgid "Add a switch and choose the WordPress menu where it should appear."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:952
+#: src/Admin/Views/SwitcherStyle.php:970
 msgid "Add Menu Switch"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:960
+#: src/Admin/Views/SwitcherStyle.php:978
 #: darkify-react/src/pages/Help.jsx:1201
 #: darkify-react/src/pages/SettingsPage.jsx:642
 msgid "Menu"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:963
+#: src/Admin/Views/SwitcherStyle.php:981
 msgid "Choose the WordPress menu where this switch should appear."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:967
+#: src/Admin/Views/SwitcherStyle.php:985
 msgid "Choose a menu…"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:968
+#: src/Admin/Views/SwitcherStyle.php:986
 msgid "You have not created a menu yet. If you are using a Full Site Editing (FSE) theme, copy the shortcode below and paste it where you want the switch to appear."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:977
+#: src/Admin/Views/SwitcherStyle.php:995
 msgid "Switch Placement"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:980
+#: src/Admin/Views/SwitcherStyle.php:998
 msgid "Choose whether the dark mode switch appears at the beginning or end of the selected menu."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:989
+#: src/Admin/Views/SwitcherStyle.php:1007
 msgid "End of Menu"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:990
+#: src/Admin/Views/SwitcherStyle.php:1008
 msgid "Beginning of Menu"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:998
-#: src/Admin/Views/SwitcherStyle.php:1013
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3781
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3965
+#: src/Admin/Views/SwitcherStyle.php:1016
+#: src/Admin/Views/SwitcherStyle.php:1031
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3783
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3967
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1001
+#: src/Admin/Views/SwitcherStyle.php:1019
 msgid "Automatically generated from the settings above."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1020
+#: src/Admin/Views/SwitcherStyle.php:1038
 msgid "Use Global Switch Settings"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1023
+#: src/Admin/Views/SwitcherStyle.php:1041
 msgid "Use the same switch style, size, and colors as your site-wide floating switch. Turn this off to customize this shortcode independently, without changing the floating switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1039
+#: src/Admin/Views/SwitcherStyle.php:1057
 msgid "Custom Switch Style"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1042
+#: src/Admin/Views/SwitcherStyle.php:1060
 msgid "These settings apply only to this shortcode, not your site-wide floating switch."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1201
+#: src/Admin/Views/SwitcherStyle.php:1225
 msgid "Switch Text Color"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1234
-#: src/Admin/Views/SwitcherStyle.php:1245
+#: src/Admin/Views/SwitcherStyle.php:1258
+#: src/Admin/Views/SwitcherStyle.php:1269
 msgid "Dark Mode Switch Shortcode"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1236
-#: src/Admin/Views/SwitcherStyle.php:1247
+#: src/Admin/Views/SwitcherStyle.php:1260
+#: src/Admin/Views/SwitcherStyle.php:1271
 msgid "Use the shortcode below to display a dark mode switch anywhere WordPress shortcodes are supported."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1254
+#: src/Admin/Views/SwitcherStyle.php:1278
 msgid "Custom Switch Selectors"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1261
+#: src/Admin/Views/SwitcherStyle.php:1285
 msgid "Alternative Switch Selectors"
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1264
+#: src/Admin/Views/SwitcherStyle.php:1288
 msgid "Enter CSS selectors for elements that should toggle dark mode when clicked. Separate multiple selectors with commas."
 msgstr ""
 
-#: src/Admin/Views/SwitcherStyle.php:1268
+#: src/Admin/Views/SwitcherStyle.php:1292
 msgid "e.g., .my-dark-switch, #dark-mode-toggle"
 msgstr ""
 
@@ -2246,7 +2361,7 @@ msgstr ""
 msgid "Use these options to back up your settings for safekeeping or restore them when needed. You can export your current settings as a .json file and import it anytime to restore your configuration."
 msgstr ""
 
-#: src/Frontend/Templates/footer_script.php:202
+#: src/Frontend/Templates/footer_script.php:204
 msgid "Dark mode palette"
 msgstr ""
 
@@ -2296,24 +2411,75 @@ msgstr ""
 msgid "The AI provider gave an answer Darkify could not use. Try again, or describe it differently."
 msgstr ""
 
-#: src/Includes/AssistantSettings.php:63
+#: src/Includes/AssistantSettings.php:81
 msgid "Dark mode starts at"
 msgstr ""
 
-#: src/Includes/AssistantSettings.php:69
+#: src/Includes/AssistantSettings.php:87
 msgid "Dark mode ends at"
 msgstr ""
 
-#: src/Includes/AssistantSettings.php:81
+#: src/Includes/AssistantSettings.php:105
 msgid "Color preset"
 msgstr ""
 
-#: src/Includes/AssistantSettings.php:93
+#: src/Includes/AssistantSettings.php:117
 msgid "Image dimming"
 msgstr ""
 
-#: src/Includes/AssistantSettings.php:99
+#: src/Includes/AssistantSettings.php:123
 msgid "Dark scrollbar"
+msgstr ""
+
+#: src/Includes/Darkify.php:275
+msgid "Light"
+msgstr ""
+
+#: src/Includes/Darkify.php:276
+msgid "Dark"
+msgstr ""
+
+#: src/Includes/Darkify.php:277
+msgid "Auto"
+msgstr ""
+
+#: src/Includes/Darkify.php:334
+#: src/Admin/blocks/src/edit.js:459
+msgid "Color mode"
+msgstr ""
+
+#: src/Includes/UsageCounts.php:234
+msgid "Dark mode use"
+msgstr ""
+
+#: src/Includes/UsageCounts.php:243
+msgid "No page views counted yet. Check back in a day or two."
+msgstr ""
+
+#. translators: %s: percentage of page views.
+#: src/Includes/UsageCounts.php:247
+#, php-format
+msgid "%s%% in dark mode"
+msgstr ""
+
+#. translators: %s: number of page views.
+#: src/Includes/UsageCounts.php:249
+#, php-format
+msgid "of about %s page views in the last 30 days"
+msgstr ""
+
+#. translators: 1: number of switches to dark mode, 2: number of switches to light mode.
+#: src/Includes/UsageCounts.php:255
+#, php-format
+msgid "Switched to dark: %1$s. Switched to light: %2$s."
+msgstr ""
+
+#: src/Includes/UsageCounts.php:257
+msgid "Darkify settings"
+msgstr ""
+
+#: src/Includes/UsageCounts.php:266
+msgid "We count how many pages are viewed in light and in dark mode, and how often visitors switch between them. We only keep totals per day. We do not store IP addresses, accounts or anything else that identifies a visitor, and no cookie is set for these counts."
 msgstr ""
 
 #: darkify-react/src/components/ConfirmDialog.jsx:50
@@ -2323,7 +2489,7 @@ msgid "Close"
 msgstr ""
 
 #: darkify-react/src/components/ConfirmDialog.jsx:84
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1350
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1351
 msgid "Cancel"
 msgstr ""
 
@@ -2349,472 +2515,472 @@ msgstr ""
 msgid "Enter a valid HEX, RGB(A) or HSL(A) color."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:188
+#: darkify-react/src/components/fields/FieldRenderer.jsx:189
 msgid "Pick a date"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:314
+#: darkify-react/src/components/fields/FieldRenderer.jsx:315
 msgid "Importing…"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:315
+#: darkify-react/src/components/fields/FieldRenderer.jsx:316
 msgid "Drag & drop your backup file"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:319
+#: darkify-react/src/components/fields/FieldRenderer.jsx:320
 msgid "Reading file, please wait"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:322
+#: darkify-react/src/components/fields/FieldRenderer.jsx:323
 msgid "or "
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:324
+#: darkify-react/src/components/fields/FieldRenderer.jsx:325
 msgid "click to browse"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:326
+#: darkify-react/src/components/fields/FieldRenderer.jsx:327
 msgid "JSON files only"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:394
+#: darkify-react/src/components/fields/FieldRenderer.jsx:395
 msgid "Backup downloaded"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:395
+#: darkify-react/src/components/fields/FieldRenderer.jsx:396
 msgid "Your settings have been exported to a JSON file."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:409
+#: darkify-react/src/components/fields/FieldRenderer.jsx:410
 msgid "Unsupported file type. Please choose a .json backup file."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:417
-#: darkify-react/src/components/fields/FieldRenderer.jsx:454
-#: darkify-react/src/components/fields/FieldRenderer.jsx:465
+#: darkify-react/src/components/fields/FieldRenderer.jsx:418
+#: darkify-react/src/components/fields/FieldRenderer.jsx:455
+#: darkify-react/src/components/fields/FieldRenderer.jsx:466
 msgid "Import failed"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:440
+#: darkify-react/src/components/fields/FieldRenderer.jsx:441
 msgid "Imported"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:441
+#: darkify-react/src/components/fields/FieldRenderer.jsx:442
 msgid "Settings loaded from file. Review and click Save to apply."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:447
+#: darkify-react/src/components/fields/FieldRenderer.jsx:448
 msgid "The selected file is not a valid settings backup."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:461
+#: darkify-react/src/components/fields/FieldRenderer.jsx:462
 msgid "Could not read the selected file."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:476
+#: darkify-react/src/components/fields/FieldRenderer.jsx:477
 msgid "Export Settings"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:477
+#: darkify-react/src/components/fields/FieldRenderer.jsx:478
 msgid "Download all current plugin settings as a JSON file for backup or migration."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:493
+#: darkify-react/src/components/fields/FieldRenderer.jsx:494
 msgid "Download Backup"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:498
+#: darkify-react/src/components/fields/FieldRenderer.jsx:499
 msgid "Import Settings"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:499
+#: darkify-react/src/components/fields/FieldRenderer.jsx:500
 msgid "Upload a previously exported JSON file to restore your settings."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:514
+#: darkify-react/src/components/fields/FieldRenderer.jsx:515
 msgid "After importing, click"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:515
+#: darkify-react/src/components/fields/FieldRenderer.jsx:516
 #: darkify-react/src/pages/SettingsPage.jsx:500
 msgid "Save"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:516
+#: darkify-react/src/components/fields/FieldRenderer.jsx:517
 msgid "to apply."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:744
+#: darkify-react/src/components/fields/FieldRenderer.jsx:745
 msgid "WordPress media library is unavailable on this screen."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:752
+#: darkify-react/src/components/fields/FieldRenderer.jsx:753
 msgid "Select media"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:813
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2646
+#: darkify-react/src/components/fields/FieldRenderer.jsx:814
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2647
 msgid "URL"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:817
-#: darkify-react/src/components/fields/FieldRenderer.jsx:857
+#: darkify-react/src/components/fields/FieldRenderer.jsx:818
+#: darkify-react/src/components/fields/FieldRenderer.jsx:858
 msgid "Upload"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:843
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2534
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2946
+#: darkify-react/src/components/fields/FieldRenderer.jsx:844
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2535
 #: darkify-react/src/components/fields/FieldRenderer.jsx:2947
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3029
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2948
 #: darkify-react/src/components/fields/FieldRenderer.jsx:3030
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3227
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3031
 #: darkify-react/src/components/fields/FieldRenderer.jsx:3228
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3229
 msgid "Remove"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:856
+#: darkify-react/src/components/fields/FieldRenderer.jsx:857
 msgid "Change"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:932
+#: darkify-react/src/components/fields/FieldRenderer.jsx:933
 msgid "Enter valid CSS selectors, separated by commas."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1008
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1009
 #: darkify-react/src/components/pro/ProLock.jsx:34
 msgid "Pro feature"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1107
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1108
 msgid "Press the new shortcut…"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1110
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1111
 msgid "Hold one or more modifiers and press a key. Esc to cancel."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1121
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1122
 msgid "Windows"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1127
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1128
 msgid "macOS"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1138
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1139
 msgid "Change shortcut"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1323
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1326
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1324
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1327
 msgid "Link text"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1338
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1339
 msgid "Open in new tab"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1342
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1343
 msgid "Apply"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1372
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1373
 msgid "Edit link"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1380
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1381
 msgid "Remove link"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1429
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1430
 msgid "Distance from top"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1430
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1431
 msgid "Distance from right"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1431
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1432
 msgid "Distance from bottom"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1432
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1433
 msgid "Distance from left"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1494
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1495
 msgid "Large Desktop"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1495
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1496
 msgid "Desktop"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1496
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1497
 msgid "Tablet"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1499
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1500
 msgid "Mobile Landscape"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1502
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1503
 msgid "Mobile"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1577
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1578
 msgid "Set both times to schedule dark mode."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1589
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1590
 msgid "Start and end are the same, so dark mode never turns on."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1593
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1594
 msgid "The end time is before the start but within the same hour, so dark mode never turns on. Choose an end time in an earlier hour for an overnight schedule."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1600
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1601
 msgid "Dark mode will be on from"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1601
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1602
 msgid "until"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1612
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1613
 msgid "the next morning"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1687
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1688
 msgid "Sunrise & sunset scheduling is available in Darkify Pro."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1821
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1822
 msgid "width (px)"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1840
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1841
 msgid "style"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1848
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1849
 msgid "Light color"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1852
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1853
 msgid "color 2"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1855
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1856
 msgid "dark color"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:1857
+#: darkify-react/src/components/fields/FieldRenderer.jsx:1858
 msgid "Radius (px)"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2028
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2029
 msgid "Clear"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2050
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2559
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2051
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2560
 msgid "Search…"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2058
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2492
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2059
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2493
 msgid "No options found"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2173
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2174
 msgid "Font Size"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2176
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2177
 msgid "Line Height"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2180
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2181
 msgid "Font Size (Tablet)"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2184
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2185
 msgid "Line Height (Tablet)"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2188
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2189
 msgid "Font Size (Mobile)"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2192
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2193
 msgid "Line Height (Mobile)"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2208
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2209
 msgid "Font Family"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2229
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2230
 msgid "Select a font"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2235
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2236
 msgid "Font Style"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2247
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2248
 msgid "Select style"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2254
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2255
 msgid "Text Transform"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2260
-#: src/Admin/blocks/src/edit.js:274
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2261
+#: src/Admin/blocks/src/edit.js:275
 msgid "Default"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2284
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2285
 msgid "Font Color"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2292
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2293
 msgid "Hover Color"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2316
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2317
 msgid "The quick brown fox jumps over the lazy dog"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2490
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2491
 msgid "Select some options"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2615
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2616
 msgid "Add"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2782
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2783
 msgid "Menu switch removed."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2785
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2790
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2786
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2791
 msgid "Undo"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:2966
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3047
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3085
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3351
+#: darkify-react/src/components/fields/FieldRenderer.jsx:2967
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3048
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3086
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3352
 msgid "Add New"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3091
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3092
 msgid "No items yet."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3147
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3148
 msgid "Another switch already uses this menu and placement."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3151
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3152
 msgid "Duplicate menu and placement warning"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3158
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3215
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3159
 #: darkify-react/src/components/fields/FieldRenderer.jsx:3216
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3217
 msgid "Duplicate"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3171
 #: darkify-react/src/components/fields/FieldRenderer.jsx:3172
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3173
 msgid "Move up"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3184
 #: darkify-react/src/components/fields/FieldRenderer.jsx:3185
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3186
 msgid "Move down"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3202
 #: darkify-react/src/components/fields/FieldRenderer.jsx:3203
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3204
 msgid "Drag to reorder"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3370
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3371
 msgid "Manage your Darkify license."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3378
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3379
 msgid "You're using Darkify Lite"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3381
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3382
 msgid "No license required — enjoy! 😊"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3386
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3387
 msgid "Upgrade to Darkify Pro to unlock advanced features and full control."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3712
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3714
 msgid "Copied!"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3712
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3714
 msgid "Copy"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3764
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3952
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3766
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3954
 msgid "Shortcode copied to clipboard."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3769
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3957
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3771
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3959
 msgid "Couldn't copy the shortcode."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3770
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3772
 msgid "Select the shortcode above and copy it manually."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3797
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3799
 msgid "Advanced shortcode parameters"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3802
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3804
 msgid "Full shortcode — matches your current styling"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3971
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3973
 msgid "This shortcode was edited manually and won't update automatically. Use Reset to Defaults to resume automatic generation."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:3994
+#: darkify-react/src/components/fields/FieldRenderer.jsx:3996
 msgid "Edit the raw shortcode directly. This overrides the settings above until you reset it."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:4015
+#: darkify-react/src/components/fields/FieldRenderer.jsx:4017
 msgid "Enter a valid shortcode, e.g. [darkify switch=\"1\"]."
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:4036
+#: darkify-react/src/components/fields/FieldRenderer.jsx:4038
 msgid "Reset to Defaults"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:4194
-#: darkify-react/src/components/fields/FieldRenderer.jsx:4216
+#: darkify-react/src/components/fields/FieldRenderer.jsx:4196
+#: darkify-react/src/components/fields/FieldRenderer.jsx:4218
 msgid "Select…"
 msgstr ""
 
-#: darkify-react/src/components/fields/FieldRenderer.jsx:4964
+#: darkify-react/src/components/fields/FieldRenderer.jsx:4969
 msgid "No settings available for the current selection."
 msgstr ""
 
@@ -3049,6 +3215,69 @@ msgstr ""
 msgid "No setting needs to change."
 msgstr ""
 
+#: darkify-react/src/components/fields/UsageReport.jsx:15
+#: darkify-react/src/components/fields/UsageReport.jsx:204
+msgid "Light mode"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:19
+msgid "30 days"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:20
+msgid "3 months"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:21
+msgid "12 months"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:143
+msgid "The counts could not be loaded. Reload the page to try again."
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:158
+msgid "Page views in dark mode"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:159
+msgid "Page views, about"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:160
+#: darkify-react/src/components/fields/UsageReport.jsx:205
+msgid "Switched to dark"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:161
+#: darkify-react/src/components/fields/UsageReport.jsx:206
+msgid "Switched to light"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:163
+msgid "Period"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:181
+msgid "No page views counted in this period yet. Your own visits are not counted."
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:196
+msgid "Show the numbers as a table"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:202
+msgid "Date"
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:228
+msgid "Page views are estimates: a small share is counted and multiplied, which keeps your site fast. Switches are counted at most once per page view. Visits by people who can edit posts are left out."
+msgstr ""
+
+#: darkify-react/src/components/fields/UsageReport.jsx:229
+msgid "Switches are counted at most once per page view. Visits by people who can edit posts are left out."
+msgstr ""
+
 #: darkify-react/src/components/layout/AppHeader.jsx:93
 msgid "Darkify dashboard"
 msgstr ""
@@ -3155,7 +3384,7 @@ msgid "Show Preview"
 msgstr ""
 
 #: darkify-react/src/components/pro/ProLock.jsx:41
-#: src/Admin/blocks/src/edit.js:220
+#: src/Admin/blocks/src/edit.js:221
 msgid "Pro"
 msgstr ""
 
@@ -3857,25 +4086,21 @@ msgstr ""
 msgid "Unlock %s and take full control of how dark mode applies across your site with Darkify Pro."
 msgstr ""
 
-#: src/Admin/blocks/src/edit.js:151
+#: src/Admin/blocks/src/edit.js:152
 msgid "Switch style"
 msgstr ""
 
-#: src/Admin/blocks/src/edit.js:180
+#: src/Admin/blocks/src/edit.js:181
 msgid "available in Darkify Pro"
 msgstr ""
 
-#: src/Admin/blocks/src/edit.js:381
-#: src/Admin/blocks/src/edit.js:395
+#: src/Admin/blocks/src/edit.js:382
+#: src/Admin/blocks/src/edit.js:396
 msgid "Custom Size"
 msgstr ""
 
-#: src/Admin/blocks/src/edit.js:385
+#: src/Admin/blocks/src/edit.js:386
 msgid "% of default size"
-msgstr ""
-
-#: src/Admin/blocks/src/edit.js:458
-msgid "Color mode"
 msgstr ""
 
 #: src/Admin/blocks/block.json

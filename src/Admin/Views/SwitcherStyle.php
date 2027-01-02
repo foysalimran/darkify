@@ -97,6 +97,12 @@ class SwitcherStyle
                                                 'option_demo_url' => '',
                                             ),
 
+                                            'modes' => array(
+                                                'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/modes.svg',
+                                                'text'            => esc_html__('Three-Way', 'darkify'),
+                                                'option_demo_url' => '',
+                                            ),
+
                                             'around' => array(
                                                 'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/around.svg',
                                                 'text'            => esc_html__('Around', 'darkify'),
@@ -172,6 +178,12 @@ class SwitcherStyle
                                             ),
                                         ),
                                         'default' => 'orbit',
+                                    ),
+                                    array(
+                                        'type'       => 'submessage',
+                                        'style'      => 'info',
+                                        'content'    => '<strong>' . esc_html__('What Auto does.', 'darkify') . '</strong> ' . esc_html__('Auto forgets the visitor’s own choice, so your settings decide again: their device when OS Aware Dark Mode is on, the schedule, or Default Dark Mode.', 'darkify'),
+                                        'dependency' => array('enable_dark_switcher', '==', 'modes'),
                                     ),
                                     array(
                                         'id'          => 'switch_size',
@@ -596,6 +608,12 @@ class SwitcherStyle
                                             'within' => array(
                                                 'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/within.svg',
                                                 'text'            => esc_html__('Within', 'darkify'),
+                                                'option_demo_url' => '',
+                                            ),
+
+                                            'modes' => array(
+                                                'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/modes.svg',
+                                                'text'            => esc_html__('Three-Way', 'darkify'),
                                                 'option_demo_url' => '',
                                             ),
 
@@ -1074,6 +1092,12 @@ class SwitcherStyle
                                                         'text'            => esc_html__('Within', 'darkify'),
                                                         'option_demo_url' => '',
                                                     ),
+
+                                                    'modes' => array(
+                                                        'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/modes.svg',
+                                                        'text'            => esc_html__('Three-Way', 'darkify'),
+                                                        'option_demo_url' => '',
+                                                    ),
                                                     'around' => array(
                                                         'image'           => DARKIFY_DIR_URL . 'src/Admin/assets/images/around.svg',
                                                         'text'            => esc_html__('Around', 'darkify'),
@@ -1237,7 +1261,7 @@ class SwitcherStyle
                                             '</div>' .
                                             '' .
                                             '',
-                                        'dependency'  => array('enable_dark_switcher', 'not-any', 'orbit,duality,dual,shift'),
+                                        'dependency'  => array('enable_dark_switcher', 'not-any', 'orbit,duality,dual,shift,modes'),
                                     ),
                                     array(
                                         'id'    => 'switcher_shortcode_v2',
@@ -1248,7 +1272,7 @@ class SwitcherStyle
                                             '</div>' .
                                             '' .
                                             '',
-                                        'dependency'  => array('enable_dark_switcher', 'any', 'orbit,duality,dual,shift'),
+                                        'dependency'  => array('enable_dark_switcher', 'any', 'orbit,duality,dual,shift,modes'),
                                     ),
                                     array(
                                         'title'         => esc_html__('Custom Switch Selectors', 'darkify'),

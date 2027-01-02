@@ -24,6 +24,7 @@ const SWITCH_STYLES = [
 	{ label: 'Inner Moon', value: 'inner-moon' },
 	{ label: 'Within', value: 'within' },
 	{ label: 'Orbit', value: 'orbit' },
+	{ label: 'Three-Way', value: 'modes' },
 	{ label: 'Around', value: 'around' },
 	{ label: 'Dark Side', value: 'dark-side' },
 	{ label: 'Horizon', value: 'horizon' },
