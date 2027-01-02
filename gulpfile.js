@@ -221,6 +221,17 @@ gulp.task("minify-css", function () {
     .pipe(gulp.dest(paths.scss.dest));
 });
 
+// The switch design added in 2.4.0. The small files of the older designs were
+// made by hand and differ a little from their sources, so they are left alone:
+// building them again would change how those switches look on existing sites.
+gulp.task("minify-switcher-css", function () {
+  return gulp
+    .src("src/assets/css/switcher/modes.css")
+    .pipe(cleanCSS())
+    .pipe(rename({ suffix: ".min" }))
+    .pipe(gulp.dest("src/assets/css/switcher/"));
+});
+
 gulp.task("minify-review-notice-css", function () {
   return gulp
     .src(paths.review_notice_css.src)
@@ -295,6 +306,7 @@ exports.default = gulp.series(
   "cleanMinifiedReviewNoticeCSS",
   "cleanColorsCSS",
   "minify-css",
+  "minify-switcher-css",
   "minify-review-notice-css",
   "cleanMinifiedJs",
   "minify-js",
