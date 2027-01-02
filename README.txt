@@ -90,7 +90,7 @@ Darkify is designed to work with popular WordPress themes, page builders, and mu
 
 - **Dark Mode Scrollbar Styling**: Optionally apply dark styling to browser scrollbars for a more consistent dark interface.
 
-- **Advanced Image Control**: Adjust image brightness, contrast, and grayscale settings to improve image visibility in dark mode.
+- **Advanced Image Control**: Adjust image brightness and grayscale to improve image visibility in dark mode.
 
 - **Video Control**: Modify video brightness and grayscale settings to better match dark mode layouts.
 
