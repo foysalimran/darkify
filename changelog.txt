@@ -3,6 +3,19 @@
 Complete release history for Darkify. The plugin's readme.txt carries only the
 most recent releases, because WordPress.org caps that section at 5,000 words.
 
+= 2.4.0 – Unreleased =
+* New: Switch design 17 "Three-Way" (`modes`; shortcode `switch="17"`, block, Elementor widget, menu, floating): Light, Dark and Auto next to each other, built as a radio group with one tab stop and arrow keys. Auto removes the saved choice, so OS Aware, the schedule or the default decide again. The other designs keep their two states.
+* New: `dark_mode_devices`: all devices, phones and tablets, phones, or computers. Decided in the browser with media queries, so it works with page caching. On other devices the site stays light and the switches are hidden; the visitor's saved choice is not touched.
+* New: `show_floating_switch`: turns the floating switch off while dark mode stays on.
+* New: Usage Counts (off by default): light and dark page views and switches per day, in an own table `darkify_usage` with one row per day, kept for 13 months and removed by Clean-up Data on Deletion. One in ten page views reports itself and counts as ten (filter `darkify_usage_sample_rate`). People who can edit posts are not counted. No IP address, no account, no cookie, and nothing stored in the browser. Chart with a table view in the settings, a dashboard widget and a suggested privacy policy text.
+* Improved: The Settings Assistant and the abilities know the new settings (16 settings, before 13).
+* Fixed: A change of the device's theme was saved as the visitor's own choice. It now only decides for visitors who made no choice and is never saved as one.
+* Fixed: The script in the `<head>` now also covers first visits that start dark (Default Dark Mode, OS Aware, time range), so the light page no longer shows first. Before, only a saved choice was covered.
+* Fixed: Saving keeps the values inside a group of settings that were not submitted, also when every field of the group is a locked Pro field (image invert).
+* Fixed: Switch Offset (Mobile) used the right offset as the top offset at the top right, and the top offset as the left offset at the top left.
+* Fixed: The settings update for 1.4.6 pointed to a file that does not exist.
+* Fixed: The live preview shows dark mode also with Iframe Dark Mode off.
+
 = 2.3.0 – 29 December 2026 =
 * New: Palette Generator (Colors > Preset). Builds a complete dark palette from one brand color, in three looks: Balanced, Soft and True black. It suggests the colors the site already uses (Site Editor palette, Elementor site kit, theme palette; filter `darkify_brand_colors`). The colors are calculated on the site's own server, without AI. The result is stored as `custom_palette` in the `darkify` option and selected with `color_pallets` = `custom`.
 * New: Describe a palette in words. Uses the AI provider connected to WordPress itself (WordPress 7.0+, Settings > Connectors). Darkify has no AI service or key of its own. Whatever the model returns, each text color that misses 4.5:1 on its background is moved to the nearest shade that passes (`Palette::enforce()`).
